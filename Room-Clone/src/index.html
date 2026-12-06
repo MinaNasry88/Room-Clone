@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Vesper — The Astronomer's Casket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brass: #c9a063;
+    --brass-dim: #8c6d3f;
+    --ink: #0a0806;
+    --paper: #e6d6b0;
+    --serif: "Cormorant Garamond", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    --caps: "Cinzel", "Trajan Pro", "Times New Roman", serif;
+    --hand: "IM Fell English", "Palatino Linotype", Georgia, serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; background: #020203; color: var(--paper); overflow: hidden; font-family: var(--serif); }
+  #app { position: fixed; inset: 0; user-select: none; -webkit-user-select: none; }
+  canvas#c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  button:focus-visible { outline: 1px solid var(--brass); outline-offset: 3px; }
+
+  /* ---- HUD ---- */
+  #hud { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 1.6s ease; }
+  #hud.on { opacity: 1; }
+  #hud > * { pointer-events: auto; }
+  .hb {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid rgba(201,160,99,.45);
+    background: radial-gradient(circle at 35% 30%, rgba(60,44,24,.75), rgba(8,6,4,.78));
+    color: var(--brass); font-family: var(--caps); font-size: 18px; line-height: 1;
+    display: grid; place-items: center;
+    box-shadow: 0 2px 14px rgba(0,0,0,.6), inset 0 0 0 3px rgba(0,0,0,.35);
+    transition: transform .18s ease, border-color .2s, opacity .4s, box-shadow .3s;
+  }
+  .hb:hover { border-color: var(--brass); transform: scale(1.06); }
+  .hb:active { transform: scale(.94); }
+  #back { position: absolute; left: 16px; top: 16px; opacity: 0; pointer-events: none; }
+  #back.on { opacity: 1; pointer-events: auto; }
+  #back svg, .hb svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  #tools { position: absolute; right: 16px; top: 16px; display: flex; gap: 10px; }
+  #hint.pulse { animation: pulse 2.4s ease-in-out infinite; border-color: var(--brass); }
+  @keyframes pulse { 0%,100% { box-shadow: 0 2px 14px rgba(0,0,0,.6), 0 0 0 0 rgba(201,160,99,.0); } 50% { box-shadow: 0 2px 14px rgba(0,0,0,.6), 0 0 0 9px rgba(201,160,99,.16); } }
+  #mute.off { color: var(--brass-dim); }
+  #mute.off svg .wave { display: none; }
+
+  #inv { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 12px; }
+  .slot {
+    width: 66px; height: 66px; border-radius: 50%; position: relative; touch-action: none;
+    border: 1px solid rgba(201,160,99,.5);
+    background: radial-gradient(circle at 40% 30%, #1d150c, #050403 72%);
+    box-shadow: 0 3px 18px rgba(0,0,0,.7), inset 0 0 0 4px rgba(0,0,0,.5), inset 0 0 0 5px rgba(201,160,99,.18);
+    animation: slotIn .7s cubic-bezier(.2,1.4,.4,1) both;
+    transition: border-color .2s, transform .2s;
+    overflow: hidden;
+  }
+  .slot:hover { border-color: var(--brass); transform: scale(1.05); }
+  .slot img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; mix-blend-mode: screen; }
+  .slot.active { border-color: #9fd8ff; box-shadow: 0 0 22px rgba(120,200,255,.55), inset 0 0 0 4px rgba(0,0,0,.5), inset 0 0 14px rgba(120,200,255,.35); }
+  .slot.gone { animation: slotOut .35s ease forwards; }
+  .slot.dragging { opacity: .35; }
+  @keyframes slotIn { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
+  @keyframes slotOut { to { opacity: 0; transform: scale(.3); width: 0; height: 0; margin: -6px 0; } }
+  #ghost { position: absolute; width: 84px; height: 84px; margin: -42px 0 0 -42px; pointer-events: none; display: none; filter: drop-shadow(0 8px 14px rgba(0,0,0,.7)); z-index: 30; }
+  #ghost img { width: 100%; height: 100%; mix-blend-mode: screen; border-radius: 50%; }
+
+  #caption {
+    position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%);
+    width: min(88%, 620px); text-align: center; pointer-events: none;
+    font-style: italic; font-size: clamp(17px, 2.3vw, 23px); line-height: 1.35; letter-spacing: .01em;
+    color: #efe2c4; text-shadow: 0 1px 3px #000, 0 0 22px rgba(0,0,0,.95), 0 0 6px rgba(0,0,0,.9);
+    opacity: 0; transition: opacity .9s ease;
+  }
+  #caption.on { opacity: 1; }
+  #hintBox {
+    position: absolute; right: 16px; top: 72px; width: min(300px, 74vw); padding: 14px 16px 12px;
+    background: linear-gradient(160deg, rgba(34,25,14,.94), rgba(10,8,5,.95));
+    border: 1px solid rgba(201,160,99,.4); border-radius: 3px;
+    font-size: 17px; line-height: 1.35; color: #e9dcbd;
+    box-shadow: 0 10px 40px rgba(0,0,0,.7);
+    opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .35s, transform .35s;
+  }
+  #hintBox.on { opacity: 1; transform: none; pointer-events: auto; }
+  #hintBox small { display: block; margin-top: 9px; font-family: var(--caps); font-size: 10px; letter-spacing: .18em; color: var(--brass-dim); }
+
+  #inspectBar {
+    position: absolute; left: 0; right: 0; bottom: 6%; text-align: center; pointer-events: none;
+    opacity: 0; transition: opacity .5s;
+  }
+  #inspectBar.on { opacity: 1; }
+  #inspectBar .name { font-family: var(--caps); letter-spacing: .32em; font-size: 14px; color: var(--brass); text-transform: uppercase; }
+  #inspectBar .desc { font-style: italic; font-size: 18px; margin: 8px auto 16px; width: min(86%, 520px); color: #e9dcbd; text-shadow: 0 1px 4px #000; }
+  #inspectBar button { pointer-events: auto; }
+  .tb {
+    font-family: var(--caps); font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--brass);
+    padding: 11px 26px 10px; border: 1px solid rgba(201,160,99,.5); border-radius: 2px;
+    background: rgba(8,6,4,.6); transition: background .25s, border-color .25s, letter-spacing .25s;
+  }
+  .tb:hover { background: rgba(60,44,24,.6); border-color: var(--brass); letter-spacing: .36em; }
+
+  /* ---- overlays ---- */
+  .overlay { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity 1.2s ease; z-index: 20; }
+  .overlay.on { opacity: 1; pointer-events: auto; }
+  #title { background: radial-gradient(ellipse at 50% 42%, rgba(24,17,9,.55), rgba(2,2,3,.97) 70%); text-align: center; }
+  #title .inner { padding: 24px; }
+  #title .star { width: 46px; height: 46px; margin: 0 auto 22px; display: block; opacity: .9; }
+  #title h1 {
+    font-family: var(--caps); font-weight: 400; margin: 0; color: #e7c98f;
+    font-size: clamp(44px, 10vw, 96px); letter-spacing: .42em; margin-right: -.42em;
+    text-shadow: 0 0 40px rgba(231,180,100,.25);
+  }
+  #title .sub { font-family: var(--caps); letter-spacing: .5em; margin-right: -.5em; font-size: clamp(11px, 1.6vw, 14px); color: var(--brass-dim); margin-top: 14px; text-transform: uppercase; }
+  #title .rule { width: 120px; height: 1px; margin: 30px auto; background: linear-gradient(90deg, transparent, var(--brass-dim), transparent); }
+  #title p { font-style: italic; font-size: clamp(17px, 2.2vw, 21px); color: #cdbf9f; max-width: 30em; margin: 0 auto 34px; line-height: 1.45; }
+  #title .how { font-size: 15px; color: #8e8169; margin-top: 30px; font-style: normal; letter-spacing: .03em; line-height: 1.6; }
+  #begin[disabled] { opacity: .45; pointer-events: none; }
+
+  #note { background: rgba(2,2,3,.72); }
+  #note .sheet {
+    width: min(92vw, 560px); max-height: calc(100vh - 150px); margin-bottom: 62px; overflow: auto; padding: clamp(22px, min(6vw, 5vh), 54px);
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(255,250,230,.5), transparent 60%),
+      radial-gradient(ellipse at 80% 90%, rgba(120,90,40,.25), transparent 55%),
+      #dccba2;
+    color: #2c1e14; font-family: var(--hand); font-style: italic; font-size: clamp(15px, min(2.4vw, 2.4vh), 21px); line-height: 1.5;
+    box-shadow: 0 30px 80px rgba(0,0,0,.8), inset 0 0 60px rgba(110,80,30,.35);
+    transform: rotate(-.6deg);
+  }
+  #note .sheet p { margin: 0 0 1em; }
+  #note .sheet .salute { font-size: 1.35em; }
+  #note .sheet .sign { text-align: right; }
+  #note .closer { position: absolute; left: 0; right: 0; bottom: max(18px, 3%); text-align: center; }
+
+  #end { background: radial-gradient(ellipse at 50% 45%, rgba(40,30,16,.5), rgba(2,2,3,.96) 72%); text-align: center; transition-duration: 3s; }
+  #end h2 { font-family: var(--caps); font-weight: 400; letter-spacing: .4em; margin: 0 -.4em 0 0; font-size: clamp(26px, 5vw, 44px); color: #e7c98f; }
+  #end p { font-style: italic; font-size: clamp(17px, 2.3vw, 22px); color: #d3c5a4; max-width: 28em; margin: 26px auto; line-height: 1.5; padding: 0 20px; }
+  #end .fin { font-family: var(--caps); letter-spacing: .5em; font-size: 12px; color: var(--brass-dim); margin: 0 0 30px; }
+
+  @media (max-aspect-ratio: 4/5) {
+    #inv { right: auto; left: 50%; top: auto; bottom: 14px; transform: translateX(-50%); flex-direction: row; gap: 9px; }
+    .slot { width: 54px; height: 54px; }
+    #caption { bottom: 96px; }
+    #inspectBar { bottom: 90px; }
+    @keyframes slotOut { to { opacity: 0; transform: scale(.3); width: 0; margin: 0 -5px; } }
+  }
+  @media (prefers-reduced-motion: reduce) { #hint.pulse { animation: none; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="c" tabindex="0" aria-label="The casket"></canvas>
+
+  <div id="hud">
+    <button id="back" class="hb" aria-label="Step back"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+    <div id="tools">
+      <button id="hint" class="hb" aria-label="Hint">?</button>
+      <button id="mute" class="hb" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button>
+    </div>
+    <div id="hintBox"><span></span><small>TAP ? AGAIN FOR MORE</small></div>
+    <div id="inv" aria-label="Inventory"></div>
+    <div id="caption" aria-live="polite"></div>
+  </div>
+
+  <div id="inspectBar">
+    <div class="name"></div>
+    <div class="desc"></div>
+    <button class="tb" id="inspectClose">Put away</button>
+  </div>
+  <div id="ghost"><img alt=""></div>
+
+  <div id="note" class="overlay">
+    <div class="sheet"></div>
+    <div class="closer"><button class="tb" id="noteClose">Fold away</button></div>
+  </div>
+
+  <div id="end" class="overlay">
+    <div>
+      <h2>VESPER</h2>
+      <p>The first star of every evening, kept in brass for a winter that never quite ended. It is yours now. Keep it from men who count the stars only to own them.</p>
+      <div class="fin">END OF THE FIRST CASKET</div>
+      <button class="tb" id="again">Wind it back</button>
+    </div>
+  </div>
+
+  <div id="title" class="overlay on">
+    <div class="inner">
+      <svg class="star" viewBox="-12 -12 24 24"><path fill="#c9a063" d="M0-11 1.6-1.6 11 0 1.6 1.6 0 11-1.6 1.6-11 0-1.6-1.6z"/><circle r="1.4" fill="#fff3d6"/></svg>
+      <h1>VESPER</h1>
+      <div class="sub">The Astronomer's Casket</div>
+      <div class="rule"></div>
+      <p>A letter, a locked box, and the one thing its maker would not let the world have.</p>
+      <button class="tb" id="begin" disabled>Preparing…</button>
+      <div class="how">Drag to look around · tap to step closer · drag the brass to move it<br>Best with sound</div>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

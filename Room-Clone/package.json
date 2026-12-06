@@ -1,0 +1,26 @@
+{
+  "name": "vesper",
+  "version": "1.0.0",
+  "description": "Vesper — The Astronomer's Casket. An original tactile puzzle-box game for the browser.",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --serve",
+    "start": "node build.mjs --serve"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mmaher88/Room-Clone.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mmaher88/Room-Clone/issues"
+  },
+  "homepage": "https://github.com/mmaher88/Room-Clone#readme",
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "private": true,
+  "type": "module"
+}
