@@ -12,6 +12,10 @@ crank lifts the whole lid through a gear train whose teeth really mesh.
 The genre is the "mysterious box on a table" school of puzzle games. The design
 here — the casket, its puzzles, the story, the art and the sound — is original.
 
+This repository also holds an unfinished rebuild of the same level in Unreal
+Engine and Blender: see
+[The Unreal and Blender version](#the-unreal-and-blender-version).
+
 ## Play
 
 ```
@@ -50,8 +54,8 @@ Hints are tiered: each press on the same puzzle says a little more.
 
 ## How it is built
 
-Everything is generated at load time: there are no model, texture or audio
-files in the repository.
+Everything in the browser game is generated at load time: `src/` holds no
+model, texture or audio files.
 
 | File | Role |
 | --- | --- |
@@ -84,3 +88,71 @@ Add one of these to the URL, as `?q=name` or `#name`:
 | `high` | The normal preset for the device, never lowered |
 | `ultra` | 2x supersampling, 8x multisampling, 4096 shadow map, never lowered |
 | `low` | Half resolution, no antialiasing |
+
+## The Unreal and Blender version
+
+`blender/` and `unreal/` hold a second build of the same level, made with
+Blender 5.3 and Unreal Engine 5.9. It is an experiment rather than a port: the
+same casket and the same puzzles, to see what heavier tools add. It is not
+finished; four of the nine puzzles can be played.
+
+![The casket in the Unreal build](unreal/renders/vesperglass_3_hero.png)
+
+![The star dial seen through the Vesper Glass](unreal/renders/vesperglass_4_dial.png)
+
+Where the browser game generates everything in code, this build uses modelled
+meshes, photographic PBR textures (CC0, from ambientCG), Lumen lighting and
+reflections, and cine cameras with real depth of field. The Vesper Glass is a
+brass-and-ebony object held in the scene, with a lens that magnifies what is
+behind it, instead of a screen effect.
+
+### Open it
+
+1. Install Unreal Engine 5.9 and open `unreal/MyProject/MyProject.uproject`.
+   The first launch compiles shaders and rebuilds its caches, so it is slow.
+2. In the Content Browser open the level `Vesper/Maps/L_Vesper`, then press
+   Play.
+
+`blender/vesper.blend` is the source scene. Its meshes and textures are
+exported to `blender/export/` and imported into the Unreal project from there.
+
+| Action | Input |
+| --- | --- |
+| Whole casket | `1`, or scroll out |
+| Front dial | `2`, or scroll in |
+| Top, dial close-up, drawer, lock side, letter | `3`, `4`, `5`, `6`, `7` |
+| Work a mechanism | drag it the way it should move |
+| Pick something up | click it |
+| Examine the medallion | click its slot |
+| Vesper Glass | click its slot or press `L` |
+| Hint | `H` |
+
+### How far it goes
+
+| Puzzle | State |
+| --- | --- |
+| 1. The hours | Playable |
+| 2. The medallion | Playable |
+| 3. The cupboard | Playable; the glass and a wheel can be taken from it |
+| 4. The Vesper Glass | Playable; it shows the letter's hidden signs |
+| 5. Three dials | Not built |
+| 6. The maze | Not built |
+| 7. The train | Not built |
+| 8. The crank | Not built |
+| 9. The orrery | Not built |
+
+### What is where
+
+| Path | Contents |
+| --- | --- |
+| `blender/vesper.blend` | Source scene: casket, room, props and materials |
+| `blender/export/` | FBX meshes and textures for Unreal, with `manifest.json` listing pivots, materials, lights and cameras |
+| `blender/renders/` | Reference renders from Blender |
+| `blender/tools/` | Script that paints the letter's hidden layer |
+| `unreal/MyProject/` | The Unreal project; the game is under `Content/Vesper` (level, Blueprints, materials, meshes, textures, UI, audio) |
+| `unreal/renders/` | Stills and Play-mode recordings from each milestone |
+| `unreal/tools/` | Build and test scripts; `dsl/` holds text copies of two Blueprint graphs |
+| `unreal/audio_src/` | Synthesised sound effects and the script that makes them |
+
+Unreal's `Saved/`, `Intermediate/` and `DerivedDataCache/` folders are not in
+the repository; the editor recreates them.
