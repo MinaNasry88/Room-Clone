@@ -1,0 +1,17 @@
+node_modules/
+dist/
+
+# Unreal Engine: caches, logs and local session data (rebuilt by the editor, machine-specific)
+unreal/MyProject/Intermediate/
+unreal/MyProject/Saved/
+unreal/MyProject/DerivedDataCache/
+unreal/MyProject/Binaries/
+unreal/MyProject/.vs/
+
+# Blender's automatic backups of the previous save
+*.blend1
+*.blend2
+
+# Python caches
+__pycache__/
+*.pyc
