@@ -153,6 +153,14 @@ out of it.
 
 ![The star risen from the opened sun](unreal/renders/orrery_star.png)
 
+The casket is walked round with the mouse. From the whole-casket view a drag
+on the bare table turns the camera about the box, and a click on any side
+leans in to it; scrolling out steps back to stand before the side just left.
+
+![The left side and the front, from the walk round](unreal/renders/walk_round_left.png)
+
+![The back and the left side](unreal/renders/walk_round_back.png)
+
 ### Open it
 
 1. Install Unreal Engine 5.9 and open `unreal/MyProject/MyProject.uproject`.
@@ -163,10 +171,16 @@ out of it.
 `blender/vesper.blend` is the source scene. Its meshes and textures are
 exported to `blender/export/` and imported into the Unreal project from there.
 
+The mouse alone is enough; the keys are shortcuts.
+
 | Action | Input |
 | --- | --- |
-| Whole casket | `1`, or scroll out (a wider view once the lid is up) |
-| Front dial | `2`, or scroll in |
+| Lean in to a side | click that side of the casket (front, either side, back, top), a loose drawer, or the letter |
+| Step back to the whole casket | scroll out, the arrow button (top left), or `1` (a wider view once the lid is up) |
+| Walk round the casket | from the whole-casket view, drag the bare table |
+| Lean in to the side you stand before | scroll in |
+| Closer still | scroll in again on the front (the dial's close-up) or on the top (over the maze) |
+| Front dial | `2` |
 | Top, dial close-up, drawer, lock side, letter | `3`, `4`, `5`, `6`, `7` |
 | Sign dials, the drawer under them | `8`, `9` |
 | Over the maze, behind the casket | `M`, `0` |
@@ -180,9 +194,9 @@ exported to `blender/export/` and imported into the Unreal project from there.
 | Wind the crank | drag it round and round, clockwise |
 | Move a world | over the orrery, drag it round the sun |
 | Take the star | click it |
-| Examine the medallion | click its slot |
+| Examine the medallion | click its slot; click empty space to put it away |
 | Vesper Glass | click its slot or press `L` |
-| Hint | `H` |
+| Hint | the `?` button (top right), or `H` |
 
 ### How far it goes
 
