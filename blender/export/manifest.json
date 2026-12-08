@@ -538,6 +538,30 @@
    ],
    "tris": 5580,
    "size": 152844
+  },
+  "SM_Train_A": {
+   "pivot": [
+    0.0625,
+    0.163,
+    0.2335
+   ],
+   "materials": [
+    "M_Brass"
+   ],
+   "tris": 4192,
+   "size": 118348
+  },
+  "SM_Train_B": {
+   "pivot": [
+    -0.048,
+    0.163,
+    0.2433
+   ],
+   "materials": [
+    "M_Brass"
+   ],
+   "tris": 6888,
+   "size": 182812
   }
  },
  "materials": {

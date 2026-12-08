@@ -620,8 +620,9 @@ def units():
         # the hand is exported pointing straight up; the game turns it
         'SM_Train_Hand': (['Train_Hand'], Vector((0, 0, 0)), ROT_B),
     }
-    for k in ('D', 'M', 'E'):
-        u['SM_Train_' + k] = (names('Train_%s_' % k), scene_pt(cen[k][0], YB + cen[k][1], TRAIN_Z), None)
+    for k in TEETH:      # A and B are the two loose wheels, there once train_wheels.py has been run
+        if names('Train_%s_' % k):
+            u['SM_Train_' + k] = (names('Train_%s_' % k), scene_pt(cen[k][0], YB + cen[k][1], TRAIN_Z), None)
     return u
 
 

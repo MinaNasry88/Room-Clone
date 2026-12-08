@@ -99,6 +99,17 @@ async def key(name, seconds=0.08):
     await call_tool(IN + 'ApplyInput', entries=[{'key': {'keyName': name}, 'value': {'x': 1, 'y': 0, 'z': 0}}], durationSeconds=seconds)
 
 
+def hold(mech, target):
+    """A hand on a BP_DialMech, with no pointer: the mech's own hand spring pulls the part towards target (in the
+    mech's units), against its detents and stops, until let_go(). Works with the editor minimised."""
+    mech.set_editor_property('Target', float(target))
+    mech.set_editor_property('Grabbed', True)
+
+
+def let_go(mech):
+    mech.set_editor_property('Grabbed', False)
+
+
 async def shot(name, res=1280):
     r = await call_tool(SC + 'CaptureGameViewport', world={'refPath': world().get_path_name()}, maxResolution=res)
     path = name if (':' in name) else SCRATCH + name

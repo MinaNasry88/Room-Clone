@@ -213,11 +213,45 @@ def save_loop(path, out, peak):
         w.writeframes(b''.join(struct.pack('<h', int(max(-1.0, min(1.0, v * k)) * 32767)) for v in out))
 
 
+def ratchet():
+    # the pawl dropping behind a tooth of the first wheel: a hard little click, and the wheel taking the knock
+    random.seed(101)
+    o = buf(0.16)
+    noise(o, 0.004, 0.7, 'bandpass', 4200, 1.2, attack=0.0003)
+    tone(o, 2300, 0.016, 0.3, f2=1500, attack=0.0005, curve=6.0)
+    tone(o, 760, 0.03, 0.2, f2=520, when=0.002, curve=6.0)
+    tone(o, 3150, 0.09, 0.04, when=0.003, curve=5.0)
+    room(o, mix=0.08, size=0.6)
+    return o
+
+
+def wheel_seat():
+    # a brass wheel dropping onto its spindle: collar on steel, then the web ringing for a moment
+    random.seed(102)
+    o = buf(0.5)
+    noise(o, 0.006, 0.55, 'bandpass', 3000, 1.3, attack=0.0004)
+    tone(o, 420, 0.07, 0.3, f2=250, curve=5.0)
+    noise(o, 0.03, 0.2, 'lowpass', 1200, when=0.004)
+    for f, v in ((1870, 0.10), (3320, 0.06), (5210, 0.03)):
+        tone(o, f, 0.28, v, when=0.004, curve=5.0)
+    room(o, mix=0.12, size=0.8)
+    return o
+
+
 if __name__ == '__main__':
+    # python synth_puzzle_sounds.py <folder> [names...]: every sound, or only the ones named.
+    # The first eight share one stream of random numbers, so they come out as before only when all are made, in
+    # this order; the two that follow seed themselves and can be made alone.
     dest = sys.argv[1]
-    for name, fn, peak in (('solve_clunk', clunk, 0.89), ('drawer_thunk', thunk, 0.8), ('catch_latch', latch, 0.7), ('pickup', pickup, 0.55), ('leaf_tick', leaf_tick, 0.5), ('whoosh', whoosh, 0.45),
-                           ('ball_hit', ball_hit, 0.6)):
-        save(dest + '/' + name + '.wav', fn(), peak)
-        print(name, 'ok')
-    save_loop(dest + '/ball_roll.wav', ball_roll(), 0.5)
-    print('ball_roll', 'ok')
+    only = sys.argv[2:]
+    if not only:
+        for name, fn, peak in (('solve_clunk', clunk, 0.89), ('drawer_thunk', thunk, 0.8), ('catch_latch', latch, 0.7), ('pickup', pickup, 0.55), ('leaf_tick', leaf_tick, 0.5), ('whoosh', whoosh, 0.45),
+                               ('ball_hit', ball_hit, 0.6)):
+            save(dest + '/' + name + '.wav', fn(), peak)
+            print(name, 'ok')
+        save_loop(dest + '/ball_roll.wav', ball_roll(), 0.5)
+        print('ball_roll', 'ok')
+    for name, fn, peak in (('ratchet', ratchet, 0.6), ('wheel_seat', wheel_seat, 0.7)):
+        if not only or name in only:
+            save(dest + '/' + name + '.wav', fn(), peak)
+            print(name, 'ok')
