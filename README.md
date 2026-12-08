@@ -93,8 +93,8 @@ Add one of these to the URL, as `?q=name` or `#name`:
 
 `blender/` and `unreal/` hold a second build of the same level, made with
 Blender 5.3 and Unreal Engine 5.9. It is an experiment rather than a port: the
-same casket and the same puzzles, to see what heavier tools add. It is not
-finished; seven of the nine puzzles can be played.
+same casket and the same puzzles, to see what heavier tools add. All nine
+puzzles can be played, through to the ending.
 
 ![The casket in the Unreal build](unreal/renders/vesperglass_3_hero.png)
 
@@ -128,6 +128,31 @@ motion carries.
 
 ![The whole train](unreal/renders/train_9_stiff.png)
 
+The crank from the drawer fits the square boss of the first wheel. Winding it
+is heavy: the wheel comes on at its own pace however fast the hand circles.
+As it turns, the camera draws back, the lid climbs on four lead screws whose
+threads stand still where they pass through the deck, the orrery rises out of
+a velvet well, and the tell-tale's hand swings from SHUT to OPEN. The
+underside of the lid is a night sky in blue enamel and gilt.
+
+![The lid climbing as the crank is wound](unreal/renders/lift_4_orrery_rising.png)
+
+![The casket open](unreal/renders/lift_5_open.png)
+
+![The orrery on its table](unreal/renders/lift_6_orrery.png)
+
+The three worlds of the orrery are pushed round the sun by hand, each arm
+clicking through twelve stations. Where they belong is shown only by the
+Vesper Glass: through its lens the table carries signs that are not there
+otherwise, and each world's ghost hangs in the air where it stood that
+winter. The ghosts are real meshes that only the lens's material can see.
+With the worlds in place the sun opens like a bud and the first star rises
+out of it.
+
+![A world pushed into its ghost, seen through the glass](unreal/renders/orrery_in_ghost.png)
+
+![The star risen from the opened sun](unreal/renders/orrery_star.png)
+
 ### Open it
 
 1. Install Unreal Engine 5.9 and open `unreal/MyProject/MyProject.uproject`.
@@ -140,16 +165,21 @@ exported to `blender/export/` and imported into the Unreal project from there.
 
 | Action | Input |
 | --- | --- |
-| Whole casket | `1`, or scroll out |
+| Whole casket | `1`, or scroll out (a wider view once the lid is up) |
 | Front dial | `2`, or scroll in |
 | Top, dial close-up, drawer, lock side, letter | `3`, `4`, `5`, `6`, `7` |
 | Sign dials, the drawer under them | `8`, `9` |
 | Over the maze, behind the casket | `M`, `0` |
+| Over the orrery | `O`, or click the orrery once the lid is up |
 | Tip the maze | click the glass to lean over it, then drag across it |
 | Work a mechanism | drag it the way it should move |
 | Pick something up | click it |
 | Take a wheel in hand | behind the casket, click the wheel's slot; click it again to put the wheel away |
 | Fit a wheel | with a wheel in hand, click a bare spindle |
+| Fit the crank | take it in hand like a wheel, then click the first wheel's square boss |
+| Wind the crank | drag it round and round, clockwise |
+| Move a world | over the orrery, drag it round the sun |
+| Take the star | click it |
 | Examine the medallion | click its slot |
 | Vesper Glass | click its slot or press `L` |
 | Hint | `H` |
@@ -164,9 +194,9 @@ exported to `blender/export/` and imported into the Unreal project from there.
 | 4. The Vesper Glass | Playable; it shows the letter's hidden signs |
 | 5. Three dials | Playable; the drawer they free holds a crank and a great wheel |
 | 6. The maze | Playable; it opens the back of the casket, where two wheels are missing from the train |
-| 7. The train | Playable; with both wheels fitted the train is whole, and too stiff to turn until the crank is built |
-| 8. The crank | Not built |
-| 9. The orrery | Not built |
+| 7. The train | Playable; with both wheels fitted the train is whole, and too stiff for a finger |
+| 8. The crank | Playable; winding it raises the lid and the orrery |
+| 9. The orrery | Playable; setting the worlds opens the sun, and taking the star ends the game |
 
 ### What is where
 
@@ -175,10 +205,10 @@ exported to `blender/export/` and imported into the Unreal project from there.
 | `blender/vesper.blend` | Source scene: casket, room, props and materials |
 | `blender/export/` | FBX meshes and textures for Unreal, with `manifest.json` listing pivots, materials, lights and cameras |
 | `blender/renders/` | Reference renders from Blender |
-| `blender/tools/` | Scripts that paint the letter's hidden layer and build the sign dials, the maze, the back face and the train's two loose wheels |
+| `blender/tools/` | Scripts that paint the letter's hidden layer and build the sign dials, the maze, the back face, the train's two loose wheels, the lift, the orrery and its hidden layer |
 | `unreal/MyProject/` | The Unreal project; the game is under `Content/Vesper` (level, Blueprints, materials, meshes, textures, UI, audio) |
 | `unreal/renders/` | Stills and Play-mode recordings from each milestone |
-| `unreal/tools/` | Build and test scripts (`maze_solver.py` is a test player for the maze); `dsl/` holds text copies of eight Blueprint graphs |
+| `unreal/tools/` | Build and test scripts (`maze_solver.py` is a test player for the maze); `dsl/` holds text copies of ten Blueprint graphs |
 | `unreal/audio_src/` | Synthesised sound effects and the script that makes them |
 
 Unreal's `Saved/`, `Intermediate/` and `DerivedDataCache/` folders are not in

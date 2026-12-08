@@ -238,10 +238,99 @@ def wheel_seat():
     return o
 
 
+def lift_rumble():
+    # the lid's weight coming onto the screws: a low body that swells and settles, with the frame creaking once
+    random.seed(103)
+    o = buf(3.0)
+    n = len(o)
+    b0, b1, b2, a1, a2 = biquad('lowpass', 85, 0.9)
+    x1 = x2 = y1 = y2 = 0.0
+    ph = 0.0
+    for i in range(n):
+        t = i / n
+        x = random.uniform(-1, 1)
+        y = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2
+        x2, x1, y2, y1 = x1, x, y1, y
+        env = min(1.0, t / 0.18) * (1 - t) ** 1.4
+        ph += 2 * math.pi * (41 + 5 * t) / SR
+        o[i] += (y * 5.0 + math.sin(ph) * 0.35 + math.sin(ph * 2.03) * 0.12) * env
+    sweep_noise(o, 0.5, 0.05, 420, 640, 9.0, when=0.5)        # a creak
+    tone(o, 96, 0.3, 0.2, f2=62, when=0.05, curve=4.0)        # the first take-up of slack
+    noise(o, 0.03, 0.12, 'lowpass', 700, when=0.05)
+    room(o, mix=0.25, size=1.4)
+    return o
+
+
+def lift_whirr(seconds=1.5, lap=0.25):
+    # the train running under the crank: teeth meeting many times a second over a soft hum; loops like ball_roll
+    random.seed(104)
+    n = int(SR * seconds); extra = int(SR * lap)
+    o = [0.0] * (n + extra)
+    b0, b1, b2, a1, a2 = biquad('bandpass', 2300, 2.2)
+    c0, c1, c2, d1, d2 = biquad('bandpass', 620, 1.4)
+    x1 = x2 = y1 = y2 = u1 = u2 = v1 = v2 = 0.0
+    mesh = 46.0 * seconds                                     # whole numbers of teeth and of hum in one loop
+    for i in range(n + extra):
+        t = i / SR
+        x = random.uniform(-1, 1)
+        y = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2
+        x2, x1, y2, y1 = x1, x, y1, y
+        v = c0 * x + c1 * u1 + c2 * u2 - d1 * v1 - d2 * v2
+        u2, u1, v2, v1 = u1, x, v1, v
+        tooth = (0.5 + 0.5 * math.cos(2 * math.pi * round(mesh) * t / seconds)) ** 3
+        hum = math.sin(2 * math.pi * round(118 * seconds) * t / seconds) * 0.06 + math.sin(2 * math.pi * round(236 * seconds) * t / seconds) * 0.025
+        o[i] = y * (0.25 + 0.75 * tooth) + v * 0.5 + hum
+    for i in range(extra):
+        k = i / extra
+        o[i] = o[i] * k + o[n + i] * (1 - k)
+    return o[:n]
+
+
+def finale_swell(seconds=16.5):
+    # the sun opening: a chord in D that gathers over three seconds, holds, and lets go; small bells climb over it
+    random.seed(105)
+    o = buf(seconds)
+    n = len(o)
+    chord = (146.83, 220.0, 293.66, 369.99, 440.0, 659.25, 880.0, 1108.73)
+    for k, f in enumerate(chord):
+        f *= 1 + (random.random() - 0.5) * 0.004
+        peak = 0.045 / (1 + k * 0.25)
+        rise = 3.0 + k * 0.25
+        w = 2 * math.pi * f / SR
+        soft = k < 3                                          # the three lowest voices are rounder: a little third and fifth partial
+        for i in range(n):
+            t = i / SR
+            if t < rise: g = peak * t / rise
+            elif t < 9.0: g = peak
+            else: g = peak * math.exp(-(t - 9.0) * 0.95)
+            s = math.sin(w * i)
+            if soft:
+                s += -math.sin(3 * w * i) / 9.0 + math.sin(5 * w * i) / 25.0
+            o[i] += s * g
+    for k, f in enumerate((1174.66, 1479.98, 1760.0, 2349.32, 1760.0, 2217.46, 2959.96)):
+        bell(o, f, 0.022, 4.0, when=1.2 + k * 0.42)
+    room(o, mix=0.5, size=1.6, damp=0.35)
+    return o
+
+
+def star_chime():
+    # the star lifted out: the pick-up's two bells, then the solve figure rising in D over a low breath
+    random.seed(106)
+    o = buf(4.6)
+    noise(o, 0.1, 0.05, 'highpass', 5000, curve=5.0)
+    bell(o, 1318.5, 0.2, 1.2)
+    bell(o, 1975.5, 0.17, 1.6, when=0.07)
+    for k, f in enumerate((369.99, 659.25, 880.0, 1174.66)):
+        bell(o, f, 0.3, 2.8, when=0.12 + k * 0.11)
+    tone(o, 73.42, 2.2, 0.4, when=0.12, attack=0.25, curve=2.2)
+    room(o, mix=0.3, size=1.5)
+    return o
+
+
 if __name__ == '__main__':
     # python synth_puzzle_sounds.py <folder> [names...]: every sound, or only the ones named.
     # The first eight share one stream of random numbers, so they come out as before only when all are made, in
-    # this order; the two that follow seed themselves and can be made alone.
+    # this order; the ones that follow seed themselves and can be made alone.
     dest = sys.argv[1]
     only = sys.argv[2:]
     if not only:
@@ -251,7 +340,11 @@ if __name__ == '__main__':
             print(name, 'ok')
         save_loop(dest + '/ball_roll.wav', ball_roll(), 0.5)
         print('ball_roll', 'ok')
-    for name, fn, peak in (('ratchet', ratchet, 0.6), ('wheel_seat', wheel_seat, 0.7)):
+    for name, fn, peak in (('ratchet', ratchet, 0.6), ('wheel_seat', wheel_seat, 0.7), ('lift_rumble', lift_rumble, 0.8),
+                           ('finale_swell', finale_swell, 0.7), ('star_chime', star_chime, 0.7)):
         if not only or name in only:
             save(dest + '/' + name + '.wav', fn(), peak)
             print(name, 'ok')
+    if not only or 'lift_whirr' in only:
+        save_loop(dest + '/lift_whirr.wav', lift_whirr(), 0.45)
+        print('lift_whirr', 'ok')

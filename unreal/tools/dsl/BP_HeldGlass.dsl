@@ -1,11 +1,3 @@
-(event `self.ReceiveBeginPlay`
-  (if (`KismetSystemLibrary.IsValid` (`self.Rim`))
-    (`self.SetActorHiddenInGame` (`self.Rim`) true)
-    (`self.SetActorEnableCollision` (`self.Rim`) false))
-  (if (`KismetSystemLibrary.IsValid` (`self.Lens`))
-    (`self.SetActorHiddenInGame` (`self.Lens`) true)
-    (`self.SetActorEnableCollision` (`self.Lens`) false)))
-
 (event `self.ReceiveTick`
   (params (DeltaSeconds :type "Float (single-precision)"))
   (bind _returnvalue (`GameplayStatics.GetPlayerController` 0))
@@ -26,7 +18,7 @@
   (set `self.Amt` (`KismetMathLibrary.FInterpTo` (`self.Amt`) (select `bool` _returnvalue_8 :`true` 1.0) DeltaSeconds 9.0))
   (if (and (> (`self.Amt`) 0.02) (`KismetSystemLibrary.IsValid` (`self.Rim`)))
     (set `self.Dir` (`KismetMathLibrary.SelectVector` (`KismetMathLibrary.Normal` (- (`self.AimAt`) _returnvalue_3)) (`KismetMathLibrary.SelectVector` _worlddirection (`KismetMathLibrary.GetForwardVector` _returnvalue_4) _returnvalue_5) (`self.UseAim`)))
-    (bind (_outhit _returnvalue_9) (`KismetSystemLibrary.SphereTraceSingle` (+ _returnvalue_3 (* (`self.Dir`) 14.0)) (+ _returnvalue_3 (* (`self.Dir`) (`self.Reach`))) (`self.Radius`) "TraceTypeQuery1" true))
+    (bind (_outhit _returnvalue_9) (`KismetSystemLibrary.SphereTraceSingle` (+ _returnvalue_3 (* (`self.Dir`) (+ 14.0 (`self.StartMore`)))) (+ _returnvalue_3 (* (`self.Dir`) (`self.Reach`))) (`self.Radius`) "TraceTypeQuery1" true))
     (bind (_bblockinghit _binitialoverlap _time _distance _location _impactpoint _normal) (`GameplayStatics.BreakHitResult` _outhit))
     (bind _returnvalue_10 (`KismetMathLibrary.SelectVector` _location (+ _returnvalue_3 (* (`self.Dir`) (`self.FreeDist`))) _returnvalue_9))
     (bind _returnvalue_11 (`KismetMathLibrary.Normal` (+ (`KismetMathLibrary.Normal` (- _returnvalue_3 _returnvalue_10)) (* (`KismetMathLibrary.SelectVector` _normal (* (`self.Dir`) -1.0) _returnvalue_9) (`self.Lean`)))))
@@ -77,5 +69,13 @@
       (set `self.OldCam` null)
       (`self.SetActorHiddenInGame` (`self.Rim`) true)
       (`self.SetActorHiddenInGame` (`self.Lens`) true))))
+
+(event `self.ReceiveBeginPlay`
+  (if (`KismetSystemLibrary.IsValid` (`self.Rim`))
+    (`self.SetActorHiddenInGame` (`self.Rim`) true)
+    (`self.SetActorEnableCollision` (`self.Rim`) false))
+  (if (`KismetSystemLibrary.IsValid` (`self.Lens`))
+    (`self.SetActorHiddenInGame` (`self.Lens`) true)
+    (`self.SetActorEnableCollision` (`self.Lens`) false)))
 
 (fn `UserConstructionScript`)

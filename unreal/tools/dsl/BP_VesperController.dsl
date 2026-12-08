@@ -1,57 +1,136 @@
 (event `Key|H`
   (params (Key :type "Key Structure"))
   (:`Pressed`
-    (if (`self.PinsDown`)
-      (if (`self.SignsDrawerSeen`)
-        (if (and (== (`self.ViewTag`) "Cam.SignsDrawer") (not (and (or (`self.HasGreat`) (`self.PlacedGreat`)) (`self.HasCrank`))))
-          (`self.ShowCaption` "Take what the drawer holds: click the crank, and the great wheel." 7.0)
-          (elif (`self.MazeDone`)
-            (if (== (`self.ViewTag`) "Cam.Back")
-              (if (`self.TrainWhole`)
-                (`self.ShowCaption` "The train is whole, and too stiff for a finger. The first wheel ends in a square boss: the crank is made for it." 9.0)
-                (elif (!= (`self.InHand`) "None")
-                  (`self.ShowCaption` "Offer the wheel to a bare spindle: click the spindle. Each wheel fits one place only." 8.0)
-                  (elif (or (`self.HasWheel`) (`self.HasGreat`))
-                    (`self.ShowCaption` "Two spindles stand bare. Click a wheel in your inventory to take it in hand, then click the spindle it belongs on." 9.0)
-                    (else
-                      (`self.ShowCaption` "A train of wheels, with a place still empty. A great wheel lies in the drawer under the three dials: press 9." 9.0)))))
-              (else
-                (`self.ShowCaption` "Two doors have sprung open on the back of the casket: press 0." 7.0)))
-            (elif (== (`self.ViewTag`) "Cam.Maze")
-              (`self.ShowCaption` "Drag across the glass to tip the tray. Every ring has a gap: walk the ball inward, ring by ring, to the hole at the centre." 9.0)
-              (else
-                (`self.ShowCaption` "The lid holds a steel ball in a ring maze. Lean over it: click the glass, or press M." 8.0)))))
-        (else
-          (`self.ShowCaption` "The drawer under the three dials is free. Draw it out: a crank and a great wheel lie inside." 8.0)))
-      (elif (`self.DoorOpen`)
-        (if (and (`self.HasGlass`) (or (`self.HasWheel`) (`self.PlacedSmall`)))
-          (if (`self.SignsSeen`)
-            (if (== (`self.ViewTag`) "Cam.Signs")
-              (`self.ShowCaption` "Set the dials left to right: comet, crescent moon, ringed world, each under its pointer." 8.0)
-              (else
-                (`self.ShowCaption` "A comet, a moon, a ringed world, in that order. The left face of the casket has three dials: press 8." 9.0)))
-            (elif (`self.GlassOn`)
-              (`self.ShowCaption` "Carry the glass over the letter. Press 7 to lean in, and look where the page is bare." 8.0)
-              (else
-                (`self.ShowCaption` "The letter promised more, for the glass alone. Raise the glass (click it, or press L) and read the letter again: press 7." 9.0))))
+    (if (`self.LidUp`)
+      (if (`self.Ended`)
+        _
+        (elif (`self.StarUp`)
+          (if (== (`self.ViewTag`) "Cam.Orrery")
+            (`self.ShowCaption` "The star stands free of the sun. Take it." 7.0)
+            (else
+              (`self.ShowCaption` "The star has risen out of the sun. Lean in to it: press O." 7.0)))
+          (elif (`self.OrreryDone`)
+            (`self.ShowCaption` "Watch the sun." 4.0)
+            (elif (!= (`self.ViewTag`) "Cam.Orrery")
+              (`self.ShowCaption` "Three small worlds have risen under the lid. Lean in to them: click the orrery, or press O." 8.0)
+              (elif (`self.GlassOn`)
+                (`self.ShowCaption` "Push each world round until it stands inside its own ghost: the red world over the star, the ringed world over the ringed sign, the pale world over the crescent." 11.0)
+                (elif (`self.GhostSaid`)
+                  (`self.ShowCaption` "The glass shows where each world stood that winter. Raise it again (press L), and push each world into its ghost." 9.0)
+                  (else
+                    (`self.ShowCaption` "Each world can be pushed around the sun. The glass shows where each stood that winter: raise it (click it, or press L) and look at the orrery through it." 11.0))))))))
+      (elif (`self.PinsDown`)
+        (if (`self.SignsDrawerSeen`)
+          (if (and (== (`self.ViewTag`) "Cam.SignsDrawer") (not (and (or (`self.HasGreat`) (`self.PlacedGreat`)) (or (`self.HasCrank`) (`self.CrankOn`)))))
+            (`self.ShowCaption` "Take what the drawer holds: click the crank, and the great wheel." 7.0)
+            (elif (`self.MazeDone`)
+              (if (== (`self.ViewTag`) "Cam.Back")
+                (if (== (`self.InHand`) "Crank")
+                  (`self.ShowCaption` "Offer the crank to the first wheel: click the square boss at its centre." 7.0)
+                  (elif (and (`self.CrankOn`) (`self.TrainWhole`))
+                    (`self.ShowCaption` "Wind the crank: drag it round and round, clockwise." 7.0)
+                    (elif (and (`self.TrainWhole`) (`self.HasCrank`))
+                      (`self.ShowCaption` "The train is whole, and too stiff for a finger. The first wheel ends in a square boss, and the crank fits it: click the crank in your inventory, then the boss." 10.0)
+                      (elif (`self.TrainWhole`)
+                        (`self.ShowCaption` "The train is whole, and too stiff for a finger. It wants the crank that lies in the drawer under the three dials: press 9." 9.0)
+                        (elif (!= (`self.InHand`) "None")
+                          (`self.ShowCaption` "Offer the wheel to a bare spindle: click the spindle. Each wheel fits one place only." 8.0)
+                          (elif (or (`self.HasWheel`) (`self.HasGreat`))
+                            (`self.ShowCaption` "Two spindles stand bare. Click a wheel in your inventory to take it in hand, then click the spindle it belongs on." 9.0)
+                            (else
+                              (`self.ShowCaption` "A train of wheels, with a place still empty. A great wheel lies in the drawer under the three dials: press 9." 9.0))))))))
+                (else
+                  (`self.ShowCaption` "Two doors have sprung open on the back of the casket: press 0." 7.0)))
+              (elif (== (`self.ViewTag`) "Cam.Maze")
+                (`self.ShowCaption` "Drag across the glass to tip the tray. Every ring has a gap: walk the ball inward, ring by ring, to the hole at the centre." 9.0)
+                (else
+                  (`self.ShowCaption` "The lid holds a steel ball in a ring maze. Lean over it: click the glass, or press M." 8.0)))))
           (else
-            (`self.ShowCaption` "The little cupboard stands open. Take what it holds." 7.0)))
-        (elif (`self.KeyInLock`)
-          (`self.ShowCaption` "The key stands in the lock. Turn it by hand, a quarter turn clockwise." 7.0)
-          (elif (`self.HasKey`)
-            (if (== (`self.ViewTag`) "Cam.Lock")
-              (`self.ShowCaption` "A small brass tear hangs over the keyhole. Swing it all the way aside, then click the keyhole." 8.0)
-              (else
-                (`self.ShowCaption` "A key wants a lock. Try another face of the casket: press 6 for the right-hand side." 7.0)))
-            (elif (`self.HasMedallion`)
-              (if (`self.Inspecting`)
-                (`self.ShowCaption` "Its upper leaf turns against the lower. Drag it a quarter turn, clockwise." 7.0)
+            (`self.ShowCaption` "The drawer under the three dials is free. Draw it out: a crank and a great wheel lie inside." 8.0)))
+        (elif (`self.DoorOpen`)
+          (if (and (`self.HasGlass`) (or (`self.HasWheel`) (`self.PlacedSmall`)))
+            (if (`self.SignsSeen`)
+              (if (== (`self.ViewTag`) "Cam.Signs")
+                (`self.ShowCaption` "Set the dials left to right: comet, crescent moon, ringed world, each under its pointer." 8.0)
                 (else
-                  (`self.ShowCaption` "The medallion deserves a closer look. Click it in your inventory." 6.0)))
-              (elif (`self.Solved`)
-                (`self.ShowCaption` "The drawer under the front face is loose. Draw it out and take what lies inside." 7.0)
+                  (`self.ShowCaption` "A comet, a moon, a ringed world, in that order. The left face of the casket has three dials: press 8." 9.0)))
+              (elif (`self.GlassOn`)
+                (`self.ShowCaption` "Carry the glass over the letter. Press 7 to lean in, and look where the page is bare." 8.0)
                 (else
-                  (`self.ShowCaption` "Bring the sixth hour beneath the mark, and set the jewel upon it." 8.0))))))))))
+                  (`self.ShowCaption` "The letter promised more, for the glass alone. Raise the glass (click it, or press L) and read the letter again: press 7." 9.0))))
+            (else
+              (`self.ShowCaption` "The little cupboard stands open. Take what it holds." 7.0)))
+          (elif (`self.KeyInLock`)
+            (`self.ShowCaption` "The key stands in the lock. Turn it by hand, a quarter turn clockwise." 7.0)
+            (elif (`self.HasKey`)
+              (if (== (`self.ViewTag`) "Cam.Lock")
+                (`self.ShowCaption` "A small brass tear hangs over the keyhole. Swing it all the way aside, then click the keyhole." 8.0)
+                (else
+                  (`self.ShowCaption` "A key wants a lock. Try another face of the casket: press 6 for the right-hand side." 7.0)))
+              (elif (`self.HasMedallion`)
+                (if (`self.Inspecting`)
+                  (`self.ShowCaption` "Its upper leaf turns against the lower. Drag it a quarter turn, clockwise." 7.0)
+                  (else
+                    (`self.ShowCaption` "The medallion deserves a closer look. Click it in your inventory." 6.0)))
+                (elif (`self.Solved`)
+                  (`self.ShowCaption` "The drawer under the front face is loose. Draw it out and take what lies inside." 7.0)
+                  (else
+                    (`self.ShowCaption` "Bring the sixth hour beneath the mark, and set the jewel upon it." 8.0)))))))))))
+
+(event `GoToView`
+  (params (Tag :type Name) (Blend :type "Float (single-precision)"))
+  (if (and (not (`self.Inspecting`)) (>= (`GameplayStatics.GetTimeSeconds`) (`self.ViewLock`)))
+    (set `self.ViewTag` Tag)
+    (if (!= Tag "Cam.Back")
+      (set `self.InHand` "None"))
+    (bind _outactors (`GameplayStatics.GetAllActorsWithTag` Tag))
+    (for _array_element _outactors
+      (`self.SetViewTargetWithBlend` _array_element Blend "VTBlend_EaseInOut" 2.0))))
+
+(event `ToggleGlass`
+  (if (and (`self.HasGlass`) (not (`self.Inspecting`)) (not (`self.Lifting`)) (not (`self.OrreryDone`)))
+    (set `self.GlassOn` (not (`self.GlassOn`)))
+    (if (`self.GlassOn`)
+      (set `self.InHand` "None"))
+    (`GameplayStatics.PlaySound2D` (`self.GlassSound`))
+    (if (and (`self.GlassOn`) (not (`self.GlassUsed`)))
+      (set `self.GlassUsed` true)
+      (`self.ShowCaption` "The glass follows your hand. Look at old things through it." 6.0))))
+
+(event `Key|O`
+  (params (Key :type "Key Structure"))
+  (:`Pressed`
+    (`self.OrreryView`)))
+
+(event `OrreryView`
+  (if (and (`self.LidUp`) (not (`self.Ended`)))
+    (`self.GoToView` "Cam.Orrery" 1.6)
+    (if (not (`self.OrrerySaid`))
+      (set `self.OrrerySaid` true)
+      (`self.ShowCaption` "Three worlds on three arms. Each can be pushed around the sun." 8.0))))
+
+(event `GhostsSeen`
+  (if (not (`self.GhostSaid`))
+    (set `self.GhostSaid` true)
+    (`self.ShowCaption` "Through the glass three ghosts hang in the air: each world, where it stood that winter." 9.0)))
+
+(event `FinaleStart`
+  (set `self.OrreryDone` true)
+  (set `self.GlassOn` false)
+  (set `self.ViewLock` 0.0)
+  (`self.GoToView` "Cam.Orrery" 1.2)
+  (set `self.ViewLock` (+ (`GameplayStatics.GetTimeSeconds`) 5.0))
+  (`self.ShowCaption` "Each world stands where it stood that winter. The sun begins to open." 5.0))
+
+(event `StarRisen`
+  (set `self.StarUp` true)
+  (`self.ShowCaption` "There it is. The first star of every evening, kept in brass." 9.0))
+
+(event `StarTaken`
+  (set `self.Ended` true)
+  (set `self.GlassOn` false)
+  (set `self.ViewLock` (+ (`GameplayStatics.GetTimeSeconds`) 1000000.0))
+  (set `self.CaptionUntil` 0.0))
 
 (event `self.ReceiveTick`
   (params (DeltaSeconds :type "Float (single-precision)"))
@@ -109,10 +188,106 @@
     (bind _y_4 (`self.SlotOffset` "Crank"))
     (set `self.CrankA` (`KismetMathLibrary.FInterpTo` (`self.CrankA`) (select `bool` (`self.HasCrank`) :`true` 1.0) DeltaSeconds 5.0))
     (set `self.CrankY` (`KismetMathLibrary.FInterpTo` (`self.CrankY`) _y_4 DeltaSeconds 7.0))
-    (set `self.CrankHotA` (`KismetMathLibrary.FInterpTo` (`self.CrankHotA`) (select `bool` (> (`self.CrankHot`) 0.5) :`true` 1.0) DeltaSeconds 12.0))
+    (set `self.CrankHotA` (`KismetMathLibrary.FInterpTo` (`self.CrankHotA`) (select `bool` (or (> (`self.CrankHot`) 0.5) (== (`self.InHand`) "Crank")) :`true` 1.0) DeltaSeconds 12.0))
     (`Widget.SetRenderOpacity` (`self.CrankWidget`) (`self.CrankA`))
     (`Widget.SetRenderTranslation` (`self.CrankWidget`) (`KismetMathLibrary.MakeVector2D` 0.0 (`self.CrankY`)))
     (`Widget.SetRenderScale` (`/Game/Vesper/UI/WBP_Inventory.ItemSlot` (`self.CrankWidget`)) (`KismetMathLibrary.MakeVector2D` (* (+ (+ 0.3 (* 0.7 (`self.CrankA`))) (* 0.22 (`KismetMathLibrary.Sin` (* (`self.CrankA`) 3.14159)))) (+ 1.0 (* 0.1 (`self.CrankHotA`)))) (* (+ (+ 0.3 (* 0.7 (`self.CrankA`))) (* 0.22 (`KismetMathLibrary.Sin` (* (`self.CrankA`) 3.14159)))) (+ 1.0 (* 0.1 (`self.CrankHotA`))))))))
+
+(event `Key|LeftMouseButton` :consume false
+  (params (Key :type "Key Structure"))
+  (:`Pressed`
+    (if (`self.Inspecting`)
+      _
+      (elif (> (`self.GlassHot`) 0.5)
+        (`self.ToggleGlass`)
+        (elif (> (`self.WheelHot`) 0.5)
+          (`self.TakeInHand` "Wheel")
+          (elif (> (`self.GreatHot`) 0.5)
+            (`self.TakeInHand` "Great")
+            (elif (> (`self.CrankHot`) 0.5)
+              (`self.TakeInHand` "Crank"))))))))
+
+(event `TakeInHand`
+  (params (Id :type Name))
+  (if (not (or (and (== Id "Wheel") (`self.HasWheel`)) (and (== Id "Great") (`self.HasGreat`)) (and (== Id "Crank") (`self.HasCrank`))))
+    _
+    (elif (and (== (`self.ViewTag`) "Cam.Back") (`self.BackOpen`) (not (`self.Lifting`)))
+      (if (== (`self.InHand`) Id)
+        (set `self.InHand` "None")
+        (else
+          (set `self.InHand` Id)
+          (set `self.GlassOn` false)
+          (`GameplayStatics.PlaySound2D` (`self.HandSound`) 0.45 1.3)
+          (if (== Id "Crank")
+            (if (not (`self.CrankSaid`))
+              (set `self.CrankSaid` true)
+              (`self.ShowCaption` "The crank is in your hand. Its socket is square: offer it to the first wheel." 7.0))
+            (elif (`self.HandSaid`)
+              _
+              (else
+                (set `self.HandSaid` true)
+                (`self.ShowCaption` "The wheel is in your hand. Offer it to a spindle." 6.0))))))
+      (elif (== Id "Wheel")
+        (`self.ShowCaption` "Twelve teeth, cut by hand. The bore is worn to fit one spindle and no other." 7.0)
+        (elif (== Id "Great")
+          (`self.ShowCaption` "Twenty-four teeth in red bronze. Heavy for its size." 7.0)
+          (elif (`self.TrainWhole`)
+            (`self.ShowCaption` "The square socket is worn bright with use. The first wheel of the train ends in a square to match." 8.0)
+            (else
+              (`self.ShowCaption` "The square socket is worn bright with use. Someone wound this often." 7.0))))))))
+
+(event `WheelSeated`
+  (params (Id :type Name))
+  (set `self.InHand` "None")
+  (if (== Id "Wheel")
+    (set `self.HasWheel` false)
+    (set `self.WheelRes` false)
+    (set `self.PlacedSmall` true)
+    (else
+      (set `self.HasGreat` false)
+      (set `self.GreatRes` false)
+      (set `self.PlacedGreat` true)))
+  (if (and (`self.PlacedSmall`) (`self.PlacedGreat`))
+    (`KismetSystemLibrary.Delay` 0.9)
+    (set `self.TrainWhole` true)
+    (if (`self.CrankOn`)
+      (`self.ShowCaption` "The train is whole. Now wind the crank: round and round." 8.0)
+      (else
+        (`self.ShowCaption` "The train is whole. It wants only a hand to drive it." 8.0)))
+    (elif (== Id "Wheel")
+      (`self.ShowCaption` "The small wheel drops home, and its teeth find their neighbours." 6.0)
+      (else
+        (`self.ShowCaption` "The great wheel drops home, and its teeth find their neighbours." 6.0)))))
+
+(event `Key|One`
+  (params (Key :type "Key Structure"))
+  (:`Pressed`
+    (if (`self.LidUp`)
+      (`self.GoToView` "Cam.Open" 1.4)
+      (else
+        (`self.GoToView` "Cam.Hero" 1.4)))))
+
+(event `CrankSeated`
+  (set `self.InHand` "None")
+  (set `self.HasCrank` false)
+  (set `self.CrankRes` false)
+  (set `self.CrankOn` true)
+  (if (and (`self.PlacedSmall`) (`self.PlacedGreat`))
+    (`self.ShowCaption` "The crank sits home on its square. Wind it: round and round." 7.0)
+    (elif (or (`self.PlacedSmall`) (`self.PlacedGreat`))
+      (`self.ShowCaption` "The crank turns the first wheel, but the train is still broken: one spindle stands bare." 8.0)
+      (else
+        (`self.ShowCaption` "The crank turns the first wheel, but the train is broken in two places." 8.0)))))
+
+(event `LiftStarted`
+  (`self.ShowCaption` "Something heavy begins to climb." 4.0))
+
+(event `LiftDone`
+  (set `self.LidUp` true)
+  (`KismetSystemLibrary.Delay` 0.6)
+  (`self.GoToView` "Cam.Open" 3.0)
+  (`KismetSystemLibrary.Delay` 3.2)
+  (`self.ShowCaption` "The casket stands open like a lantern. Three small worlds wait inside." 9.0))
 
 (event `ItemLifted`
   (params (Line :type Text) (View :type Name) (Id :type Name))
@@ -151,23 +326,6 @@
             (set `self.HasMedallion` true)
             (if (`KismetSystemLibrary.IsValid` (`self.InventoryWidget`))
               (`Widget.SetVisibility` (`self.InventoryWidget`) "SelfHitTestInvisible"))))))))
-
-(event `Key|LeftMouseButton` :consume false
-  (params (Key :type "Key Structure"))
-  (:`Pressed`
-    (if (`self.Inspecting`)
-      _
-      (elif (> (`self.GlassHot`) 0.5)
-        (`self.ToggleGlass`)
-        (elif (> (`self.WheelHot`) 0.5)
-          (`self.TakeInHand` "Wheel")
-          (elif (> (`self.GreatHot`) 0.5)
-            (`self.TakeInHand` "Great")
-            (elif (> (`self.CrankHot`) 0.5)
-              (if (`self.TrainWhole`)
-                (`self.ShowCaption` "The square socket is worn bright with use. The first wheel of the train ends in a square to match." 8.0)
-                (else
-                  (`self.ShowCaption` "The square socket is worn bright with use. Someone wound this often." 7.0))))))))))
 
 (event `self.ReceiveBeginPlay`
   (set `self.bShowMouseCursor` true)
@@ -213,65 +371,6 @@
   (`self.GoToView` "Cam.Dial" 2.5)
   (`KismetSystemLibrary.Delay` 2.2)
   (`self.ShowCaption` "Bring the sixth hour beneath the mark, and set the jewel upon it." 10.0))
-
-(event `GoToView`
-  (params (Tag :type Name) (Blend :type "Float (single-precision)"))
-  (if (not (`self.Inspecting`))
-    (set `self.ViewTag` Tag)
-    (if (!= Tag "Cam.Back")
-      (set `self.InHand` "None"))
-    (bind _outactors (`GameplayStatics.GetAllActorsWithTag` Tag))
-    (for _array_element _outactors
-      (`self.SetViewTargetWithBlend` _array_element Blend "VTBlend_EaseInOut" 2.0))))
-
-(event `ToggleGlass`
-  (if (and (`self.HasGlass`) (not (`self.Inspecting`)) (not (`self.Lifting`)))
-    (set `self.GlassOn` (not (`self.GlassOn`)))
-    (if (`self.GlassOn`)
-      (set `self.InHand` "None"))
-    (`GameplayStatics.PlaySound2D` (`self.GlassSound`))
-    (if (and (`self.GlassOn`) (not (`self.GlassUsed`)))
-      (set `self.GlassUsed` true)
-      (`self.ShowCaption` "The glass follows your hand. Look at old things through it." 6.0))))
-
-(event `TakeInHand`
-  (params (Id :type Name))
-  (if (not (or (and (== Id "Wheel") (`self.HasWheel`)) (and (== Id "Great") (`self.HasGreat`))))
-    _
-    (elif (and (== (`self.ViewTag`) "Cam.Back") (`self.BackOpen`) (not (`self.Lifting`)))
-      (if (== (`self.InHand`) Id)
-        (set `self.InHand` "None")
-        (else
-          (set `self.InHand` Id)
-          (set `self.GlassOn` false)
-          (`GameplayStatics.PlaySound2D` (`self.HandSound`) 0.45 1.3)
-          (if (not (`self.HandSaid`))
-            (set `self.HandSaid` true)
-            (`self.ShowCaption` "The wheel is in your hand. Offer it to a spindle." 6.0))))
-      (elif (== Id "Wheel")
-        (`self.ShowCaption` "Twelve teeth, cut by hand. The bore is worn to fit one spindle and no other." 7.0)
-        (else
-          (`self.ShowCaption` "Twenty-four teeth in red bronze. Heavy for its size." 7.0))))))
-
-(event `WheelSeated`
-  (params (Id :type Name))
-  (set `self.InHand` "None")
-  (if (== Id "Wheel")
-    (set `self.HasWheel` false)
-    (set `self.WheelRes` false)
-    (set `self.PlacedSmall` true)
-    (else
-      (set `self.HasGreat` false)
-      (set `self.GreatRes` false)
-      (set `self.PlacedGreat` true)))
-  (if (and (`self.PlacedSmall`) (`self.PlacedGreat`))
-    (`KismetSystemLibrary.Delay` 0.9)
-    (set `self.TrainWhole` true)
-    (`self.ShowCaption` "The train is whole. It wants only a hand to drive it." 8.0)
-    (elif (== Id "Wheel")
-      (`self.ShowCaption` "The small wheel drops home, and its teeth find their neighbours." 6.0)
-      (else
-        (`self.ShowCaption` "The great wheel drops home, and its teeth find their neighbours." 6.0)))))
 
 (event `TrainStiff`
   (if (> (- (`GameplayStatics.GetTimeSeconds`) (`self.StiffAt`)) 9.0)
@@ -368,11 +467,6 @@
   (params (Key :type "Key Structure"))
   (:`Pressed`
     (`self.GoToView` "Cam.Close" 1.4)))
-
-(event `Key|One`
-  (params (Key :type "Key Structure"))
-  (:`Pressed`
-    (`self.GoToView` "Cam.Hero" 1.4)))
 
 (event `Key|Two`
   (params (Key :type "Key Structure"))

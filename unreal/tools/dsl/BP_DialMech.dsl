@@ -136,6 +136,8 @@
     (else
       (set `local.F` 0.0)
       (if (`self.Grabbed`)
+        (if (and (> (`self.MaxLead`) 0.0) (> (`self.Target`) (+ (`self.X`) (`self.MaxLead`))))
+          (set `self.Target` (+ (`self.X`) (`self.MaxLead`))))
         (set `local.F` (- (* (`self.HandK`) (- (`KismetMathLibrary.FClamp` (`self.Target`) (- (`self.MinX`) 0.0007) (+ (`self.MaxX`) 0.0007)) (`self.X`))) (* (`self.HandC`) (`self.V`)))))
       (if (> (`self.DetentPitch`) 0.0)
         (set `local.F` (- (`local.F`) (* (`self.DetentStrength`) (`KismetMathLibrary.Sin` (* (/ (`self.X`) (`self.DetentPitch`)) 6.283185307179586))))))

@@ -6,7 +6,19 @@
 # projected straight down onto whatever opaque surface lies inside the letter's slab, at the very surface
 # point each lens pixel shows. Nothing of that writing exists outside this shader.
 # The lens mesh (SM_Niche_Glass_Lens) has its pivot at the lens centre and its axis along local X.
+#
+# The caller sets, in the namespace this runs in: SAVE, HID_GAIN, HID_SHADE, EDGE_GLOW, GLINT_W, GLINT_C, REFLECT,
+# ROUGH (build_orrery.build_lens() reads them back from the material as it stands, so tuned values survive).
+# MPC_Vesper and T_Orrery_Hidden must exist (build_orrery.py makes them).
 import unreal
+
+ORR_ORIGIN = globals().get('ORR_ORIGIN', (0.0, 0.0, 33.65))      # the middle of the orrery's table top, once it is up
+ORR_SIZE = globals().get('ORR_SIZE', 23.6)                       # side of the square T_Orrery_Hidden covers, cm
+ORR_GAIN = globals().get('ORR_GAIN', 9.0)
+ORR_SHADE = globals().get('ORR_SHADE', 0.45)
+GHOST_PX = globals().get('GHOST_PX', 1.5)                        # half-width of a ghost's outline, pixels
+GHOST_RIM = globals().get('GHOST_RIM', 5.0)
+GHOST_FILL = globals().get('GHOST_FILL', 1.1)
 
 EAL = unreal.EditorAssetLibrary
 mel = unreal.MaterialEditingLibrary
@@ -222,7 +234,80 @@ HID_B = ('float pulse = 0.82 + 0.18 * sin(T * 2.2 + G.x * 9.0 + G.y * 5.0);\n'
 hid_b = Custom('HiddenInk', HID_B, CM.CMOT_FLOAT4, [('G', hid_a), ('Tex', htex), ('Col', hcol), ('Gain', hgain), ('Halo', hhalo), ('Shade', hshade), ('T', tm)], 1700, 1200)
 glow = E(unreal.MaterialExpressionComponentMask, 1960, 1150, r=True, g=True, b=True, a=False); C(hid_b, '', glow, 'Input')
 shade = E(unreal.MaterialExpressionComponentMask, 1960, 1300, r=False, g=False, b=False, a=True); C(hid_b, '', shade, 'Input')
-em = Add(Mul(graded, shade, 2150, 300), glow, 2300, 300)
+base = Mul(graded, shade, 2150, 300)
+
+# ---- the orrery (puzzle 9). Two things only the glass shows there, both scaled by MPC_Vesper.OrreryGhost (the
+# game raises it once the lid is up):
+#   the marks on its table: T_Orrery_Hidden laid flat over the table (texture right = world +X, down = world +Y),
+#   on whatever opaque surface lies in the slab OrreryZ about OrreryOrigin;
+#   the ghosts: anything drawn into custom depth and nowhere else (the three ghost arms) shows as a pale shape with
+#   a bright outline, dimmer where something real stands in front of it.
+mpc = unreal.load_asset(MDIR + 'MPC_Vesper')
+og = E(unreal.MaterialExpressionCollectionParameter, 420, 3500)
+og.set_editor_property('collection', mpc)
+og.set_editor_property('parameter_name', 'OrreryGhost')
+oro = V('OrreryOrigin', ORR_ORIGIN, 420, 3600)
+ooc = E(unreal.MaterialExpressionSubtract, 640, 3600); C(oro, '', ooc, 'A'); C(camp, '', ooc, 'B')
+osz = P('OrrerySize', ORR_SIZE, 420, 3800)
+ozr = V('OrreryZ', (-0.3, 0.5, 0.0), 420, 3900)
+ORR_A = ('float3 Cam = ResolvedView.TranslatedWorldCameraOrigin;\n'
+         'float3 Behind = Cam + (TW - Cam) * Ratio;\n'
+         'float3 Q = Behind - Rw * K;\n'
+         'float4 Clip = mul(float4(Q, 1.0), ResolvedView.TranslatedWorldToClip);\n'
+         'float3 Wp = Cam + (Q - Cam) * (SD2 / max(Clip.w, 0.001));\n'
+         'float3 rel = (Wp - Cam) - OC;\n'
+         'float gate = step(Zr.x, rel.z) * step(rel.z, Zr.y) * step(length(rel.xy), Size * 0.5);\n'
+         'return float3(rel.x / Size + 0.5, rel.y / Size + 0.5, gate);')
+orr_a = Custom('OrreryUV', ORR_A, CM.CMOT_FLOAT3, [('TW', tw), ('Ratio', ratio), ('Rw', rw), ('K', k), ('SD2', sd2), ('OC', ooc), ('Size', osz), ('Zr', ozr)], 900, 3600)
+ouv = E(unreal.MaterialExpressionComponentMask, 1180, 3600, r=True, g=True, b=False, a=False); C(orr_a, '', ouv, 'Input')
+otex = E(unreal.MaterialExpressionTextureSampleParameter2D, 1340, 3600, parameter_name='OrreryTex')
+otex.set_editor_property('texture', unreal.load_asset('/Game/Vesper/Textures/T_Orrery_Hidden'))
+otex.set_editor_property('sampler_type', unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
+out['orrery_tex_pin'] = Ctry(ouv, '', otex, ('UVs', 'Coordinates'))
+ogain = P('OrreryGain', ORR_GAIN, 1340, 3900)
+oshade = P('OrreryShade', ORR_SHADE, 1340, 4000)
+ORR_B = ('float pulse = 0.85 + 0.15 * sin(T * 1.9 + G.x * 7.0 + G.y * 4.0);\n'
+         'float ink = (Tex.r + Tex.g * Halo) * G.z * On;\n'
+         'return float4(Col * (ink * pulse * Gain), 1.0 - Shade * G.z * On);')
+orr_b = Custom('OrreryInk', ORR_B, CM.CMOT_FLOAT4, [('G', orr_a), ('Tex', otex), ('Col', hcol), ('Gain', ogain), ('Halo', hhalo), ('Shade', oshade), ('On', og), ('T', tm)], 1700, 3700)
+oglow = E(unreal.MaterialExpressionComponentMask, 1960, 3650, r=True, g=True, b=True, a=False); C(orr_b, '', oglow, 'Input')
+oshd = E(unreal.MaterialExpressionComponentMask, 1960, 3800, r=False, g=False, b=False, a=True); C(orr_b, '', oshd, 'Input')
+
+vsz = E(unreal.MaterialExpressionViewSize, 420, 4300)
+one2 = E(unreal.MaterialExpressionConstant2Vector, 420, 4400, r=1.0, g=1.0)
+texel = Div(one2, vsz, 600, 4350)
+
+
+def custom_depth(dx, dy, x, y):
+    st = E(unreal.MaterialExpressionSceneTexture, x + 260, y, scene_texture_id=unreal.SceneTextureId.PPI_CUSTOM_DEPTH)
+    uv = uv_g
+    if dx or dy:
+        off = E(unreal.MaterialExpressionConstant2Vector, x - 200, y + 80, r=float(dx), g=float(dy))
+        uv = Add(uv_g, Mul(texel, off, x - 40, y + 80), x + 100, y)
+    out.setdefault('cd_pins', []).append(Ctry(uv, '', st, ('UVs', 'Coordinates')))
+    m = E(unreal.MaterialExpressionComponentMask, x + 480, y, r=True, g=False, b=False, a=False)
+    out.setdefault('cd_out', []).append(mel.connect_material_expressions(st, 'Color', m, ''))
+    return m
+
+
+cds = [custom_depth(dx, dy, 900, 4300 + i * 220) for i, (dx, dy) in enumerate(((0, 0), (GHOST_PX, 0), (-GHOST_PX, 0), (0, GHOST_PX), (0, -GHOST_PX)))]
+gcol = V('GhostColor', (0.60, 0.90, 1.0), 1340, 5500)
+grim = P('GhostRim', GHOST_RIM, 1340, 5700)
+gfill = P('GhostFill', GHOST_FILL, 1340, 5800)
+gbehind = P('GhostBehind', 0.3, 1340, 5900)
+GHOST = ('float m0 = step(C0, 50000.0);\n'
+         'float m1 = step(C1, 50000.0), m2 = step(C2, 50000.0), m3 = step(C3, 50000.0), m4 = step(C4, 50000.0);\n'
+         'float mx = max(max(m0, m1), max(max(m2, m3), m4));\n'
+         'float mn = min(min(m0, m1), min(min(m2, m3), m4));\n'
+         'float rim = mx - mn;\n'
+         'float front = step(C0 + 0.25, SD);\n'
+         'float fill = m0 * lerp(Behind, 1.0, front);\n'
+         'float pulse = 0.86 + 0.14 * sin(T * 1.7);\n'
+         'return Col * ((rim * Rim + fill * Fill) * pulse * On);')
+ghost = Custom('Ghosts', GHOST, CM.CMOT_FLOAT3, [('C0', cds[0]), ('C1', cds[1]), ('C2', cds[2]), ('C3', cds[3]), ('C4', cds[4]), ('SD', sd2), ('Col', gcol), ('Rim', grim),
+                                                 ('Fill', gfill), ('Behind', gbehind), ('On', og), ('T', tm)], 1960, 4800)
+
+em = Add(Add(Mul(base, oshd, 2150, 500), glow, 2300, 300), Add(oglow, ghost, 2300, 3700), 2400, 300)
 
 # a faint blue bloom in the thick glass at the very rim
 eg = V('EdgeGlow', (0.20, 0.42, 0.90), 1500, 520)

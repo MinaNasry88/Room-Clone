@@ -562,6 +562,141 @@
    ],
    "tris": 6888,
    "size": 182812
+  },
+  "SM_Deck": {
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_DeckPerlage",
+    "M_Brass",
+    "M_VelvetBlue",
+    "M_Blued",
+    "M_Ink"
+   ],
+   "tris": 5152,
+   "size": 123212
+  },
+  "SM_Lid_Under": {
+   "pivot": [
+    0.0,
+    0.0,
+    0.33
+   ],
+   "materials": [
+    "M_LidSky",
+    "M_Brass"
+   ],
+   "tris": 802,
+   "size": 32364
+  },
+  "SM_LeadScrew": {
+   "pivot": [
+    0.162,
+    0.162,
+    0.337
+   ],
+   "materials": [
+    "M_Thread"
+   ],
+   "tris": 15708,
+   "size": 260268
+  },
+  "SM_Train_Crank": {
+   "pivot": [
+    0.1,
+    0.163,
+    0.202
+   ],
+   "materials": [
+    "M_Brass",
+    "M_Ink",
+    "M_Ebony"
+   ],
+   "tris": 1352,
+   "size": 55820
+  },
+  "SM_Orrery_Base": {
+   "pivot": [
+    0.0,
+    0.0,
+    0.3305
+   ],
+   "materials": [
+    "M_OrreryBase",
+    "M_Brass"
+   ],
+   "tris": 968,
+   "size": 39276
+  },
+  "SM_Orrery_Petal": {
+   "pivot": [
+    0.0,
+    0.0,
+    0.378
+   ],
+   "materials": [
+    "M_Brass"
+   ],
+   "tris": 680,
+   "size": 39372
+  },
+  "SM_Orrery_Core": {
+   "pivot": [
+    0.0,
+    0.0,
+    0.3985
+   ],
+   "materials": [
+    "M_SunCore"
+   ],
+   "tris": 8,
+   "size": 15500
+  },
+  "SM_Orrery_Arm1": {
+   "pivot": [
+    0.0,
+    0.0,
+    0.3505
+   ],
+   "materials": [
+    "M_Brass",
+    "M_BrassAged",
+    "M_EnamelRed"
+   ],
+   "tris": 2080,
+   "size": 68124
+  },
+  "SM_Orrery_Arm2": {
+   "pivot": [
+    0.0,
+    0.0,
+    0.3605
+   ],
+   "materials": [
+    "M_Brass",
+    "M_BrassAged",
+    "M_Enamel"
+   ],
+   "tris": 2344,
+   "size": 77356
+  },
+  "SM_Orrery_Arm3": {
+   "pivot": [
+    0.0,
+    0.0,
+    0.3705
+   ],
+   "materials": [
+    "M_Steel",
+    "M_Brass",
+    "M_BrassAged",
+    "M_Moonstone"
+   ],
+   "tris": 1972,
+   "size": 66220
   }
  },
  "materials": {
@@ -1477,5 +1612,118 @@
    "M_MakerPlate": "T_BackPlates.png"
   },
   "made_by": "blender/tools/maze_and_back.py"
+ },
+ "lift": {
+  "frame": "Blender scene, metres",
+  "rise": 0.215,
+  "lid_parts": [
+   "SM_Lid",
+   "SM_Maze_Tray",
+   "SM_Maze_Ball",
+   "SM_Maze_Glass",
+   "SM_Lid_Under"
+  ],
+  "screws": {
+   "at": [
+    [
+     0.162,
+     0.162,
+     0.337
+    ],
+    [
+     0.162,
+     -0.162,
+     0.337
+    ],
+    [
+     -0.162,
+     0.162,
+     0.337
+    ],
+    [
+     -0.162,
+     -0.162,
+     0.337
+    ]
+   ],
+   "lead": 0.008,
+   "length": 0.245,
+   "turn": "seen from above, a screw turns clockwise by one turn for every lead it rises (Unreal yaw +360 degrees)"
+  },
+  "well": {
+   "r": 0.125,
+   "floor": 0.20400000000000001
+  },
+  "deck_top": 0.3297,
+  "crank": {
+   "pivot": [
+    0.1,
+    0.163,
+    0.202
+   ],
+   "seat": 0.0045,
+   "arm": 0.046,
+   "turns": 3.4,
+   "pose": "modelled with its arm straight up; it turns with the first wheel"
+  },
+  "masks": {
+   "M_DeckPerlage": "T_DeckPerlage.png",
+   "M_LidSky": "T_LidSky.png"
+  },
+  "made_by": "blender/tools/lift_and_orrery.py"
+ },
+ "orrery": {
+  "frame": "Blender scene, metres; heights are above the underside of the base",
+  "mount": [
+   0,
+   0,
+   0.3305
+  ],
+  "sunk": 0.1185,
+  "base_r": 0.118,
+  "orbits": [
+   0.046,
+   0.073,
+   0.1
+  ],
+  "arm_heights": [
+   0.02,
+   0.03,
+   0.04
+  ],
+  "plane": 0.068,
+  "stations": 12,
+  "start": [
+   1,
+   6,
+   10
+  ],
+  "target": [
+   4,
+   9,
+   7
+  ],
+  "ghosts": [
+   "star",
+   "saturn",
+   "moon"
+  ],
+  "station_rule": "station k of an orbit of radius R is at (R sin a, -R cos a), a = k/12 of a turn: 0 faces the front, then anticlockwise seen from above",
+  "sun": {
+   "r": 0.0205,
+   "petals": 6,
+   "first_petal_deg": 30.0,
+   "hinge": "each petal is pivoted at the foot of the bud; it opens by tipping outward"
+  },
+  "masks": {
+   "M_OrreryBase": "T_OrreryBase.png"
+  },
+  "made_by": "blender/tools/lift_and_orrery.py",
+  "glass_layer": {
+   "texture": "T_Orrery_Hidden.png",
+   "side": 0.236,
+   "frame": "the table from above, seen from the front: pixel (c + x s, c - y s) for a table point (x, y) in metres, s = pixels / side",
+   "made_by": "blender/tools/orrery_ghosts.py"
+  }
  }
 }
