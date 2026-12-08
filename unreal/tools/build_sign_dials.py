@@ -324,6 +324,7 @@ MECH = '`/Game/Vesper/Blueprints/BP_DialMech.%s`'
 CTL = '`/Game/Vesper/Blueprints/BP_VesperController.%s`'
 
 # The controller's part: the pins-down flag, the two views, and where the hint line now leads.
+# (build_maze.py writes a longer H event that carries on past this one: run its build_blueprints() after this.)
 CONTROLLER_DSL = r'''
 (event `SignsSolved`
   (set `self.PinsDown` true)
@@ -464,11 +465,13 @@ async def build_blueprints():
 
 
 # -------------------------------------------------------------------------------------------- checks
-def strays(tol=0.05):
-    """Unattached static-mesh actors whose pivot is not where the export manifest puts it (cm)."""
+def strays(tol=0.05, also=None):
+    """Unattached static-mesh actors whose pivot is not where the export manifest puts it (cm).
+    also: {label: place} for parts that stand turned at a place of their own, like the sign dials."""
     units = json.load(open(MANIFEST))['units']
     sub, by = level_actors()
     known = {'SM_SignDial_' + tag: (DIAL_X, y, DIAL_Z) for tag, y, s, w in DIALS}
+    known.update(also or {})
     out = {}
     for label, a in by.items():
         if not isinstance(a, unreal.StaticMeshActor) or a.get_attach_parent_actor() is not None:

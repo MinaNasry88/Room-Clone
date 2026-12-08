@@ -1,29 +1,36 @@
-(event `SignsSolved`
-  (set `self.PinsDown` true)
-  (`self.ShowCaption` "Three pins fall, one after another." 7.0)
-  (`KismetSystemLibrary.Delay` 1.1)
-  (`self.GoToView` "Cam.SignsDrawer" 2.0))
+(event `MazeSolved`
+  (set `self.MazeDone` true)
+  (`self.ShowCaption` "The ball drops, and rolls on, somewhere inside the walls." 4.5)
+  (`self.GoToView` "Cam.Back" 2.0))
 
-(event `SignsDrawerOpened`
-  (set `self.SignsDrawerSeen` true)
-  (`self.ShowCaption` "A crank handle, and a great wheel of twenty-four teeth. Their places are elsewhere on the casket." 8.0))
+(event `BackOpened`
+  (set `self.BackOpen` true)
+  (`self.ShowCaption` "It struck something. On the far side, two doors spring apart." 8.0))
 
-(event `Key|Eight`
+(event `Key|M`
   (params (Key :type "Key Structure"))
   (:`Pressed`
-    (`self.GoToView` "Cam.Signs" 1.4)))
+    (`self.GoToView` "Cam.Maze" 1.4)))
 
-(event `Key|Nine`
+(event `Key|Zero`
   (params (Key :type "Key Structure"))
   (:`Pressed`
-    (`self.GoToView` "Cam.SignsDrawer" 1.4)))
+    (`self.GoToView` "Cam.Back" 1.4)))
 
 (event `Key|H`
   (params (Key :type "Key Structure"))
   (:`Pressed`
     (if (`self.PinsDown`)
       (if (`self.SignsDrawerSeen`)
-        (`self.ShowCaption` "The crank and the great wheel wait in their drawer. Their places are elsewhere on the casket." 8.0)
+        (if (`self.MazeDone`)
+          (if (== (`self.ViewTag`) "Cam.Back")
+            (`self.ShowCaption` "A train of wheels, and two spindles standing empty. The wheels that fit them are not far away." 8.0)
+            (else
+              (`self.ShowCaption` "Two doors have sprung open on the back of the casket: press 0." 7.0)))
+          (elif (== (`self.ViewTag`) "Cam.Maze")
+            (`self.ShowCaption` "Drag across the glass to tip the tray. Every ring has a gap: walk the ball inward, ring by ring, to the hole at the centre." 9.0)
+            (else
+              (`self.ShowCaption` "The lid holds a steel ball in a ring maze. Lean over it: click the glass, or press M." 8.0))))
         (else
           (`self.ShowCaption` "The drawer under the three dials is free. Draw it out: a crank and a great wheel lie inside." 8.0)))
       (elif (`self.DoorOpen`)
@@ -55,6 +62,26 @@
                 (`self.ShowCaption` "The drawer under the front face is loose. Draw it out and take what lies inside." 7.0)
                 (else
                   (`self.ShowCaption` "Bring the sixth hour beneath the mark, and set the jewel upon it." 8.0))))))))))
+
+(event `SignsSolved`
+  (set `self.PinsDown` true)
+  (`self.ShowCaption` "Three pins fall, one after another." 7.0)
+  (`KismetSystemLibrary.Delay` 1.1)
+  (`self.GoToView` "Cam.SignsDrawer" 2.0))
+
+(event `SignsDrawerOpened`
+  (set `self.SignsDrawerSeen` true)
+  (`self.ShowCaption` "A crank handle, and a great wheel of twenty-four teeth. Their places are elsewhere on the casket." 8.0))
+
+(event `Key|Eight`
+  (params (Key :type "Key Structure"))
+  (:`Pressed`
+    (`self.GoToView` "Cam.Signs" 1.4)))
+
+(event `Key|Nine`
+  (params (Key :type "Key Structure"))
+  (:`Pressed`
+    (`self.GoToView` "Cam.SignsDrawer" 1.4)))
 
 (event `ToggleGlass`
   (if (and (`self.HasGlass`) (not (`self.Inspecting`)) (not (`self.Lifting`)))

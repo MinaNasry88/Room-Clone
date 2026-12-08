@@ -172,8 +172,52 @@ def whoosh():
     return o
 
 
+def ball_hit():
+    # a steel ball meeting a brass wall under glass: one small bright tick
+    o = buf(0.14)
+    tone(o, 3900, 0.03, 0.5, f2=2100, attack=0.0005, curve=5.0)
+    tone(o, 6100, 0.014, 0.16, f2=4200, attack=0.0005, curve=6.0)
+    noise(o, 0.012, 0.55, 'highpass', 3500, attack=0.0004, curve=5.0)
+    room(o, mix=0.05, size=0.5)
+    return o
+
+
+def ball_roll(seconds=2.4, lap=0.3):
+    # the ball rolling on the tray: band-passed noise with an uneven grain; the end is folded into the start so it loops
+    n = int(SR * seconds); extra = int(SR * lap)
+    o = [0.0] * (n + extra)
+    b0, b1, b2, a1, a2 = biquad('bandpass', 1700, 1.6)
+    c0, c1, c2, d1, d2 = biquad('lowpass', 420, 0.7)
+    x1 = x2 = y1 = y2 = u1 = u2 = v1 = v2 = 0.0
+    g = 1.0; gt = 1.0
+    for i in range(n + extra):
+        x = random.uniform(-1, 1)
+        y = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2
+        x2, x1, y2, y1 = x1, x, y1, y
+        v = c0 * x + c1 * u1 + c2 * u2 - d1 * v1 - d2 * v2      # a little low rumble under it
+        u2, u1, v2, v1 = u1, x, v1, v
+        if i % 190 == 0:
+            gt = random.uniform(0.55, 1.0)
+        g += (gt - g) * 0.02
+        o[i] = (y + v * 0.35) * g
+    for i in range(extra):
+        k = i / extra
+        o[i] = o[i] * k + o[n + i] * (1 - k)
+    return o[:n]
+
+
+def save_loop(path, out, peak):
+    m = max(1e-9, max(abs(v) for v in out)); k = peak / m
+    with wave.open(path, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes(b''.join(struct.pack('<h', int(max(-1.0, min(1.0, v * k)) * 32767)) for v in out))
+
+
 if __name__ == '__main__':
     dest = sys.argv[1]
-    for name, fn, peak in (('solve_clunk', clunk, 0.89), ('drawer_thunk', thunk, 0.8), ('catch_latch', latch, 0.7), ('pickup', pickup, 0.55), ('leaf_tick', leaf_tick, 0.5), ('whoosh', whoosh, 0.45)):
+    for name, fn, peak in (('solve_clunk', clunk, 0.89), ('drawer_thunk', thunk, 0.8), ('catch_latch', latch, 0.7), ('pickup', pickup, 0.55), ('leaf_tick', leaf_tick, 0.5), ('whoosh', whoosh, 0.45),
+                           ('ball_hit', ball_hit, 0.6)):
         save(dest + '/' + name + '.wav', fn(), peak)
         print(name, 'ok')
+    save_loop(dest + '/ball_roll.wav', ball_roll(), 0.5)
+    print('ball_roll', 'ok')
