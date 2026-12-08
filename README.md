@@ -94,7 +94,7 @@ Add one of these to the URL, as `?q=name` or `#name`:
 `blender/` and `unreal/` hold a second build of the same level, made with
 Blender 5.3 and Unreal Engine 5.9. It is an experiment rather than a port: the
 same casket and the same puzzles, to see what heavier tools add. It is not
-finished; four of the nine puzzles can be played.
+finished; five of the nine puzzles can be played.
 
 ![The casket in the Unreal build](unreal/renders/vesperglass_3_hero.png)
 
@@ -121,6 +121,7 @@ exported to `blender/export/` and imported into the Unreal project from there.
 | Whole casket | `1`, or scroll out |
 | Front dial | `2`, or scroll in |
 | Top, dial close-up, drawer, lock side, letter | `3`, `4`, `5`, `6`, `7` |
+| Sign dials, the drawer under them | `8`, `9` |
 | Work a mechanism | drag it the way it should move |
 | Pick something up | click it |
 | Examine the medallion | click its slot |
@@ -135,7 +136,7 @@ exported to `blender/export/` and imported into the Unreal project from there.
 | 2. The medallion | Playable |
 | 3. The cupboard | Playable; the glass and a wheel can be taken from it |
 | 4. The Vesper Glass | Playable; it shows the letter's hidden signs |
-| 5. Three dials | Not built |
+| 5. Three dials | Playable; the drawer they free shows a crank and a great wheel, which cannot be taken until the train is built |
 | 6. The maze | Not built |
 | 7. The train | Not built |
 | 8. The crank | Not built |
@@ -148,10 +149,10 @@ exported to `blender/export/` and imported into the Unreal project from there.
 | `blender/vesper.blend` | Source scene: casket, room, props and materials |
 | `blender/export/` | FBX meshes and textures for Unreal, with `manifest.json` listing pivots, materials, lights and cameras |
 | `blender/renders/` | Reference renders from Blender |
-| `blender/tools/` | Script that paints the letter's hidden layer |
+| `blender/tools/` | Scripts that paint the letter's hidden layer and build the sign dials |
 | `unreal/MyProject/` | The Unreal project; the game is under `Content/Vesper` (level, Blueprints, materials, meshes, textures, UI, audio) |
 | `unreal/renders/` | Stills and Play-mode recordings from each milestone |
-| `unreal/tools/` | Build and test scripts; `dsl/` holds text copies of two Blueprint graphs |
+| `unreal/tools/` | Build and test scripts; `dsl/` holds text copies of three Blueprint graphs |
 | `unreal/audio_src/` | Synthesised sound effects and the script that makes them |
 
 Unreal's `Saved/`, `Intermediate/` and `DerivedDataCache/` folders are not in

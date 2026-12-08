@@ -13,8 +13,8 @@
     "M_BrassAged",
     "M_Ink"
    ],
-   "tris": 7666,
-   "size": 204396
+   "tris": 6760,
+   "size": 181084
   },
   "SM_Lid": {
    "pivot": [
@@ -340,6 +340,77 @@
    ],
    "tris": 1536,
    "size": 45852
+  },
+  "SM_Signs_Fixed": {
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Ebony",
+    "M_SignPlate",
+    "M_Steel",
+    "M_Ink",
+    "M_Brass"
+   ],
+   "tris": 1136,
+   "size": 49404
+  },
+  "SM_SignDial": {
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_SignDial",
+    "M_Brass"
+   ],
+   "tris": 2240,
+   "size": 61948
+  },
+  "SM_DrawerL": {
+   "pivot": [
+    -0.19,
+    0.0,
+    0.102
+   ],
+   "materials": [
+    "M_Walnut",
+    "M_Brass",
+    "M_PaleWood",
+    "M_Velvet"
+   ],
+   "tris": 808,
+   "size": 42524
+  },
+  "SM_Drawer_Gear": {
+   "pivot": [
+    -0.128,
+    -0.04,
+    0.0933
+   ],
+   "materials": [
+    "M_BrassAged",
+    "M_Brass"
+   ],
+   "tris": 6888,
+   "size": 192540
+  },
+  "SM_Drawer_Crank": {
+   "pivot": [
+    -0.11,
+    0.045,
+    0.0897
+   ],
+   "materials": [
+    "M_Brass",
+    "M_Ink",
+    "M_Ebony"
+   ],
+   "tris": 1352,
+   "size": 56252
   }
  },
  "materials": {
@@ -913,5 +984,60 @@
    ],
    "made_by": "blender/tools/letter_glass_layer.py"
   }
+ },
+ "sign_dials": {
+  "frame": "left face: x to the viewer's right, y up, z out; scene = (-0.19 - z, -x, y)",
+  "dial_centres": [
+   [
+    -0.1926,
+    0.095,
+    0.23
+   ],
+   [
+    -0.1926,
+    -0.0,
+    0.23
+   ],
+   [
+    -0.1926,
+    -0.095,
+    0.23
+   ]
+  ],
+  "glyphs": [
+   "sun",
+   "moon",
+   "star",
+   "comet",
+   "saturn",
+   "spiral",
+   "hourglass",
+   "wave"
+  ],
+  "start": [
+   6,
+   2,
+   7
+  ],
+  "code": [
+   3,
+   1,
+   4
+  ],
+  "turn": "k steps of 45 degrees clockwise (as the viewer sees it) bring glyph k under the pointer",
+  "masks": {
+   "M_SignDial": "T_SignDial.png",
+   "M_SignPlate": "T_SignPlate.png"
+  },
+  "plate_uv_scale": [
+   0.3,
+   0.15
+  ],
+  "dial_uv_scale": [
+   0.069,
+   0.069
+  ],
+  "drawer_travel": 0.104,
+  "made_by": "blender/tools/sign_dials.py"
  }
 }

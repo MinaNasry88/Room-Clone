@@ -1,3 +1,61 @@
+(event `SignsSolved`
+  (set `self.PinsDown` true)
+  (`self.ShowCaption` "Three pins fall, one after another." 7.0)
+  (`KismetSystemLibrary.Delay` 1.1)
+  (`self.GoToView` "Cam.SignsDrawer" 2.0))
+
+(event `SignsDrawerOpened`
+  (set `self.SignsDrawerSeen` true)
+  (`self.ShowCaption` "A crank handle, and a great wheel of twenty-four teeth. Their places are elsewhere on the casket." 8.0))
+
+(event `Key|Eight`
+  (params (Key :type "Key Structure"))
+  (:`Pressed`
+    (`self.GoToView` "Cam.Signs" 1.4)))
+
+(event `Key|Nine`
+  (params (Key :type "Key Structure"))
+  (:`Pressed`
+    (`self.GoToView` "Cam.SignsDrawer" 1.4)))
+
+(event `Key|H`
+  (params (Key :type "Key Structure"))
+  (:`Pressed`
+    (if (`self.PinsDown`)
+      (if (`self.SignsDrawerSeen`)
+        (`self.ShowCaption` "The crank and the great wheel wait in their drawer. Their places are elsewhere on the casket." 8.0)
+        (else
+          (`self.ShowCaption` "The drawer under the three dials is free. Draw it out: a crank and a great wheel lie inside." 8.0)))
+      (elif (`self.DoorOpen`)
+        (if (and (`self.HasGlass`) (`self.HasWheel`))
+          (if (`self.SignsSeen`)
+            (if (== (`self.ViewTag`) "Cam.Signs")
+              (`self.ShowCaption` "Set the dials left to right: comet, crescent moon, ringed world, each under its pointer." 8.0)
+              (else
+                (`self.ShowCaption` "A comet, a moon, a ringed world, in that order. The left face of the casket has three dials: press 8." 9.0)))
+            (elif (`self.GlassOn`)
+              (`self.ShowCaption` "Carry the glass over the letter. Press 7 to lean in, and look where the page is bare." 8.0)
+              (else
+                (`self.ShowCaption` "The letter promised more, for the glass alone. Raise the glass (click it, or press L) and read the letter again: press 7." 9.0))))
+          (else
+            (`self.ShowCaption` "The little cupboard stands open. Take what it holds." 7.0)))
+        (elif (`self.KeyInLock`)
+          (`self.ShowCaption` "The key stands in the lock. Turn it by hand, a quarter turn clockwise." 7.0)
+          (elif (`self.HasKey`)
+            (if (== (`self.ViewTag`) "Cam.Lock")
+              (`self.ShowCaption` "A small brass tear hangs over the keyhole. Swing it all the way aside, then click the keyhole." 8.0)
+              (else
+                (`self.ShowCaption` "A key wants a lock. Try another face of the casket: press 6 for the right-hand side." 7.0)))
+            (elif (`self.HasMedallion`)
+              (if (`self.Inspecting`)
+                (`self.ShowCaption` "Its upper leaf turns against the lower. Drag it a quarter turn, clockwise." 7.0)
+                (else
+                  (`self.ShowCaption` "The medallion deserves a closer look. Click it in your inventory." 6.0)))
+              (elif (`self.Solved`)
+                (`self.ShowCaption` "The drawer under the front face is loose. Draw it out and take what lies inside." 7.0)
+                (else
+                  (`self.ShowCaption` "Bring the sixth hour beneath the mark, and set the jewel upon it." 8.0))))))))))
+
 (event `ToggleGlass`
   (if (and (`self.HasGlass`) (not (`self.Inspecting`)) (not (`self.Lifting`)))
     (set `self.GlassOn` (not (`self.GlassOn`)))
@@ -121,36 +179,6 @@
   (`self.GoToView` "Cam.Dial" 2.5)
   (`KismetSystemLibrary.Delay` 2.2)
   (`self.ShowCaption` "Bring the sixth hour beneath the mark, and set the jewel upon it." 10.0))
-
-(event `Key|H`
-  (params (Key :type "Key Structure"))
-  (:`Pressed`
-    (if (`self.DoorOpen`)
-      (if (and (`self.HasGlass`) (`self.HasWheel`))
-        (if (`self.SignsSeen`)
-          (`self.ShowCaption` "A comet, a moon, a ringed world, in that order. Whatever takes three signs waits on another face of the casket." 9.0)
-          (elif (`self.GlassOn`)
-            (`self.ShowCaption` "Carry the glass over the letter. Press 7 to lean in, and look where the page is bare." 8.0)
-            (else
-              (`self.ShowCaption` "The letter promised more, for the glass alone. Raise the glass (click it, or press L) and read the letter again: press 7." 9.0))))
-        (else
-          (`self.ShowCaption` "The little cupboard stands open. Take what it holds." 7.0)))
-      (elif (`self.KeyInLock`)
-        (`self.ShowCaption` "The key stands in the lock. Turn it by hand, a quarter turn clockwise." 7.0)
-        (elif (`self.HasKey`)
-          (if (== (`self.ViewTag`) "Cam.Lock")
-            (`self.ShowCaption` "A small brass tear hangs over the keyhole. Swing it all the way aside, then click the keyhole." 8.0)
-            (else
-              (`self.ShowCaption` "A key wants a lock. Try another face of the casket: press 6 for the right-hand side." 7.0)))
-          (elif (`self.HasMedallion`)
-            (if (`self.Inspecting`)
-              (`self.ShowCaption` "Its upper leaf turns against the lower. Drag it a quarter turn, clockwise." 7.0)
-              (else
-                (`self.ShowCaption` "The medallion deserves a closer look. Click it in your inventory." 6.0)))
-            (elif (`self.Solved`)
-              (`self.ShowCaption` "The drawer under the front face is loose. Draw it out and take what lies inside." 7.0)
-              (else
-                (`self.ShowCaption` "Bring the sixth hour beneath the mark, and set the jewel upon it." 8.0)))))))))
 
 (event `KeyUsed`
   (set `self.HasKey` false)
