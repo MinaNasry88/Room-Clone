@@ -175,7 +175,8 @@ The mouse alone is enough; the keys are shortcuts.
 
 | Action | Input |
 | --- | --- |
-| Lean in to a side | click that side of the casket (front, either side, back, top), a loose drawer, or the letter |
+| Lean in to a side | click that side of the casket (front, either side, back, top) or a loose drawer |
+| Read the letter | click it: the view leans in and the letter opens; click again to fold it away (with the Vesper Glass raised the click only leans in, to read through the glass) |
 | Step back to the whole casket | scroll out, the arrow button (top left), or `1` (a wider view once the lid is up) |
 | Walk round the casket | from the whole-casket view, drag the bare table |
 | Lean in to the side you stand before | scroll in |
