@@ -236,7 +236,7 @@ the repository; the editor recreates them.
 
 `godot/` is a rebuild of the Unreal version in Godot 4.7, written in C#,
 from the same Blender scene and the same game logic. So far it holds the room, the casket,
-the lighting, the mouse-only camera and the first six puzzles.
+the lighting, the mouse-only camera and the first seven puzzles.
 
 ![The casket in the Godot build](godot/renders/hero.png)
 
@@ -251,6 +251,8 @@ the lighting, the mouse-only camera and the first six puzzles.
 ![The ball in the lid's maze](godot/renders/maze.png)
 
 ![The doors on the back sprung open](godot/renders/back.png)
+
+![The train of wheels, whole](godot/renders/train.png)
 
 It differs from the Unreal version in these ways, all deliberate:
 
@@ -288,6 +290,8 @@ and builds the C# project.
 | Lean in closer | scroll in again on the front (the dial, or the open drawer), the right-hand side (the lock) or the left-hand side (its drawer, once loose) |
 | Examine an item | click its slot; drag to turn it over; click beside it, or scroll out, to put it away |
 | Tip the maze | click the lid, then the glass, to lean over it; drag across the glass and the tray tips the way you pull |
+| Fit a wheel | behind the casket, scroll in on the open doors; click a wheel's slot to take it in hand (again to put it away), then click a bare spindle |
+| Turn the train | drag the first wheel round, clockwise; a ratchet holds what it gains |
 | Use the key | with the brass tear swung aside, click the keyhole; then turn the key by hand |
 | Vesper Glass | click its slot, or press `L` |
 | Hint | the `?` button (top right), or `H` |
@@ -302,7 +306,8 @@ and builds the C# project.
 | 4. The Vesper Glass | Playable: taken from the cupboard, with a small wheel; it shows the letter's hidden signs |
 | 5. Three dials | Playable: set to the letter's three signs, they free a drawer holding a crank and a great wheel |
 | 6. The maze | Playable: the tray in the lid tips on two sprung axes and a steel ball rolls and knocks against the walls; through the hole in the middle, it springs two doors on the back |
-| 7 to 9 | Not yet built. Their parts are in the scene and their numbers are in `godot/assets/vesper.json` |
+| 7. The train | Playable: the small and the great wheel are offered to the two bare spindles; the wrong one spins free or jams, the right one drops in and meshes; whole, the train is too stiff for a finger |
+| 8 and 9 | Not yet built. Their parts are in the scene and their numbers are in `godot/assets/vesper.json` |
 
 Starting the game with `-- --glass` gives the Vesper Glass from the beginning.
 
@@ -319,6 +324,7 @@ Starting the game with `-- --glass` gives the Vesper Glass from the beginning.
 | `godot/scripts/Main.Items.cs` | The things carried: their models, the rendered inventory pictures, the examine view, the medallion |
 | `godot/scripts/Main.Sides.cs` | The cupboard on the right-hand side and the three dials on the left |
 | `godot/scripts/Main.Lid.cs` | The maze in the lid, its ball, and the doors on the back |
+| `godot/scripts/Main.Back.cs` | The train of wheels behind those doors |
 | `godot/shaders/` | Tinted PBR, engraved metal, glass, the lens and the hidden ink |
 | `godot/assets/` | `vesper.glb` and `vesper.json` from Blender, textures, sounds |
 | `blender/tools/letter_restyle.py` | Rewrites the letter |

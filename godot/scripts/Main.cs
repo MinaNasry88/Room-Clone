@@ -16,10 +16,10 @@ public partial class Main : Node3D
     private const float LensR = 0.2f;       // the glass's radius, as a fraction of the screen's height
     private static readonly string[] Sounds =
         { "dial_click", "ring_click", "solve_clunk", "catch_latch", "drawer_thunk", "pickup", "whoosh", "leaf_tick",
-          "ball_hit", "ball_roll" };
+          "ball_hit", "ball_roll", "ratchet", "wheel_seat" };
     private static readonly Dictionary<string, string> Outer = new()
     {
-        ["close"] = "front", ["drawer"] = "front", ["lock"] = "right", ["leftdrawer"] = "left", ["maze"] = "top",
+        ["close"] = "front", ["drawer"] = "front", ["lock"] = "right", ["leftdrawer"] = "left", ["maze"] = "top", ["train"] = "back",
     };
 
     /// <summary>A place a click does something: a thing to take, a keyhole.</summary>
@@ -105,6 +105,7 @@ public partial class Main : Node3D
         BuildCupboard();
         BuildSigns();
         BuildLid();
+        BuildTrain();
         BuildOrrery();
 
         if (OS.GetCmdlineUserArgs().Contains("--glass"))
@@ -178,6 +179,8 @@ public partial class Main : Node3D
             Go("lock", 1.2f);
         else if (Rig.View == "left" && _flags.Contains("dials"))
             Go("leftdrawer", 1.2f);
+        else if (Rig.View == "back" && _flags.Contains("backOpen"))
+            Go("train", 1.2f);
         else if (Rig.View == "top" && !_maze.Dropped)
             Go("maze", 1.2f);
     }
@@ -587,6 +590,8 @@ public partial class Main : Node3D
             CloseInspect();
         else if (item == "glass")
             ToggleLens();
+        else if (TakeInHand(item) || (AtTrain && _train.Values.Any(w => w.Item == item)))
+            return;                     // before the train a wheel is taken in hand, not held up to be looked at
         else
             OpenInspect(item);
     }
@@ -647,7 +652,14 @@ public partial class Main : Node3D
                 "Lean over the lid and drag across the glass: the tray tips the way you pull, and the ball rolls downhill.",
                 "Work the ball inward, ring by ring, through the gaps, and let it fall through the hole in the middle.",
             });
-        return ("end", new[] { "Two doors have sprung open on the back. That is as far as this build goes: the wheels behind them are the seventh puzzle." });
+        if (!has("train"))
+            return ("train", new[]
+            {
+                "Two doors have sprung open on the back. Behind them is a train of wheels, and two spindles stand bare.",
+                "Go round to the back and lean in. Click a wheel in your inventory to take it in hand, then click a bare spindle to offer it.",
+                "The small wheel belongs on the spindle between the first two wheels; the great wheel on the one further along.",
+            });
+        return ("end", new[] { "The train is whole, and too stiff for a finger. That is as far as this build goes: the crank is the eighth puzzle." });
     }
 
     // ------------------------------------------------------------------------------------- for testing

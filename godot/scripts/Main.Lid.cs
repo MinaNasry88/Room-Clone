@@ -335,6 +335,8 @@ public partial class Main
         await Wait(1.3);
         _flags.Add("backOpen");
         Hud.Caption("It struck something. On the far side, two doors spring apart.", 8.0);
+        if (Rig.View == "back")
+            Go("train", 1.8f);
         _hintLevel = 0;
     }
 
@@ -358,14 +360,14 @@ public partial class Main
             _frame.Add(() => part.Basis = new Basis(Vector3.Up, turn * (float)mech.X));
             _backDoors[i++] = mech;
         }
-        // the wheels and the crank the player has still to fit are not on the plate yet
+        // the crank the player has still to fit is not on the first wheel yet
         foreach (var (name, mesh) in Stage.Meshes)
-            if (name.StartsWith("Train_A_") || name.StartsWith("Train_B_") || name.StartsWith("TrainCrank_"))
+            if (name.StartsWith("TrainCrank_"))
                 mesh.Visible = false;
         // the polished plate behind the doors throws the carried lamp straight back: turn it down there
         _frame.Add(() =>
         {
-            float want = Rig.View == "back" && _backDoors[0].X > 0.3 ? 0.1f : 0.6f;
+            float want = Rig.View is "back" or "train" && _backDoors[0].X > 0.3 ? 0.1f : 0.6f;
             _lamp.LightEnergy = Mathf.Lerp(_lamp.LightEnergy, want, 1f - Mathf.Exp(-4f * (float)GetProcessDeltaTime()));
         });
     }

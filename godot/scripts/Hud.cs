@@ -136,6 +136,8 @@ public partial class Hud : CanvasLayer
             b.QueueFree();
     }
 
+    public bool HasItem(string item) => _items.ContainsKey(item);
+
     public void SetActive(string item, bool on)
     {
         if (_items.TryGetValue(item, out var b))
