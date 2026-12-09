@@ -24,7 +24,7 @@ public partial class Stage : Node3D
         { "Casket", "Lid", "Dial", "Drawer", "DrawerL", "Lock", "Signs", "Back", "Lift", "Orrery", "Items" };
 
     private static readonly string[] NoShadow =
-        { "Room_SkyCard", "Candle_Flame", "Spec_Lenses", "Maze_Glass", "Glass_NicheLens" };
+        { "Room_SkyCard", "Candle_Flame", "Spec_Lenses", "Maze_Glass", "Eyepiece_Lens" };
 
     public const uint LayerRoom = 1;
     public const uint LayerCasket = 2;
@@ -256,6 +256,7 @@ public partial class Stage : Node3D
         candle.Position = Loc("Candle_Light");
         candle.LightColor = new Color(1.0f, 0.55f, 0.2f);
         candle.LightEnergy = 0.55f;
+        candle.LightSpecular = 0.12f;       // it stands a hand from the silvered dials, which would burn out
         candle.OmniRange = 1.6f;
         candle.OmniAttenuation = 1.8f;
         candle.LightSize = 0.008f;

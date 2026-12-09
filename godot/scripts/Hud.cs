@@ -130,6 +130,12 @@ public partial class Hud : CanvasLayer
         _items[item] = b;
     }
 
+    public void RemoveItem(string item)
+    {
+        if (_items.Remove(item, out var b))
+            b.QueueFree();
+    }
+
     public void SetActive(string item, bool on)
     {
         if (_items.TryGetValue(item, out var b))

@@ -16,6 +16,21 @@ public partial class Main : Node3D
     private const float LensR = 0.2f;       // the glass's radius, as a fraction of the screen's height
     private static readonly string[] Sounds =
         { "dial_click", "ring_click", "solve_clunk", "catch_latch", "drawer_thunk", "pickup", "whoosh", "leaf_tick" };
+    private static readonly Dictionary<string, string> Outer = new()
+    {
+        ["close"] = "front", ["drawer"] = "front", ["lock"] = "right", ["leftdrawer"] = "left",
+    };
+
+    /// <summary>A place a click does something: a thing to take, a keyhole.</summary>
+    private class Spot
+    {
+        public string[] Views;
+        public System.Func<bool> On;
+        public System.Func<Aabb> Box;
+        public System.Action Do;
+        public bool First;                  // comes before any mechanism under the pointer
+        public Node3D Cover;                // the spot cannot be reached through this: a drawer's front
+    }
 
     public Stage Stage { get; private set; }
     public Rig Rig { get; private set; }
@@ -24,6 +39,8 @@ public partial class Main : Node3D
     private readonly HashSet<string> _flags = new();
     private readonly List<Mech> _mechs = new();
     private readonly List<IGrip> _grips = new();     // everything the pointer can take hold of
+    private readonly List<Spot> _spots = new();
+    private readonly List<System.Action> _frame = new();   // parts that follow a mechanism, each frame
 
     private Mech _star, _ring, _drawer;
     private Node3D _medallion;
@@ -63,7 +80,7 @@ public partial class Main : Node3D
             LightEnergy = 0.6f,
             OmniRange = 3f,
             OmniAttenuation = 1f,
-            LightSpecular = 0f,
+            LightSpecular = 0.3f,
             ShadowEnabled = false,
             LightCullMask = Stage.LayerCasket,
         });
@@ -77,9 +94,13 @@ public partial class Main : Node3D
         foreach (string s in Sounds)
             _snd[s] = GD.Load<AudioStream>($"res://assets/audio/{s}.wav");
 
+        BuildItems();
+        BuildInspect();
         BuildLens();
         BuildLetterLayer();
         BuildFront();
+        BuildCupboard();
+        BuildSigns();
         BuildOrrery();
 
         if (OS.GetCmdlineUserArgs().Contains("--glass"))
@@ -99,8 +120,11 @@ public partial class Main : Node3D
         Rig.AddView("front", Stage.B2G(0.06, -1.08, 0.34), Stage.B2G(0.0, -0.19, 0.185), 50f);
         Rig.AddView("close", Stage.B2G(0.03, -0.68, 0.265), Stage.B2G(0.0, -0.19, 0.232), 50f);
         Rig.AddView("drawer", Stage.B2G(0.05, -0.66, 0.44), Stage.B2G(0.0, -0.25, 0.10), 50f);
+        Rig.AddView("lock", Stage.B2G(0.84, -0.04, 0.29), Stage.B2G(0.19, 0.0, 0.228), 50f);
+        Rig.AddView("leftdrawer", Stage.B2G(-0.62, -0.05, 0.52), Stage.B2G(-0.25, 0.0, 0.10), 50f);
         Rig.AddView("right", Stage.B2G(1.08, -0.06, 0.34), Stage.B2G(0.19, 0.0, 0.185), 50f);
-        Rig.AddView("left", Stage.B2G(-1.08, 0.06, 0.34), Stage.B2G(-0.19, 0.0, 0.185), 50f);
+        // from above the candle, which stands before this side
+        Rig.AddView("left", Stage.B2G(-0.98, 0.0, 0.66), Stage.B2G(-0.19, 0.0, 0.19), 50f);
         Rig.AddView("back", Stage.B2G(-0.06, 1.08, 0.34), Stage.B2G(0.0, 0.19, 0.185), 50f);
         Rig.AddView("top", Stage.B2G(top.GetProperty("loc")), Stage.B2G(top.GetProperty("target")), (float)Stage.Num(top, "lens", 50.0));
         var letter = Stage.Data.GetProperty("letter");
@@ -111,7 +135,7 @@ public partial class Main : Node3D
 
     public void Go(string view, float dur = 1.4f)
     {
-        if (Rig.View == view)
+        if (Rig.View == view || _inspectId != null)
             return;
         Rig.Go(view, dur);
         Hud.SetBack(view != Rig.Hero);
@@ -121,55 +145,81 @@ public partial class Main : Node3D
     /// <summary>Scroll out, the arrow, or Esc.</summary>
     public void StepBack()
     {
-        switch (Rig.View)
+        if (_inspectId != null)
         {
-            case Rig.Hero:
-                return;
-            case "close":
-            case "drawer":
-                Go("front", 1.2f);
-                break;
-            default:
-                Rig.StandBefore(Rig.View is "letter" or "top" ? "front" : Rig.View);
-                Go(Rig.Hero);
-                break;
+            CloseInspect();
+            return;
         }
+        if (Rig.View == Rig.Hero)
+            return;
+        if (Outer.TryGetValue(Rig.View, out string outer))
+        {
+            Go(outer, 1.2f);
+            return;
+        }
+        Rig.StandBefore(Rig.View is "letter" or "top" ? "front" : Rig.View);
+        Go(Rig.Hero);
     }
 
     /// <summary>Scroll in.</summary>
     public void LeanIn()
     {
+        if (_inspectId != null)
+            return;
         if (Rig.View == Rig.Hero)
             Go(Rig.Facing());
         else if (Rig.View == "front")
             Go(_flags.Contains("hours") && !_flags.Contains("medallion") ? "drawer" : "close", 1.2f);
+        else if (Rig.View == "right")
+            Go("lock", 1.2f);
+        else if (Rig.View == "left" && _flags.Contains("dials"))
+            Go("leftdrawer", 1.2f);
     }
 
     // ------------------------------------------------------------------------------------------ pointer
-    private (Vector3 o, Vector3 d) Ray(Vector2 at) => (Rig.ProjectRayOrigin(at), Rig.ProjectRayNormal(at));
+    private string Mode => _inspectId != null ? "inspect" : Rig.View;
+
+    private (Vector3 o, Vector3 d) Ray(Vector2 at)
+    {
+        Camera3D cam = _inspectId != null ? _inspectCam : Rig;
+        return (cam.ProjectRayOrigin(at), cam.ProjectRayNormal(at));
+    }
 
     private IGrip GripUnder(Vector2 at)
     {
-        if (Rig.Moving)
-            return null;
-        if (ClickTarget(at) == "medallion")
+        if (_inspectId == null && (Rig.Moving || SpotUnder(at, true) != null))
             return null;                    // a thing to take comes before the drawer it lies in
         var (o, d) = Ray(at);
-        return _grips.FirstOrDefault(g => g.Views.Contains(Rig.View) && g.Pick(o, d));
+        string mode = Mode;
+        return _grips.FirstOrDefault(g => g.Views.Contains(mode) && g.Pick(o, d));
+    }
+
+    private Spot SpotUnder(Vector2 at, bool first)
+    {
+        if (Rig.Moving || _inspectId != null)
+            return null;
+        var (o, d) = Ray(at);
+        return _spots.FirstOrDefault(s =>
+        {
+            if (s.First != first || !s.Views.Contains(Rig.View) || !s.On() || Interact.RayBox(s.Box(), o, d) is not Vector3 hit)
+                return false;
+            return s.Cover == null || Interact.RayBox(Interact.Bounds(s.Cover), o, d) is not Vector3 c
+                || o.DistanceSquaredTo(c) > o.DistanceSquaredTo(hit);
+        });
     }
 
     /// <summary>What a click here would do: "" for nothing.</summary>
     private string ClickTarget(Vector2 at)
     {
+        if (_inspectId != null)
+            return OnHeld(at) ? "" : "away";
         if (Rig.Moving)
             return "";
         if (Rig.View == "letter")
             return "fold";
+        if (SpotUnder(at, true) != null || SpotUnder(at, false) != null)
+            return "spot";
         var (o, d) = Ray(at);
-        bool nearDrawer = Rig.View is "front" or "close" or "drawer";
-        if (_medallion != null && _medallion.Visible && nearDrawer
-            && Interact.RayBox(Interact.Bounds(_medallion).Grow(0.004f), o, d) != null)
-            return "medallion";
         var hitBox = Interact.RayBox(_casketBox, o, d);
         var hitLetter = Interact.RayBox(_letterBox, o, d);
         if (hitLetter is Vector3 l && (hitBox is not Vector3 hb || o.DistanceTo(l) < o.DistanceTo(hb)))
@@ -200,11 +250,11 @@ public partial class Main : Node3D
             case "fold":
                 StepBack();
                 break;
-            case "medallion":
-                if (_drawer.X < 0.045)
-                    Hud.Caption("The drawer is barely open.", 4.0);
-                else
-                    TakeMedallion();
+            case "away":
+                CloseInspect();
+                break;
+            case "spot":
+                (SpotUnder(at, true) ?? SpotUnder(at, false)).Do();
                 break;
             case "letter":
                 Go("letter");
@@ -257,7 +307,7 @@ public partial class Main : Node3D
                 }
                 break;
             case InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.WheelDown }:
-                if (!Rig.Moving)
+                if (!Rig.Moving || _inspectId != null)
                     StepBack();
                 break;
             case InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.WheelUp }:
@@ -274,7 +324,12 @@ public partial class Main : Node3D
                 {
                     if (mm.Position.DistanceTo(_pressAt) > ClickSlop)
                         _dragged = true;
-                    if (_dragged && Rig.View == Rig.Hero)
+                    if (_dragged && _inspectId != null)
+                    {
+                        SpinHeld(mm.Relative.X * 0.0085f, mm.Relative.Y * 0.0085f);
+                        _spin = mm.Relative * 0.25f;
+                    }
+                    else if (_dragged && Rig.View == Rig.Hero)
                         Rig.Walk(-mm.Relative.X * 0.22f);
                 }
                 break;
@@ -309,6 +364,9 @@ public partial class Main : Node3D
         }
         foreach (var g in _grips)
             g.Apply();
+        foreach (var f in _frame)
+            f();
+        UpdateInspect((float)delta);
         UpdateLens((float)delta);
         UpdateCursor();
     }
@@ -320,7 +378,7 @@ public partial class Main : Node3D
         var shape = Input.CursorShape.Arrow;
         if (_held != null)
             shape = Input.CursorShape.Drag;
-        else if (GripUnder(_pointer) != null || ClickTarget(_pointer) is not ("" or "fold"))
+        else if (GripUnder(_pointer) != null || ClickTarget(_pointer) is not ("" or "fold" or "away"))
             shape = Input.CursorShape.PointingHand;
         Input.SetDefaultCursorShape(shape);
     }
@@ -380,9 +438,23 @@ public partial class Main : Node3D
             if (x > 0.05 && _flags.Add("looked"))
                 Go("drawer", 1.6f);
         };
-        var grip = new SlideGrip { Part = drawerPart, Mech = _drawer, Axis = outward, Views = new[] { "front", "close", "drawer" } };
+        var drawerViews = new[] { "front", "close", "drawer" };
+        var grip = new SlideGrip { Part = drawerPart, Mech = _drawer, Axis = outward, Views = drawerViews };
         grip.Setup(atRest);
         _grips.Add(grip);
+        _spots.Add(new Spot
+        {
+            Views = drawerViews, First = true, On = () => _drawer.X > 0.01 && _medallion.Visible,
+            Cover = Stage.Meshes.GetValueOrDefault("Drawer_Front"),
+            Box = () => Interact.Bounds(_medallion).Grow(0.004f),
+            Do = () =>
+            {
+                if (_drawer.X < 0.045)
+                    Hud.Caption("The drawer is barely open.", 4.0);
+                else
+                    TakeMedallion();
+            },
+        });
     }
 
     private void CheckHours()
@@ -409,13 +481,7 @@ public partial class Main : Node3D
 
     public void TakeMedallion()
     {
-        if (!_flags.Add("medallion"))
-            return;
-        _medallion.Visible = false;
-        Play("pickup");
-        Hud.AddItem("medallion", GD.Load<Texture2D>("res://assets/textures/T_Item_Medallion.png"), "Medallion");
-        Hud.Caption("A brass medallion, heavier than it looks.");
-        _hintLevel = 0;
+        Take("medallion", _medallion);
     }
 
     // ---------------------------------------------------------------------------------- 9. the orrery
@@ -472,13 +538,12 @@ public partial class Main : Node3D
 
     public void GiveGlass()
     {
-        if (_flags.Add("glass"))
-            Hud.AddItem("glass", GD.Load<Texture2D>("res://assets/textures/T_Item_Glass.png"), "Vesper Glass (L)");
+        Take("glass", _nicheGlass);
     }
 
     public void ToggleLens()
     {
-        if (!_flags.Contains("glass"))
+        if (!_flags.Contains("glass") || _inspectId != null)
             return;
         _lensOn = !_lensOn;
         Hud.SetActive("glass", _lensOn);
@@ -492,7 +557,7 @@ public partial class Main : Node3D
 
     private void UpdateLens(float dt)
     {
-        _lensR = Mathf.Lerp(_lensR, _lensOn ? LensR : 0f, 1f - Mathf.Exp(-dt * 9f));
+        _lensR = Mathf.Lerp(_lensR, _lensOn && _inspectId == null ? LensR : 0f, 1f - Mathf.Exp(-dt * 9f));
         if (_lensR < 0.002f)
             _lensR = 0f;
         var size = GetViewport().GetVisibleRect().Size;
@@ -510,33 +575,19 @@ public partial class Main : Node3D
 
     private void OnSlot(string item)
     {
-        if (item == "glass")
+        if (_inspectId != null)
+            CloseInspect();
+        else if (item == "glass")
             ToggleLens();
-        else if (item == "medallion")
-            Hud.Caption("A brass medallion. It deserves a closer look, in a later build.");
+        else
+            OpenInspect(item);
     }
 
     // ------------------------------------------------------------------------------------------- hints
     /// <summary>Tiered: each press on the same puzzle says a little more.</summary>
     public void Hint()
     {
-        string key = "hours";
-        string[] lines =
-        {
-            "The letter on the table is worth reading first. Click it.",
-            "Two things turn on the front face: the silvered ring of the hours, and the star within it. Click the front of the casket, then drag them round.",
-            "Bring the sixth hour beneath the mark, and set the jewel upon it.",
-        };
-        if (_flags.Contains("medallion"))
-        {
-            key = "end";
-            lines = new[] { "That is as far as this build goes: the medallion is the second puzzle." };
-        }
-        else if (_flags.Contains("hours"))
-        {
-            key = "drawer";
-            lines = new[] { "The drawer under the front face is loose. Draw it out and take what lies inside." };
-        }
+        var (key, lines) = HintLines();
         if (key != _hintKey)
         {
             _hintKey = key;
@@ -546,12 +597,84 @@ public partial class Main : Node3D
         _hintLevel++;
     }
 
+    private (string key, string[] lines) HintLines()
+    {
+        bool has(string f) => _flags.Contains(f);
+        if (!has("hours"))
+            return ("hours", new[]
+            {
+                "The letter on the table is worth reading first. Click it.",
+                "Two things turn on the front face: the silvered ring of the hours, and the star within it. Click the front of the casket, then drag them round.",
+                "Bring the sixth hour beneath the mark, and set the jewel upon it.",
+            });
+        if (!has("medallion"))
+            return ("drawer", new[] { "Something let go beneath the star. Look lower.", "The drawer under the front face is loose. Draw it out and take what lies inside." });
+        if (!has("key"))
+            return ("key", new[] { "The medallion deserves a closer look. Click it in your inventory.", "Its upper leaf turns against the lower. Drag it a quarter turn, clockwise." });
+        if (!has("keyIn"))
+            return ("lock", new[]
+            {
+                "A key wants a lock. Try another side of the casket: step back and click its right-hand side.",
+                "A small brass tear hangs over the keyhole. Swing it all the way aside, then click the keyhole.",
+            });
+        if (!has("door"))
+            return ("turn", new[] { "The key stands in the lock. Turn it by hand, a quarter turn clockwise." });
+        if (!has("glass"))
+            return ("glass", new[] { "The little cupboard stands open. Take what it holds." });
+        if (!has("dials"))
+            return ("dials", new[]
+            {
+                "The letter promised more, \"for the glass alone\". Raise the glass and read it again.",
+                "Three signs glow under the postscript: a comet, a moon, a ringed world. The left-hand side of the casket has three dials.",
+                "Set the dials left to right: comet, crescent moon, ringed world, each under its pointer.",
+            });
+        if (!has("crank") || !has("gear24"))
+            return ("drawerL", new[] { "A drawer on the left-hand side has come loose. Empty it." });
+        if (!has("gear12"))
+            return ("gear12", new[] { "There was a small wheel hanging in the cupboard on the right-hand side." });
+        return ("end", new[] { "That is as far as this build goes: the maze in the lid is the sixth puzzle." });
+    }
+
     // ------------------------------------------------------------------------------------- for testing
     /// <summary>The state of the game in one line, for automated play-tests.</summary>
     public string DebugState() =>
         $"view={Rig.View} moving={Rig.Moving} flags=[{string.Join(",", _flags.OrderBy(f => f))}] " +
         $"ring={_ring.Idx} star={_star.Idx} drawer={_drawer.X:0.###} held={_held != null} lens={_lensOn} " +
-        $"medallion={_medallion.Visible}";
+        $"inspect={_inspectId} leaf={_leaf?.X:0.##} cover={_cover.X:0.##} key={_keyTurn.X:0.##} door={_door.X:0.##} " +
+        $"signs={string.Join("/", _signs.Select(m => ((m.Idx % 8) + 8) % 8))} drawerL={_drawerL.X:0.###}";
+
+    /// <summary>Where a point of the Blender scene is on the screen, for automated play-tests.</summary>
+    public Vector2 DebugScreen(float x, float y, float z) => Rig.UnprojectPosition(Stage.B2G(x, y, z));
+
+    /// <summary>Where a named moving part is on the screen, for automated play-tests.</summary>
+    public Vector2 DebugPartAt(string what)
+    {
+        Node3D n = what switch
+        {
+            "cover" => _coverPart, "key" => _keyPart, "glass" => _nicheGlass, "gear12" => _nicheGear,
+            "crank" => _crankPart, "gear24" => _gear24Part, "drawerL" => _drawerLPart, _ => _medallion,
+        };
+        return Rig.UnprojectPosition(Interact.Bounds(n).GetCenter());
+    }
+
+    /// <summary>Opens the cupboard without the medallion and key, for automated play-tests.</summary>
+    public void DebugOpenCupboard()
+    {
+        _flags.UnionWith(new[] { "hours", "medallion", "key", "keyIn" });
+        _cover.Put(2.05);
+        OpenCupboard();
+    }
+
+    /// <summary>Sets the three dials, for automated play-tests.</summary>
+    public void DebugSolveSigns()
+    {
+        for (int i = 0; i < 3; i++)
+            _signs[i].Put(_signCode[i] * System.Math.PI / 4.0);
+        SolveSigns();
+    }
+
+    /// <summary>Hands the player an item without the puzzle before it, for automated play-tests.</summary>
+    public void DebugGive(string id) => Take(id);
 
     /// <summary>Where the medallion is on the screen, for automated play-tests.</summary>
     public Vector2 DebugMedallionAt() => Rig.UnprojectPosition(Interact.Bounds(_medallion).GetCenter());

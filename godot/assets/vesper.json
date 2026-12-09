@@ -999,7 +999,7 @@
     "M_Brass"
    ]
   },
-  "Glass_NicheRim": {
+  "Gear_Niche": {
    "collection": "Lock",
    "origin": [
     0.0,
@@ -1010,34 +1010,45 @@
     "M_Brass"
    ]
   },
-  "Glass_NicheHandle": {
+  "Eyepiece_Brass": {
    "collection": "Lock",
    "origin": [
-    0.0,
-    0.0,
-    0.0
+    0.154,
+    -0.042,
+    0.1872
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Eyepiece_Cup": {
+   "collection": "Lock",
+   "origin": [
+    0.154,
+    -0.042,
+    0.1872
    ],
    "materials": [
     "M_Ebony"
    ]
   },
-  "Glass_NicheLens": {
+  "Eyepiece_Lens": {
    "collection": "Lock",
    "origin": [
-    0.0,
-    0.0,
-    0.0
+    0.154,
+    -0.042,
+    0.1872
    ],
    "materials": [
     "M_Glass"
    ]
   },
-  "Gear_Niche": {
+  "Eyepiece_Rest": {
    "collection": "Lock",
    "origin": [
-    0.0,
-    0.0,
-    0.0
+    0.154,
+    -0.042,
+    0.166
    ],
    "materials": [
     "M_Brass"

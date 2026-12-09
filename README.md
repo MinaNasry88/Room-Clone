@@ -236,11 +236,17 @@ the repository; the editor recreates them.
 
 `godot/` is a rebuild of the Unreal version in Godot 4.7, written in C#,
 from the same Blender scene and the same game logic. So far it holds the room, the casket,
-the lighting, the mouse-only camera and the first puzzle.
+the lighting, the mouse-only camera and the first five puzzles.
 
 ![The casket in the Godot build](godot/renders/hero.png)
 
 ![The letter under the Vesper Glass](godot/renders/letter_glass.png)
+
+![The cupboard open on the eyepiece and the small wheel](godot/renders/cupboard.png)
+
+![The Vesper Glass held up to be examined](godot/renders/eyepiece.png)
+
+![The three dials set, and the drawer beneath them loose](godot/renders/dials.png)
 
 It differs from the Unreal version in these ways, all deliberate:
 
@@ -250,6 +256,14 @@ It differs from the Unreal version in these ways, all deliberate:
   spectacles lies beside the page instead.
 - The Vesper Glass is the browser game's again: a round glass that follows the
   pointer, magnifying and cooling what is under it and showing hidden writing.
+- The Vesper Glass in the cupboard is an eyepiece, not a hand glass: a short
+  brass barrel with a knurled band, an ebony cup for the eye and the blue
+  glass in a belled front.
+- The inventory pictures are rendered from the items' own models when the game
+  starts, as the browser game renders its own, and a click on a slot holds the
+  item up to be turned over.
+- The left-hand side is seen from above the candle that stands before it, and
+  the candle's highlight on the silvered dials is turned down so they can be read.
 - The window's bars no longer fall across the casket. The moon still lights
   the room through the window, and reaches the casket as an even cool wash.
 
@@ -267,6 +281,9 @@ and builds the C# project.
 | Walk round the casket | from the whole-casket view, drag the bare table |
 | Work a mechanism | drag it the way it should move |
 | Pick something up | click it |
+| Lean in closer | scroll in again on the front (the dial, or the open drawer), the right-hand side (the lock) or the left-hand side (its drawer, once loose) |
+| Examine an item | click its slot; drag to turn it over; click beside it, or scroll out, to put it away |
+| Use the key | with the brass tear swung aside, click the keyhole; then turn the key by hand |
 | Vesper Glass | click its slot, or press `L` |
 | Hint | the `?` button (top right), or `H` |
 
@@ -275,10 +292,13 @@ and builds the C# project.
 | Puzzle | State |
 | --- | --- |
 | 1. The hours | Playable: turn the ring of the hours and the star; the drawer under the face lets go and gives up the medallion |
-| 2 to 9 | Not yet built. Their parts are in the scene and their numbers are in `godot/assets/vesper.json` |
+| 2. The medallion | Playable: held up, its upper leaf turns a quarter turn and a key unfolds |
+| 3. The cupboard | Playable: the tear swings like a pendulum and catches aside, the key goes in and turns, the door springs open |
+| 4. The Vesper Glass | Playable: taken from the cupboard, with a small wheel; it shows the letter's hidden signs |
+| 5. Three dials | Playable: set to the letter's three signs, they free a drawer holding a crank and a great wheel |
+| 6 to 9 | Not yet built. Their parts are in the scene and their numbers are in `godot/assets/vesper.json` |
 
-The Vesper Glass belongs to puzzle 4. Until that is built, start the game with
-`-- --glass` to have it from the beginning.
+Starting the game with `-- --glass` gives the Vesper Glass from the beginning.
 
 ### What is where
 
@@ -289,9 +309,12 @@ The Vesper Glass belongs to puzzle 4. Until that is built, start the game with
 | `godot/scripts/Stage.cs` | Loads the meshes, rebuilds the materials, lights the room |
 | `godot/scripts/Rig.cs` | The camera: named views and the walk round the casket |
 | `godot/scripts/Hud.cs` | The arrow, the hint button, the inventory and the caption |
-| `godot/scripts/Main.cs` | The game: pointer, puzzles, the Vesper Glass, hints |
+| `godot/scripts/Main.cs` | The game: pointer, views, the first puzzle, the Vesper Glass, hints |
+| `godot/scripts/Main.Items.cs` | The things carried: their models, the rendered inventory pictures, the examine view, the medallion |
+| `godot/scripts/Main.Sides.cs` | The cupboard on the right-hand side and the three dials on the left |
 | `godot/shaders/` | Tinted PBR, engraved metal, glass, the lens and the hidden ink |
 | `godot/assets/` | `vesper.glb` and `vesper.json` from Blender, textures, sounds |
 | `blender/tools/letter_restyle.py` | Rewrites the letter |
 | `blender/tools/spectacles.py` | Models the reading spectacles beside the letter |
+| `blender/tools/eyepiece.py` | Models the eyepiece in the cupboard |
 | `blender/tools/export_godot.py` | Writes `godot/assets/` from `vesper.blend` |

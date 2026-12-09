@@ -55,6 +55,13 @@ public static class Interact
         return box;
     }
 
+    /// <summary>A part's box in its own space. Call while the part still stands as it was modelled.</summary>
+    public static Aabb LocalBounds(Node3D part, float grow = 0f)
+    {
+        var b = Bounds(part);
+        return new Aabb(b.Position - part.GlobalPosition, b.Size).Grow(grow);
+    }
+
     /// <summary>Where a ray first meets a box, or null.</summary>
     public static Vector3? RayBox(Aabb box, Vector3 o, Vector3 d)
     {
@@ -94,6 +101,8 @@ public class TurnGrip : IGrip
     public float MinTrack = 0.006f;         // nearer the centre than this, the angle is not trusted
     public double ModelX;                   // the mech value the part was modelled at
     public double Sign = 1.0;               // +1: x grows clockwise as the viewer sees it
+    public Node3D Frame;                    // Centre, Axis and Up are in this node's space; the world when null
+    public Aabb? Box;                       // when set, the part is picked by this box, which turns with it
     public string[] Views { get; set; } = System.Array.Empty<string>();
 
     private float _last;
@@ -103,6 +112,12 @@ public class TurnGrip : IGrip
     {
         angle = 0f;
         radius = 0f;
+        if (Frame != null)
+        {
+            var inv = Frame.GlobalTransform.AffineInverse();
+            o = inv * o;
+            d = inv.Basis * d;
+        }
         float denom = d.Dot(Axis);
         if (Mathf.Abs(denom) < 1e-4f)
             return false;
@@ -116,8 +131,17 @@ public class TurnGrip : IGrip
         return true;
     }
 
-    public bool Pick(Vector3 o, Vector3 d) =>
-        !Mech.Locked && Polar(o, d, out _, out float r) && r >= Inner && r < Outer;
+    public bool Pick(Vector3 o, Vector3 d)
+    {
+        if (Mech.Locked || !Part.IsVisibleInTree())
+            return false;
+        if (Box is Aabb box)
+        {
+            var inv = Part.GlobalTransform.AffineInverse();
+            return Interact.RayBox(box, inv * o, inv.Basis * d) != null;
+        }
+        return Polar(o, d, out _, out float r) && r >= Inner && r < Outer;
+    }
 
     public void Grab(Vector3 o, Vector3 d)
     {
