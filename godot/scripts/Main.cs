@@ -679,7 +679,7 @@ public partial class Main : Node3D
             return ("wind", new[]
             {
                 "Wind the crank: drag it round and round, clockwise.",
-                "It is heavy. Keep circling: the lid climbs as the hand above the wheels goes from LOW to HIGH.",
+                "It is heavy. Keep circling: the lid climbs as the hand above the wheels goes from SHUT to OPEN.",
             });
         return ("end", new[]
         {

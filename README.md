@@ -254,7 +254,7 @@ the lighting, the mouse-only camera and the first eight puzzles.
 
 ![The train of wheels, whole](godot/renders/train.png)
 
-![The crank on the first wheel, and the hand leaving LOW](godot/renders/crank.png)
+![The crank on the first wheel, under the SHUT and OPEN tell-tale](godot/renders/crank.png)
 
 ![The lid climbing on its four screws as the crank is wound](godot/renders/lift.png)
 
@@ -276,12 +276,6 @@ It differs from the Unreal version in these ways, all deliberate:
   item up to be turned over.
 - The left-hand side is seen from above the candle that stands before it, and
   the candle's highlight on the silvered dials is turned down so they can be read.
-- The tell-tale above the train reads LOW and HIGH, for the lid, where the
-  other versions engrave SHUT and OPEN. Its face is drawn by the game when it
-  starts: a border, a scale of eleven marks along the hand's sweep and the two
-  words. They are etched into the plate, which is the same brushed, silvered
-  metal as the ring of the hours: each line is a hollow with a shadowed edge
-  and a bright one, and nothing is filled with black.
 - When the lid is up the camera walks round the casket to its front, where the
   Unreal version cuts straight across to it.
 - The window's bars no longer fall across the casket. The moon still lights
@@ -307,7 +301,7 @@ and builds the C# project.
 | Fit a wheel | behind the casket, scroll in on the open doors; click a wheel's slot to take it in hand (again to put it away), then click a bare spindle |
 | Turn the train | drag the first wheel round, clockwise; a ratchet holds what it gains |
 | Fit the crank | take it in hand like a wheel, then click the square boss of the first wheel |
-| Wind the crank | drag it round and round, clockwise; the lid climbs on its screws as the hand above the wheels goes from LOW to HIGH |
+| Wind the crank | drag it round and round, clockwise; the lid climbs on its screws as the hand above the wheels goes from SHUT to OPEN |
 | Look inside | once the lid is up, click the opening under it, or press `O`, to lean in over the orrery |
 | Use the key | with the brass tear swung aside, click the keyhole; then turn the key by hand |
 | Vesper Glass | click its slot, or press `L` |
@@ -344,7 +338,7 @@ Starting the game with `-- --glass` gives the Vesper Glass from the beginning.
 | `godot/scripts/Main.Lid.cs` | The maze in the lid, its ball, and the doors on the back |
 | `godot/scripts/Main.Back.cs` | The train of wheels behind those doors |
 | `godot/scripts/Main.Lift.cs` | What the crank winds: the lid on its screws, the orrery rising, the walk round the open casket |
-| `godot/shaders/` | Tinted PBR, engraved metal, etched metal, glass, the lens and the hidden ink |
+| `godot/shaders/` | Tinted PBR, engraved metal (plain, and on a photographic metal), glass, the lens and the hidden ink |
 | `godot/assets/` | `vesper.glb` and `vesper.json` from Blender, textures, sounds |
 | `blender/tools/letter_restyle.py` | Rewrites the letter |
 | `blender/tools/spectacles.py` | Models the reading spectacles beside the letter |

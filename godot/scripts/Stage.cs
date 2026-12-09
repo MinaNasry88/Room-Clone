@@ -35,6 +35,13 @@ public partial class Stage : Node3D
         ["M_OrreryBase"] = (new Color(0.66f, 0.47f, 0.23f), new Color(0.004f, 0.003f, 0.006f), 0.5f, 0.6f, 0.15f),
     };
 
+    /// <summary>Engraved plates of photographic metal: the metal, its tint, how often its texture repeats, the relief.</summary>
+    private static readonly Dictionary<string, (string Metal, Vector3 Tint, Vector2 Grain, float Groove)> MetalPlates = new()
+    {
+        // the tell-tale above the train: silvered, with its scale and SHUT and OPEN cut in and inked
+        ["M_TellTale"] = ("M_Silvered", new Vector3(0.95f, 0.94f, 0.9f), new Vector2(0.47f, 0.235f), 0.35f),
+    };
+
     private static readonly string[] NoShadow =
         { "Room_SkyCard", "Candle_Flame", "Spec_Lenses", "Maze_Glass", "Eyepiece_Lens" };
 
@@ -231,15 +238,31 @@ public partial class Stage : Node3D
             Materials[p.Name] = mat;
         }
 
-        // The plates the raised lid uncovers. Their pictures are named in the lift's and the orrery's own
-        // blocks of vesper.json, not on the materials; the finishes are the ones the Unreal build settled on.
-        foreach (string block in new[] { "lift", "orrery" })
+        // Engraved plates whose pictures are named in a puzzle's own block of vesper.json, not on the
+        // materials: the tell-tale on the back, and the plates the raised lid uncovers. The finishes are the
+        // ones the Unreal build settled on.
+        foreach (string block in new[] { "back", "lift", "orrery" })
         {
             if (!Data.TryGetProperty(block, out var b) || !b.TryGetProperty("masks", out var masks))
                 continue;
             foreach (var p in masks.EnumerateObject())
             {
-                if (!Plates.TryGetValue(p.Name, out var look) || Texture(p.Value.GetString()) is not Texture2D picture)
+                if (Texture(p.Value.GetString()) is not Texture2D picture)
+                    continue;
+                if (MetalPlates.TryGetValue(p.Name, out var cut) && Materials.GetValueOrDefault(cut.Metal) is ShaderMaterial metal)
+                {
+                    // a photographic metal, engraved: it borrows the metal's own textures
+                    var e = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/engraved_metal.gdshader") };
+                    foreach (string name in new[] { "albedo_tex", "rough_tex", "normal_tex", "metal_tex", "rough_mul", "normal_strength" })
+                        e.SetShaderParameter(name, metal.GetShaderParameter(name));
+                    e.SetShaderParameter("mask", picture);
+                    e.SetShaderParameter("tint", cut.Tint);
+                    e.SetShaderParameter("grain", cut.Grain);
+                    e.SetShaderParameter("groove", cut.Groove);
+                    Materials[p.Name] = e;
+                    continue;
+                }
+                if (!Plates.TryGetValue(p.Name, out var look))
                     continue;
                 var s = new ShaderMaterial { Shader = _engraved };
                 s.SetShaderParameter("mask", picture);
