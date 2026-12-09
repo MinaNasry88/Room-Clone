@@ -360,10 +360,6 @@ public partial class Main
             _frame.Add(() => part.Basis = new Basis(Vector3.Up, turn * (float)mech.X));
             _backDoors[i++] = mech;
         }
-        // the crank the player has still to fit is not on the first wheel yet
-        foreach (var (name, mesh) in Stage.Meshes)
-            if (name.StartsWith("TrainCrank_"))
-                mesh.Visible = false;
         // the polished plate behind the doors throws the carried lamp straight back: turn it down there
         _frame.Add(() =>
         {

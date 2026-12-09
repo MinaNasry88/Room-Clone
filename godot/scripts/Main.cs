@@ -659,7 +659,19 @@ public partial class Main : Node3D
                 "Go round to the back and lean in. Click a wheel in your inventory to take it in hand, then click a bare spindle to offer it.",
                 "The small wheel belongs on the spindle between the first two wheels; the great wheel on the one further along.",
             });
-        return ("end", new[] { "The train is whole, and too stiff for a finger. That is as far as this build goes: the crank is the eighth puzzle." });
+        if (!has("cranked"))
+            return ("crank", new[]
+            {
+                "The train is whole, and too stiff for a finger. It wants a handle.",
+                "Take the crank in hand from your inventory, and click the square boss in the middle of the first wheel.",
+            });
+        if (!has("wound"))
+            return ("wind", new[]
+            {
+                "Wind the crank: drag it round and round, clockwise.",
+                "It is heavy. Keep circling, and watch the hand above the wheels climb from LOW to HIGH.",
+            });
+        return ("end", new[] { "The train is wound to HIGH. That is as far as this build goes: the lid it raises is the rest of the eighth puzzle." });
     }
 
     // ------------------------------------------------------------------------------------- for testing

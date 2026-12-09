@@ -254,6 +254,8 @@ the lighting, the mouse-only camera and the first seven puzzles.
 
 ![The train of wheels, whole](godot/renders/train.png)
 
+![The crank on the first wheel, and the hand leaving LOW](godot/renders/crank.png)
+
 It differs from the Unreal version in these ways, all deliberate:
 
 - The letter is written as a letter, in a pen hand, with a place and date, a
@@ -270,6 +272,8 @@ It differs from the Unreal version in these ways, all deliberate:
   item up to be turned over.
 - The left-hand side is seen from above the candle that stands before it, and
   the candle's highlight on the silvered dials is turned down so they can be read.
+- The tell-tale above the train reads LOW and HIGH, for the lid, where the
+  other versions engrave SHUT and OPEN.
 - The window's bars no longer fall across the casket. The moon still lights
   the room through the window, and reaches the casket as an even cool wash.
 
@@ -292,6 +296,8 @@ and builds the C# project.
 | Tip the maze | click the lid, then the glass, to lean over it; drag across the glass and the tray tips the way you pull |
 | Fit a wheel | behind the casket, scroll in on the open doors; click a wheel's slot to take it in hand (again to put it away), then click a bare spindle |
 | Turn the train | drag the first wheel round, clockwise; a ratchet holds what it gains |
+| Fit the crank | take it in hand like a wheel, then click the square boss of the first wheel |
+| Wind the crank | drag it round and round, clockwise; the hand above the wheels climbs from LOW to HIGH |
 | Use the key | with the brass tear swung aside, click the keyhole; then turn the key by hand |
 | Vesper Glass | click its slot, or press `L` |
 | Hint | the `?` button (top right), or `H` |
@@ -307,7 +313,8 @@ and builds the C# project.
 | 5. Three dials | Playable: set to the letter's three signs, they free a drawer holding a crank and a great wheel |
 | 6. The maze | Playable: the tray in the lid tips on two sprung axes and a steel ball rolls and knocks against the walls; through the hole in the middle, it springs two doors on the back |
 | 7. The train | Playable: the small and the great wheel are offered to the two bare spindles; the wrong one spins free or jams, the right one drops in and meshes; whole, the train is too stiff for a finger |
-| 8 and 9 | Not yet built. Their parts are in the scene and their numbers are in `godot/assets/vesper.json` |
+| 8. The crank | Part built: the crank fits the first wheel and winds the whole train, heavily, and the tell-tale's hand swings from LOW to HIGH over three and a half turns. The lid does not rise yet |
+| 9 | Not yet built. Their parts are in the scene and their numbers are in `godot/assets/vesper.json` |
 
 Starting the game with `-- --glass` gives the Vesper Glass from the beginning.
 

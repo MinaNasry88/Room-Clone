@@ -40,6 +40,12 @@ public partial class Main
     private double _pawlA, _pawlV;
     private int _lastTooth;
     private bool _trainWhole;
+    private TurnGrip _trainGrip;
+    private Node3D _handPart;           // the tell-tale's hand: LOW with the lid down, HIGH with it wound up
+    private bool _cranked, _armed, _wound;
+    private double _crankPh, _windFrom, _progress, _shown;
+    private float _flyEnd;
+    private const double WindTurns = 3.4;
     private double _wholeAt, _stiffSaid = -100.0, _trainClock;
 
     private string _inHand;             // the wheel in the hand, by its inventory name
@@ -94,9 +100,10 @@ public partial class Main
             _lastTooth = i;
         };
         _trainD.Limit += (sp, _) => Play("drawer_thunk", 0.22f);
+        _trainGrip = new TurnGrip { Part = _train['D'].Part, Mech = _trainD, Centre = _train['D'].Centre, Axis = BackOut, Outer = 0.033f, Views = TrainViews };
         _grips.Add(new GatedGrip
         {
-            Inner = new TurnGrip { Part = _train['D'].Part, Mech = _trainD, Centre = _train['D'].Centre, Axis = BackOut, Outer = 0.033f, Views = TrainViews },
+            Inner = _trainGrip,
             On = () => AtTrain && _inHand == null && _fly == 0,
         });
 
@@ -104,16 +111,40 @@ public partial class Main
         _pawlPart = Interact.MakePart(Stage, pawlAt + BackOut * 0.0027f,
             Stage.Meshes.Where(kv => kv.Key.StartsWith("Train_Pawl_")).Select(kv => kv.Value).ToList());
 
+        // the crank: a handle for the first wheel's square boss, carried until it is fitted
+        var back = Stage.Data.GetProperty("back");
+        _train['C'] = new Wheel
+        {
+            Id = 'C', Centre = _train['D'].Centre, Item = "crank", Reach = 0.024f,
+            Part = Interact.MakePart(Stage, _train['D'].Centre,
+                Stage.Meshes.Where(kv => kv.Key.StartsWith("TrainCrank_")).Select(kv => kv.Value).ToList()),
+        };
+        foreach (var mesh in _train['C'].Part.GetChildren().OfType<MeshInstance3D>())
+            mesh.Visible = true;
+        _train['C'].Part.Visible = false;
+
+        // the tell-tale above the wheels: its hand swings from LOW to HIGH as the train is wound
+        var handAt = Stage.B2G(back.GetProperty("hand").GetProperty("pivot"));
+        _handPart = Interact.MakePart(Stage, handAt, Stage.MeshList("Train_Hand"));
+        foreach (var (text, side) in new[] { ("LOW", 1f), ("HIGH", -1f) })
+            Stage.AddChild(new Label3D
+            {
+                Text = text, FontSize = 48, PixelSize = 0.00011f, OutlineSize = 0,
+                Modulate = new Color(0.08f, 0.07f, 0.06f), Shaded = false, DoubleSided = false,
+                Position = handAt + new Vector3(side * 0.033f, 0.0165f, -0.0012f),
+                Rotation = new Vector3(0f, Mathf.Pi, 0f),
+            });
+
         Rig.AddView("train", Stage.B2G(-0.03, 0.80, 0.30), Stage.B2G(0.0, 0.19, 0.228), 50f);
 
         // a bare spindle: a click says what is missing, or offers it the wheel in the hand
-        foreach (char id in "AB")
+        foreach (char id in "ABC")
         {
             var w = _train[id];
             _spots.Add(new Spot
             {
                 Views = TrainViews, First = true,
-                On = () => AtTrain && !w.Placed && _fly == 0,
+                On = () => AtTrain && !w.Placed && _fly == 0 && (_inHand == null ? w.Id != 'C' : Suits(w)),
                 Box = () =>
                 {
                     float r = _inHand != null ? w.Reach : 0.01f;
@@ -184,11 +215,14 @@ public partial class Main
         return k > 0f ? o + d * k : null;
     }
 
+    /// <summary>A wheel may be offered to either bare spindle; the crank only to the first wheel's boss.</summary>
+    private bool Suits(Wheel at) => (at.Id == 'C') == (_inHand == "crank");
+
     private Wheel SpindleUnder()
     {
         if (PointerOnTrain(0f) is not Vector3 p)
             return null;
-        return _train.Values.FirstOrDefault(w => w.Item != null && !w.Placed && p.DistanceTo(w.Centre) < w.Reach);
+        return _train.Values.FirstOrDefault(w => w.Item != null && !w.Placed && Suits(w) && p.DistanceTo(w.Centre) < w.Reach);
     }
 
     private void HoldWheel(float dt)
@@ -221,7 +255,7 @@ public partial class Main
     // ---------------------------------------------------------------------------------------- offering
     private void Offer(Wheel at)
     {
-        if (_fly != 0 || _handWheel == null || at.Placed)
+        if (_fly != 0 || _handWheel == null || at.Placed || !Suits(at))
             return;
         _flyTo = at;
         _flyT = 0f;
@@ -231,6 +265,9 @@ public partial class Main
         _flyDep0 = (_handPos - at.Centre).Dot(BackOut);
         _flyFlat = _handPos - BackOut * _flyDep0;
         _fly = at.Item == _inHand ? 1 : _handWheel.Teeth < at.Teeth ? 2 : 3;
+        // the socket is square: the crank comes round to the nearest quarter of the boss
+        double x = _trainD.X;
+        _flyEnd = (float)(x + Math.Round((_handSpin + 1.2 - x) / (Math.PI / 2.0)) * (Math.PI / 2.0));
         Play("whoosh", 0.3f, 1.35f);
     }
 
@@ -247,7 +284,7 @@ public partial class Main
         _flyT += dt;
         float u = Ease(_flyT / 0.4f);
         float dep = Mathf.Lerp(_flyDep0, SeatOut, u);
-        float ang = _flySpin0 + u * 2f;
+        float ang = _handWheel.Id == 'C' ? Mathf.Lerp(_flySpin0, _flyEnd, u) : _flySpin0 + u * 2f;
         bool done;
         if (_fly == 1)
         {
@@ -337,7 +374,26 @@ public partial class Main
         _handAmt = 0f;
         _handLive = false;
         Hud.RemoveItem(item);
-        WheelSeated(w);
+        if (w.Id == 'C')
+            CrankSeated(ang);
+        else
+            WheelSeated(w);
+    }
+
+    private void CrankSeated(double ang)
+    {
+        _crankPh = ang - _trainD.X;
+        _cranked = true;
+        _trainGrip.Outer = 0.063f;      // the whole sweep of the handle takes hold of the wheel now
+        _flags.Add("cranked");
+        _hintLevel = 0;
+        int placed = (_train['A'].Placed ? 1 : 0) + (_train['B'].Placed ? 1 : 0);
+        Hud.Caption(placed switch
+        {
+            2 => "The crank sits home on its square. Wind it: round and round.",
+            1 => "The crank turns the first wheel, but the train is still broken: one spindle stands bare.",
+            _ => "The crank turns the first wheel, but the train is broken in two places.",
+        }, 8.0);
     }
 
     private async void WheelSeated(Wheel w)
@@ -348,7 +404,9 @@ public partial class Main
         {
             await Wait(0.9);
             _flags.Add("train");
-            Hud.Caption("The train is whole. It wants only a hand to drive it.", 8.0);
+            Hud.Caption(_cranked
+                ? "The train is whole. Now wind the crank: round and round."
+                : "The train is whole. It wants only a hand to drive it.", 8.0);
         }
         else
             Hud.Caption(w.Id == 'A'
@@ -379,14 +437,50 @@ public partial class Main
                 _trainWhole = true;
                 _wholeAt = _trainD.Idx * pitch;
             }
-            // whole, the train carries the weight of the lid: more than a finger can shift
-            _trainD.MaxX = _wholeAt + TrainGive;
-            if (x > _wholeAt + TrainGive * 0.8 && _trainClock - _stiffSaid > 9.0)
+            if (_cranked)
             {
-                _stiffSaid = _trainClock;
-                Hud.Caption("The whole train stirs, and stops. There is weight on it now: more than a finger can shift.", 8.0);
+                // with the crank's leverage the train will turn, but heavily: the wheel comes on at its own
+                // pace however fast the hand circles
+                if (!_armed)
+                {
+                    _armed = true;
+                    _windFrom = x;
+                    _trainD.MaxX = double.PositiveInfinity;
+                    _trainD.Damping = 60.0;
+                    _trainD.MaxLead = 0.115;
+                }
+                if (!_wound)
+                {
+                    _progress = Math.Max(_progress, Math.Clamp((x - _windFrom) / (Math.Tau * WindTurns), 0.0, 1.0));
+                    if (_progress >= 1.0)
+                    {
+                        _wound = true;
+                        _trainD.Release();
+                        _trainD.Locked = true;
+                        _held = null;
+                        _flags.Add("wound");
+                        _hintLevel = 0;
+                        Play("solve_clunk", 0.9f);
+                        Rig.Shake = 0.0015f;
+                        Hud.Caption("The hand stands at HIGH, and the crank will go no further.", 8.0);
+                    }
+                }
+            }
+            else
+            {
+                // whole, the train carries the weight of the lid: more than a finger can shift
+                _trainD.MaxX = _wholeAt + TrainGive;
+                if (x > _wholeAt + TrainGive * 0.8 && _trainClock - _stiffSaid > 9.0)
+                {
+                    _stiffSaid = _trainClock;
+                    Hud.Caption("The whole train stirs, and stops. There is weight on it now: more than a finger can shift.", 8.0);
+                }
             }
         }
+        _shown = Mathf.Lerp(_shown, _progress, 1.0 - Math.Exp(-6.0 * dt));
+        _handPart.Basis = TurnBack(2.0 * _shown);           // modelled at LOW; two radians round to HIGH
+        if (_cranked)
+            _train['C'].Part.Basis = TurnBack(x + _crankPh);
 
         double h = Math.Min(dt, 0.02);
         _pawlV += (-900.0 * _pawlA - 16.0 * _pawlV) * h;
@@ -423,7 +517,7 @@ public partial class Main
     public string DebugTrain() =>
         $"x={_trainD.X:0.000} tooth={_trainD.Idx} min={_trainD.MinX:0.000} max={_trainD.MaxX:0.000} hand={_inHand} fly={_fly} " +
         string.Join(" ", TrainOrder.Select(c => $"{c}:{(_train[c].Placed ? _train[c].Th.ToString("0.000") : "-")}")) +
-        $" whole={_trainWhole}";
+        $" whole={_trainWhole} cranked={_cranked} progress={_progress:0.000}";
 
     /// <summary>Offers the wheel in the hand to spindle "A" or "B".</summary>
     public void DebugOffer(string at)
@@ -438,6 +532,17 @@ public partial class Main
 
     /// <summary>The middle of a wheel's spindle, on screen.</summary>
     public Vector2 DebugSpindle(string at) => Rig.UnprojectPosition(_train[at[0]].Centre);
+
+    /// <summary>Fits both wheels and the crank, and winds the train to this share of the way.</summary>
+    public void DebugWind(double share)
+    {
+        foreach (char id in "ABC")
+            _train[id].Placed = _train[id].Part.Visible = true;
+        if (!_cranked)
+            CrankSeated(_trainD.X);
+        StepTrain();
+        _trainD.Put(_windFrom + Math.Tau * WindTurns * share);
+    }
 
     /// <summary>Opens the back without playing the maze.</summary>
     public void DebugOpenBack()
