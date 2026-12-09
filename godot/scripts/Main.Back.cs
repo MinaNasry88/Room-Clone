@@ -126,14 +126,7 @@ public partial class Main
         // the tell-tale above the wheels: its hand swings from LOW to HIGH as the train is wound
         var handAt = Stage.B2G(back.GetProperty("hand").GetProperty("pivot"));
         _handPart = Interact.MakePart(Stage, handAt, Stage.MeshList("Train_Hand"));
-        foreach (var (text, side) in new[] { ("LOW", 1f), ("HIGH", -1f) })
-            Stage.AddChild(new Label3D
-            {
-                Text = text, FontSize = 48, PixelSize = 0.00011f, OutlineSize = 0,
-                Modulate = new Color(0.08f, 0.07f, 0.06f), Shaded = false, DoubleSided = false,
-                Position = handAt + new Vector3(side * 0.033f, 0.0165f, -0.0012f),
-                Rotation = new Vector3(0f, Mathf.Pi, 0f),
-            });
+        BuildTellTale();
 
         Rig.AddView("train", Stage.B2G(-0.03, 0.80, 0.30), Stage.B2G(0.0, 0.19, 0.228), 50f);
 
@@ -160,6 +153,120 @@ public partial class Main
             });
         }
         _frame.Add(StepTrain);
+    }
+
+    // ------------------------------------------------------------------------------------ the tell-tale
+    // The plate's face is engraved and filled with black wax, like the rest of the casket's plates: a
+    // double border, a scale of eleven marks along the hand's sweep, and LOW and HIGH at its two ends. It
+    // is drawn once, at the size and in the layout the plate's own UVs expect (the top 1024 x 327 of a
+    // 1024 x 512 picture, as in T_BackPlates), and the silvering is frosted so the room does not glare in it.
+    private const float TellPx = 1024f / 0.094f;        // pixels a metre: the plate is 94 mm wide
+
+    private static Vector2[] Sweep(float cx, float cy, float rx, float ry, float from, float to, int n) =>
+        Enumerable.Range(0, n + 1).Select(i =>
+        {
+            float a = Mathf.DegToRad(from + (to - from) * i / n);
+            return new Vector2(cx + rx * Mathf.Cos(a), cy + ry * Mathf.Sin(a));
+        }).ToArray();
+
+    /// <summary>Engraver's capitals as strokes in a box one unit tall, y upward: advance, and the strokes.</summary>
+    private static readonly Dictionary<char, (float Adv, Vector2[][] Lines)> Capitals = new()
+    {
+        ['L'] = (0.62f, new[] { new[] { new Vector2(0f, 1f), new Vector2(0f, 0f), new Vector2(0.52f, 0f) } }),
+        ['O'] = (0.86f, new[] { Sweep(0.38f, 0.5f, 0.38f, 0.5f, 0f, 360f, 40) }),
+        ['W'] = (1.10f, new[] { new[] { new Vector2(0f, 1f), new Vector2(0.25f, 0f), new Vector2(0.5f, 0.8f), new Vector2(0.75f, 0f), new Vector2(1f, 1f) } }),
+        ['H'] = (0.76f, new[]
+        {
+            new[] { new Vector2(0f, 0f), new Vector2(0f, 1f) }, new[] { new Vector2(0.62f, 0f), new Vector2(0.62f, 1f) },
+            new[] { new Vector2(0f, 0.52f), new Vector2(0.62f, 0.52f) },
+        }),
+        ['I'] = (0.22f, new[] { new[] { new Vector2(0.05f, 0f), new Vector2(0.05f, 1f) } }),
+        ['G'] = (0.90f, new[]
+        {
+            Sweep(0.42f, 0.5f, 0.42f, 0.5f, 48f, 330f, 32).Concat(new[] { new Vector2(0.784f, 0.47f), new Vector2(0.47f, 0.47f) }).ToArray(),
+        }),
+    };
+
+    private static void Stroke(CanvasItem c, IReadOnlyList<Vector2> pts, float width)
+    {
+        for (int i = 0; i < pts.Count; i++)
+        {
+            c.DrawCircle(pts[i], width / 2f, Colors.White);         // round ends and round joins
+            if (i > 0)
+                c.DrawLine(pts[i - 1], pts[i], Colors.White, width);
+        }
+    }
+
+    private static void Engrave(CanvasItem c, string text, float cx, float baseY, float h)
+    {
+        const float spacing = 0.12f;
+        float x = cx - (text.Sum(ch => Capitals[ch].Adv + spacing) - 0.14f - spacing) * h / 2f;
+        foreach (char ch in text)
+        {
+            var (adv, lines) = Capitals[ch];
+            foreach (var line in lines)
+                Stroke(c, line.Select(p => new Vector2(x + p.X * h, baseY - p.Y * h)).ToArray(), h * 0.15f);
+            x += (adv + spacing) * h;
+        }
+    }
+
+    private static void DrawTellTale(CanvasItem c)
+    {
+        const float w = 1024f, h = 0.030f * TellPx;
+        float cx = w / 2f, cy = h - 0.0025f * TellPx;               // the hand's pivot
+        float r = 0.0200f * TellPx, band = 0.0020f * TellPx;
+        Vector2 at(float a, float rad) => new(cx + rad * Mathf.Sin(a), cy - rad * Mathf.Cos(a));    // a: clockwise from up
+
+        c.DrawRect(new Rect2(8f, 8f, w - 16f, h - 16f), Colors.White, false, 4.5f);
+        c.DrawRect(new Rect2(18f, 18f, w - 36f, h - 36f), Colors.White, false, 2.6f);
+
+        // the scale: two arcs a little apart, a mark every fifth of a radian between them, the ends and the
+        // middle standing proud
+        const int steps = 60;
+        Stroke(c, Enumerable.Range(0, steps + 1).Select(i => at(-1f + 2f * i / steps, r)).ToArray(), 4.4f);
+        Stroke(c, Enumerable.Range(0, steps + 1).Select(i => at(-1f + 2f * i / steps, r + band)).ToArray(), 3.2f);
+        for (int i = 0; i <= 10; i++)
+        {
+            bool major = i % 5 == 0;
+            float a = -1f + i * 0.2f;
+            Stroke(c, new[] { at(a, r), at(a, r + band + (major ? 0.0017f * TellPx : 0f)) }, major ? 6.2f : 3.6f);
+        }
+        Engrave(c, "LOW", cx - 0.0335f * TellPx, cy - 0.0030f * TellPx, 0.0047f * TellPx);
+        Engrave(c, "HIGH", cx + 0.0335f * TellPx, cy - 0.0030f * TellPx, 0.0047f * TellPx);
+    }
+
+    private async void BuildTellTale()
+    {
+        if (!Stage.Meshes.TryGetValue("Back_TellTale", out var plate))
+            return;
+        var size = new Vector2I(1024, 512);
+        var vp = new SubViewport
+        {
+            Size = size, Disable3D = true, TransparentBg = false, Msaa2D = Viewport.Msaa.Msaa4X,
+            RenderTargetUpdateMode = SubViewport.UpdateMode.Once,
+        };
+        vp.AddChild(new ColorRect { Color = Colors.Black, Size = size });
+        var art = new Node2D();
+        art.Draw += () => DrawTellTale(art);
+        vp.AddChild(art);
+        AddChild(vp);
+        // the picture is taken once it has been drawn, and given mipmaps so its fine lines hold at a distance
+        for (int i = 0; i < 2; i++)
+            await ToSignal(RenderingServer.Singleton, RenderingServerInstance.SignalName.FramePostDraw);
+        var img = vp.GetTexture().GetImage();
+        img.GenerateMipmaps();
+        vp.QueueFree();
+
+        var face = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/engraved.gdshader") };
+        face.SetShaderParameter("mask", ImageTexture.CreateFromImage(img));
+        face.SetShaderParameter("metal_color", new Color(0.88f, 0.80f, 0.64f));     // warm, to stand against the moonlight
+        face.SetShaderParameter("fill_color", new Color(0.02f, 0.02f, 0.035f));
+        face.SetShaderParameter("metallic", 0.3);
+        face.SetShaderParameter("rough", 0.62);
+        face.SetShaderParameter("tarnish", 0.45);
+        face.SetShaderParameter("face", new Vector4(0f, 0f, 1f, 0.030f * TellPx / size.Y));
+        face.SetShaderParameter("face_aspect", 0.094 / 0.030);
+        plate.MaterialOverride = face;
     }
 
     /// <summary>A grip that only answers while something else allows it.</summary>

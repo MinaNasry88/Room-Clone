@@ -273,7 +273,10 @@ It differs from the Unreal version in these ways, all deliberate:
 - The left-hand side is seen from above the candle that stands before it, and
   the candle's highlight on the silvered dials is turned down so they can be read.
 - The tell-tale above the train reads LOW and HIGH, for the lid, where the
-  other versions engrave SHUT and OPEN.
+  other versions engrave SHUT and OPEN. Its face is drawn by the game when it
+  starts: a border, a scale of eleven marks along the hand's sweep and the two
+  words, engraved and filled with black. The plate is frosted silver, not
+  polished, so the room does not glare in it.
 - The window's bars no longer fall across the casket. The moon still lights
   the room through the window, and reaches the casket as an even cool wash.
 
