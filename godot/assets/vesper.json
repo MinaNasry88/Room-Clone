@@ -1,0 +1,4096 @@
+{
+ "frame": "Blender scene: metres, Z up. Godot = (x, z, -y).",
+ "objects": {
+  "Plinth": {
+   "collection": "Casket",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Ebony"
+   ]
+  },
+  "PlinthBead": {
+   "collection": "Casket",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Feet": {
+   "collection": "Casket",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Walls": {
+   "collection": "Casket",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Walnut"
+   ]
+  },
+  "Posts": {
+   "collection": "Casket",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Ebony"
+   ]
+  },
+  "PostCaps": {
+   "collection": "Casket",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Rivets": {
+   "collection": "Casket",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Rails": {
+   "collection": "Casket",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Friezes": {
+   "collection": "Casket",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_BrassAged"
+   ]
+  },
+  "FriezeStars": {
+   "collection": "Casket",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "DrawerCavity": {
+   "collection": "Casket",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Ink"
+   ]
+  },
+  "DrawerCavity_L": {
+   "collection": "Casket",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Ink"
+   ]
+  },
+  "Lid_Cornice": {
+   "collection": "Lid",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Ebony"
+   ]
+  },
+  "Lid_Bead": {
+   "collection": "Lid",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Lid_Top": {
+   "collection": "Lid",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Walnut"
+   ]
+  },
+  "Lid_Stringing": {
+   "collection": "Lid",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Lid_CornerPlates": {
+   "collection": "Lid",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_BrassAged"
+   ]
+  },
+  "Lid_Finials": {
+   "collection": "Lid",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Lid_Cup": {
+   "collection": "Lid",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Enamel"
+   ]
+  },
+  "Lid_Rim": {
+   "collection": "Lid",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Maze_Glass": {
+   "collection": "Lid",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Glass"
+   ]
+  },
+  "Maze_Plate": {
+   "collection": "Lid",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Silvered"
+   ]
+  },
+  "Maze_Walls": {
+   "collection": "Lid",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Maze_Posts": {
+   "collection": "Lid",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Maze_Goal": {
+   "collection": "Lid",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Maze_Well": {
+   "collection": "Lid",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Recess"
+   ]
+  },
+  "Maze_Ball": {
+   "collection": "Lid",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Steel"
+   ]
+  },
+  "Dial_Bezel": {
+   "collection": "Dial",
+   "origin": [
+    0.0,
+    -0.19,
+    0.232
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Dial_Index": {
+   "collection": "Dial",
+   "origin": [
+    0.0,
+    -0.19,
+    0.232
+   ],
+   "materials": [
+    "M_Steel"
+   ]
+  },
+  "Dial_HoursRing": {
+   "collection": "Dial",
+   "origin": [
+    0.0,
+    -0.19,
+    0.232
+   ],
+   "materials": [
+    "M_Silvered"
+   ]
+  },
+  "Dial_HoursMarks": {
+   "collection": "Dial",
+   "origin": [
+    0.0,
+    -0.19,
+    0.232
+   ],
+   "materials": [
+    "M_Enamel"
+   ]
+  },
+  "Dial_StarDisc": {
+   "collection": "Dial",
+   "origin": [
+    0.0,
+    -0.19,
+    0.232
+   ],
+   "materials": [
+    "M_BrassAged"
+   ]
+  },
+  "Dial_Star": {
+   "collection": "Dial",
+   "origin": [
+    0.0,
+    -0.19,
+    0.232
+   ],
+   "materials": [
+    "M_Silvered"
+   ]
+  },
+  "Dial_StarInner": {
+   "collection": "Dial",
+   "origin": [
+    0.0,
+    -0.19,
+    0.232
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Dial_Knob": {
+   "collection": "Dial",
+   "origin": [
+    0.0,
+    -0.19,
+    0.232
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Dial_JewelSeat": {
+   "collection": "Dial",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Dial_Jewel": {
+   "collection": "Dial",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Garnet"
+   ]
+  },
+  "Table_Top": {
+   "collection": "Table",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_TableWood"
+   ]
+  },
+  "Table_Leather": {
+   "collection": "Table",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Leather"
+   ]
+  },
+  "Table_GiltLine": {
+   "collection": "Table",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Table_Frame": {
+   "collection": "Table",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_TableWood"
+   ]
+  },
+  "Room_Floor": {
+   "collection": "Room",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Floor"
+   ]
+  },
+  "Room_Walls": {
+   "collection": "Room",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Plaster"
+   ]
+  },
+  "Room_WindowFrame": {
+   "collection": "Room",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Iron"
+   ]
+  },
+  "Room_WindowSill": {
+   "collection": "Room",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Panel"
+   ]
+  },
+  "Room_SkyCard": {
+   "collection": "Room",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_SkyCard"
+   ]
+  },
+  "Room_Wainscot": {
+   "collection": "Room",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Panel"
+   ]
+  },
+  "Room_WainscotFields": {
+   "collection": "Room",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Panel"
+   ]
+  },
+  "Letter": {
+   "collection": "Props",
+   "origin": [
+    0.36,
+    -0.17,
+    0.001
+   ],
+   "materials": [
+    "M_Paper"
+   ]
+  },
+  "Letter_Seal": {
+   "collection": "Props",
+   "origin": [
+    0.42935,
+    -0.22362,
+    0.00367
+   ],
+   "materials": [
+    "M_Wax"
+   ]
+  },
+  "Candlestick": {
+   "collection": "Props",
+   "origin": [
+    -0.47,
+    -0.03,
+    0.001
+   ],
+   "materials": [
+    "M_BrassAged"
+   ]
+  },
+  "Candle": {
+   "collection": "Props",
+   "origin": [
+    -0.47,
+    -0.03,
+    0.121
+   ],
+   "materials": [
+    "M_Candle"
+   ]
+  },
+  "Candle_Flame": {
+   "collection": "Props",
+   "origin": [
+    -0.47,
+    -0.03,
+    0.229
+   ],
+   "materials": [
+    "M_Flame"
+   ]
+  },
+  "Books_bookA": {
+   "collection": "Props",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_BookOxblood"
+   ]
+  },
+  "Books_bookB": {
+   "collection": "Props",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_BookNavy"
+   ]
+  },
+  "Books_bookC": {
+   "collection": "Props",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_BookTan"
+   ]
+  },
+  "Books_Pages": {
+   "collection": "Props",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Paper"
+   ]
+  },
+  "Books_Gilt": {
+   "collection": "Props",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Glass_Lens": {
+   "collection": "Props",
+   "origin": [
+    0.195,
+    -0.053,
+    0.0
+   ],
+   "materials": [
+    "M_ReadingGlass"
+   ]
+  },
+  "Glass_Rim": {
+   "collection": "Props",
+   "origin": [
+    0.195,
+    -0.053,
+    0.0
+   ],
+   "materials": [
+    "M_NickelSilver"
+   ]
+  },
+  "Glass_Handle": {
+   "collection": "Props",
+   "origin": [
+    0.195,
+    -0.053,
+    0.0
+   ],
+   "materials": [
+    "M_Bone"
+   ]
+  },
+  "Gear_A": {
+   "collection": "Props",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Gear_B": {
+   "collection": "Props",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_BrassAged"
+   ]
+  },
+  "Globe_Sphere": {
+   "collection": "Props",
+   "origin": [
+    1.568,
+    0.565,
+    0.0
+   ],
+   "materials": [
+    "M_GlobeEnamel"
+   ]
+  },
+  "Globe_Brass": {
+   "collection": "Props",
+   "origin": [
+    1.568,
+    0.565,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Globe_Stand": {
+   "collection": "Props",
+   "origin": [
+    1.568,
+    0.565,
+    0.0
+   ],
+   "materials": [
+    "M_Panel"
+   ]
+  },
+  "Letter_Text": {
+   "collection": "Props",
+   "origin": [
+    0.36,
+    -0.17,
+    0.001
+   ],
+   "materials": [
+    "M_Ink"
+   ]
+  },
+  "Letter_PS": {
+   "collection": "Props",
+   "origin": [
+    0.36,
+    -0.17,
+    0.001
+   ],
+   "materials": [
+    "M_Ink"
+   ]
+  },
+  "Drawer_Front": {
+   "collection": "Drawer",
+   "origin": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Walnut"
+   ]
+  },
+  "Drawer_Knobs": {
+   "collection": "Drawer",
+   "origin": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Nameplate": {
+   "collection": "Drawer",
+   "origin": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "NameplateText": {
+   "collection": "Drawer",
+   "origin": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Enamel"
+   ]
+  },
+  "Drawer_Tray": {
+   "collection": "Drawer",
+   "origin": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "materials": [
+    "M_PaleWood"
+   ]
+  },
+  "Drawer_Velvet": {
+   "collection": "Drawer",
+   "origin": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Velvet"
+   ]
+  },
+  "Med_Body": {
+   "collection": "Items",
+   "origin": [
+    0.012,
+    -0.127,
+    0.0949
+   ],
+   "materials": [
+    "M_BrassAged",
+    "M_Ink",
+    "M_Brass"
+   ]
+  },
+  "Med_Leaf": {
+   "collection": "Items",
+   "origin": [
+    0.012,
+    -0.127,
+    0.0949
+   ],
+   "materials": [
+    "M_BrassSatin",
+    "M_Brass"
+   ]
+  },
+  "Med_Arm": {
+   "collection": "Items",
+   "origin": [
+    0.02048,
+    -0.13976,
+    0.0936
+   ],
+   "materials": [
+    "M_Steel",
+    "M_Brass"
+   ]
+  },
+  "Lock_Frame": {
+   "collection": "Lock",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Ebony"
+   ]
+  },
+  "Lock_Niche": {
+   "collection": "Lock",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_VelvetDeep"
+   ]
+  },
+  "Lock_Brass": {
+   "collection": "Lock",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Lock_Ink": {
+   "collection": "Lock",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_InkBlack"
+   ]
+  },
+  "Door_Panel": {
+   "collection": "Lock",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Walnut"
+   ]
+  },
+  "Door_Frame": {
+   "collection": "Lock",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Ebony"
+   ]
+  },
+  "Door_Brass": {
+   "collection": "Lock",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Door_Escutcheon": {
+   "collection": "Lock",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_BrassSatin"
+   ]
+  },
+  "Door_Ink": {
+   "collection": "Lock",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_InkBlack"
+   ]
+  },
+  "Cover_Tear": {
+   "collection": "Lock",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Key_Body": {
+   "collection": "Lock",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_BrassAged",
+    "M_Ink",
+    "M_Brass"
+   ]
+  },
+  "Key_Leaf": {
+   "collection": "Lock",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_BrassSatin",
+    "M_Brass"
+   ]
+  },
+  "Key_Arm": {
+   "collection": "Lock",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Steel",
+    "M_Brass"
+   ]
+  },
+  "Glass_NicheRim": {
+   "collection": "Lock",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Glass_NicheHandle": {
+   "collection": "Lock",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Ebony"
+   ]
+  },
+  "Glass_NicheLens": {
+   "collection": "Lock",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Glass"
+   ]
+  },
+  "Gear_Niche": {
+   "collection": "Lock",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Signs_Frame": {
+   "collection": "Signs",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Ebony"
+   ]
+  },
+  "Signs_Plate": {
+   "collection": "Signs",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_SignPlate"
+   ]
+  },
+  "Signs_Screws": {
+   "collection": "Signs",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Steel"
+   ]
+  },
+  "Signs_ScrewSlots": {
+   "collection": "Signs",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Ink"
+   ]
+  },
+  "Signs_Pointers": {
+   "collection": "Signs",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "SignDial_II_Disc": {
+   "collection": "Signs",
+   "origin": [
+    -0.1926,
+    0.0,
+    0.23
+   ],
+   "materials": [
+    "M_SignDial"
+   ]
+  },
+  "SignDial_I_Disc": {
+   "collection": "Signs",
+   "origin": [
+    -0.1926,
+    0.095,
+    0.23
+   ],
+   "materials": [
+    "M_SignDial"
+   ]
+  },
+  "SignDial_III_Disc": {
+   "collection": "Signs",
+   "origin": [
+    -0.1926,
+    -0.095,
+    0.23
+   ],
+   "materials": [
+    "M_SignDial"
+   ]
+  },
+  "SignDial_II_Rim": {
+   "collection": "Signs",
+   "origin": [
+    -0.1926,
+    0.0,
+    0.23
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "SignDial_I_Rim": {
+   "collection": "Signs",
+   "origin": [
+    -0.1926,
+    0.095,
+    0.23
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "SignDial_III_Rim": {
+   "collection": "Signs",
+   "origin": [
+    -0.1926,
+    -0.095,
+    0.23
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "SignDial_II_Knob": {
+   "collection": "Signs",
+   "origin": [
+    -0.1926,
+    0.0,
+    0.23
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "SignDial_I_Knob": {
+   "collection": "Signs",
+   "origin": [
+    -0.1926,
+    0.095,
+    0.23
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "SignDial_III_Knob": {
+   "collection": "Signs",
+   "origin": [
+    -0.1926,
+    -0.095,
+    0.23
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "DrawerL_Front": {
+   "collection": "DrawerL",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Walnut"
+   ]
+  },
+  "DrawerL_Knobs": {
+   "collection": "DrawerL",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "DrawerL_Tray": {
+   "collection": "DrawerL",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_PaleWood"
+   ]
+  },
+  "DrawerL_Velvet": {
+   "collection": "DrawerL",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Velvet"
+   ]
+  },
+  "Gear24_Web": {
+   "collection": "DrawerL",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_BrassAged"
+   ]
+  },
+  "Gear24_Collar": {
+   "collection": "DrawerL",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Crank_Brass": {
+   "collection": "DrawerL",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Crank_Socket": {
+   "collection": "DrawerL",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Ink"
+   ]
+  },
+  "Crank_Handle": {
+   "collection": "DrawerL",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Ebony"
+   ]
+  },
+  "Back_Frame": {
+   "collection": "Back",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Ebony"
+   ]
+  },
+  "Back_Cavity": {
+   "collection": "Back",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Ebony"
+   ]
+  },
+  "Back_Plate": {
+   "collection": "Back",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Perlage"
+   ]
+  },
+  "Back_TellTale": {
+   "collection": "Back",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_TellTale"
+   ]
+  },
+  "Back_MakerPlate": {
+   "collection": "Back",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_MakerPlate"
+   ]
+  },
+  "Back_Brass": {
+   "collection": "Back",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Back_Steel": {
+   "collection": "Back",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Steel"
+   ]
+  },
+  "Back_Blued": {
+   "collection": "Back",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Blued"
+   ]
+  },
+  "Back_Slots": {
+   "collection": "Back",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Ink"
+   ]
+  },
+  "Back_Garnet": {
+   "collection": "Back",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Garnet"
+   ]
+  },
+  "Train_D_Web": {
+   "collection": "Back",
+   "origin": [
+    0.1,
+    0.163,
+    0.202
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Train_D_Collar": {
+   "collection": "Back",
+   "origin": [
+    0.1,
+    0.163,
+    0.202
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Train_D_Square": {
+   "collection": "Back",
+   "origin": [
+    0.1,
+    0.163,
+    0.202
+   ],
+   "materials": [
+    "M_Steel"
+   ]
+  },
+  "Train_M_Web": {
+   "collection": "Back",
+   "origin": [
+    0.01659,
+    0.163,
+    0.20138
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Train_M_Collar": {
+   "collection": "Back",
+   "origin": [
+    0.01659,
+    0.163,
+    0.20138
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Train_E_Web": {
+   "collection": "Back",
+   "origin": [
+    -0.11143,
+    0.163,
+    0.21373
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Train_E_Collar": {
+   "collection": "Back",
+   "origin": [
+    -0.11143,
+    0.163,
+    0.21373
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Train_E_Setting": {
+   "collection": "Back",
+   "origin": [
+    -0.11143,
+    0.163,
+    0.21373
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Train_E_Jewel": {
+   "collection": "Back",
+   "origin": [
+    -0.11143,
+    0.163,
+    0.21373
+   ],
+   "materials": [
+    "M_Garnet"
+   ]
+  },
+  "Train_Pawl_Arm": {
+   "collection": "Back",
+   "origin": [
+    0.112,
+    0.163,
+    0.243
+   ],
+   "materials": [
+    "M_Steel"
+   ]
+  },
+  "Train_Pawl_Screw": {
+   "collection": "Back",
+   "origin": [
+    0.112,
+    0.163,
+    0.243
+   ],
+   "materials": [
+    "M_Blued"
+   ]
+  },
+  "Train_Pawl_Slot": {
+   "collection": "Back",
+   "origin": [
+    0.112,
+    0.163,
+    0.243
+   ],
+   "materials": [
+    "M_Ink"
+   ]
+  },
+  "Train_Hand": {
+   "collection": "Back",
+   "origin": [
+    0.052,
+    0.1537,
+    0.2855
+   ],
+   "materials": [
+    "M_Blued"
+   ]
+  },
+  "Back_DoorL_Panel": {
+   "collection": "Back",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Walnut"
+   ]
+  },
+  "Back_DoorL_Mould": {
+   "collection": "Back",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Ebony"
+   ]
+  },
+  "Back_DoorL_Lining": {
+   "collection": "Back",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Enamel"
+   ]
+  },
+  "Back_DoorL_Brass": {
+   "collection": "Back",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Back_DoorR_Panel": {
+   "collection": "Back",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Walnut"
+   ]
+  },
+  "Back_DoorR_Mould": {
+   "collection": "Back",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Ebony"
+   ]
+  },
+  "Back_DoorR_Lining": {
+   "collection": "Back",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Enamel"
+   ]
+  },
+  "Back_DoorR_Brass": {
+   "collection": "Back",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Train_A_Web": {
+   "collection": "Back",
+   "origin": [
+    0.06246,
+    0.163,
+    0.2335
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Train_A_Collar": {
+   "collection": "Back",
+   "origin": [
+    0.06246,
+    0.163,
+    0.2335
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Train_B_Web": {
+   "collection": "Back",
+   "origin": [
+    -0.04799,
+    0.163,
+    0.24331
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Train_B_Collar": {
+   "collection": "Back",
+   "origin": [
+    -0.04799,
+    0.163,
+    0.24331
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "TrainCrank_Brass": {
+   "collection": "Back",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "TrainCrank_Socket": {
+   "collection": "Back",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Ink"
+   ]
+  },
+  "TrainCrank_Handle": {
+   "collection": "Back",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Ebony"
+   ]
+  },
+  "Deck_Plate": {
+   "collection": "Lift",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_DeckPerlage"
+   ]
+  },
+  "Deck_Brass": {
+   "collection": "Lift",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Deck_Well": {
+   "collection": "Lift",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_VelvetBlue"
+   ]
+  },
+  "Deck_Screws": {
+   "collection": "Lift",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Blued"
+   ]
+  },
+  "Deck_ScrewSlots": {
+   "collection": "Lift",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Ink"
+   ]
+  },
+  "Lid_Under": {
+   "collection": "Lift",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_LidSky"
+   ]
+  },
+  "Lid_UnderCollars": {
+   "collection": "Lift",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Lift_Screw_1": {
+   "collection": "Lift",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Thread"
+   ]
+  },
+  "Lift_Screw_2": {
+   "collection": "Lift",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Thread"
+   ]
+  },
+  "Lift_Screw_3": {
+   "collection": "Lift",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Thread"
+   ]
+  },
+  "Lift_Screw_4": {
+   "collection": "Lift",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Thread"
+   ]
+  },
+  "Orrery_Base": {
+   "collection": "Orrery",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_OrreryBase"
+   ]
+  },
+  "Orrery_Column": {
+   "collection": "Orrery",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Orrery_Arm1_Brass": {
+   "collection": "Orrery",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Orrery_Arm1_Weight": {
+   "collection": "Orrery",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_BrassAged"
+   ]
+  },
+  "Orrery_Arm1_World": {
+   "collection": "Orrery",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_EnamelRed"
+   ]
+  },
+  "Orrery_Arm2_Brass": {
+   "collection": "Orrery",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Orrery_Arm2_Weight": {
+   "collection": "Orrery",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_BrassAged"
+   ]
+  },
+  "Orrery_Arm2_World": {
+   "collection": "Orrery",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Enamel"
+   ]
+  },
+  "Orrery_Arm3_Moon": {
+   "collection": "Orrery",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Steel"
+   ]
+  },
+  "Orrery_Arm3_Brass": {
+   "collection": "Orrery",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Orrery_Arm3_Weight": {
+   "collection": "Orrery",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_BrassAged"
+   ]
+  },
+  "Orrery_Arm3_World": {
+   "collection": "Orrery",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Moonstone"
+   ]
+  },
+  "Orrery_Petal_1": {
+   "collection": "Orrery",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Orrery_Petal_2": {
+   "collection": "Orrery",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Orrery_Petal_3": {
+   "collection": "Orrery",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Orrery_Petal_4": {
+   "collection": "Orrery",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Orrery_Petal_5": {
+   "collection": "Orrery",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Orrery_Petal_6": {
+   "collection": "Orrery",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_Brass"
+   ]
+  },
+  "Orrery_Core": {
+   "collection": "Orrery",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "materials": [
+    "M_SunCore"
+   ]
+  }
+ },
+ "materials": {
+  "M_Blued": {
+   "kind": "flat",
+   "color": [
+    0.02,
+    0.045,
+    0.16,
+    1.0
+   ],
+   "metallic": 1.0,
+   "rough": 0.28,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0
+  },
+  "M_Bone": {
+   "src": "Wood067",
+   "tint": [
+    1.9,
+    1.75,
+    1.4
+   ],
+   "rough_mul": 0.8,
+   "coat": 0.15,
+   "coat_rough": 0.2,
+   "normal_strength": 0.25,
+   "metal": false,
+   "desat": 0.8,
+   "kind": "tex",
+   "maps": {
+    "Color": "Wood067_1K-JPG_Color.webp",
+    "Roughness": "Wood067_1K-JPG_Roughness.jpg",
+    "NormalGL": "Wood067_1K-JPG_NormalGL.jpg"
+   }
+  },
+  "M_BookNavy": {
+   "src": "Leather037",
+   "tint": [
+    0.05,
+    0.08,
+    0.22
+   ],
+   "rough_mul": 0.9,
+   "coat": 0.0,
+   "coat_rough": 0.1,
+   "normal_strength": 1.0,
+   "metal": false,
+   "desat": 1.0,
+   "kind": "tex",
+   "maps": {
+    "Color": "Leather037_1K-JPG_Color.webp",
+    "Roughness": "Leather037_1K-JPG_Roughness.jpg",
+    "NormalGL": "Leather037_1K-JPG_NormalGL.jpg"
+   }
+  },
+  "M_BookOxblood": {
+   "src": "Leather037",
+   "tint": [
+    0.34,
+    0.045,
+    0.04
+   ],
+   "rough_mul": 0.9,
+   "coat": 0.0,
+   "coat_rough": 0.1,
+   "normal_strength": 1.0,
+   "metal": false,
+   "desat": 1.0,
+   "kind": "tex",
+   "maps": {
+    "Color": "Leather037_1K-JPG_Color.webp",
+    "Roughness": "Leather037_1K-JPG_Roughness.jpg",
+    "NormalGL": "Leather037_1K-JPG_NormalGL.jpg"
+   }
+  },
+  "M_BookTan": {
+   "src": "Leather037",
+   "tint": [
+    0.75,
+    0.55,
+    0.36
+   ],
+   "rough_mul": 1.0,
+   "coat": 0.0,
+   "coat_rough": 0.1,
+   "normal_strength": 1.0,
+   "metal": false,
+   "desat": 0.3,
+   "kind": "tex",
+   "maps": {
+    "Color": "Leather037_1K-JPG_Color.webp",
+    "Roughness": "Leather037_1K-JPG_Roughness.jpg",
+    "NormalGL": "Leather037_1K-JPG_NormalGL.jpg"
+   }
+  },
+  "M_Brass": {
+   "src": "Metal048A",
+   "tint": [
+    1.0,
+    0.86,
+    0.62
+   ],
+   "rough_mul": 1.0,
+   "coat": 0.0,
+   "coat_rough": 0.1,
+   "normal_strength": 1.0,
+   "metal": true,
+   "kind": "tex",
+   "maps": {
+    "Color": "Metal048A_1K-JPG_Color.webp",
+    "Roughness": "Metal048A_1K-JPG_Roughness.jpg",
+    "Metalness": "Metal048A_1K-JPG_Metalness.jpg",
+    "NormalGL": "Metal048A_1K-JPG_NormalGL.jpg"
+   }
+  },
+  "M_BrassAged": {
+   "src": "Metal048B",
+   "tint": [
+    0.92,
+    0.74,
+    0.5
+   ],
+   "rough_mul": 1.15,
+   "coat": 0.0,
+   "coat_rough": 0.1,
+   "normal_strength": 1.0,
+   "metal": true,
+   "kind": "tex",
+   "maps": {
+    "Color": "Metal048B_1K-JPG_Color.webp",
+    "Roughness": "Metal048B_1K-JPG_Roughness.jpg",
+    "Metalness": "Metal048B_1K-JPG_Metalness.jpg",
+    "NormalGL": "Metal048B_1K-JPG_NormalGL.jpg"
+   }
+  },
+  "M_BrassSatin": {
+   "kind": "flat",
+   "color": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "metallic": 0.0,
+   "rough": 0.5,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.1,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0,
+   "mask": "Metal048A_1K-JPG_Color.jpg"
+  },
+  "M_Candle": {
+   "kind": "flat",
+   "color": [
+    0.9,
+    0.85,
+    0.7,
+    1.0
+   ],
+   "metallic": 0.0,
+   "rough": 0.5,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0,
+   "unreal": {
+    "color": [
+     0.9,
+     0.85,
+     0.7
+    ],
+    "metallic": 0,
+    "rough": 0.5,
+    "emit": 0
+   }
+  },
+  "M_DeckPerlage": {
+   "kind": "flat",
+   "color": [
+    0.9,
+    0.7,
+    0.42,
+    1.0
+   ],
+   "metallic": 1.0,
+   "rough": 0.3,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0
+  },
+  "M_Ebony": {
+   "src": "Wood028",
+   "tint": [
+    0.09,
+    0.075,
+    0.07
+   ],
+   "rough_mul": 0.3,
+   "coat": 0.6,
+   "coat_rough": 0.05,
+   "normal_strength": 0.5,
+   "metal": false,
+   "kind": "tex",
+   "maps": {
+    "Color": "Wood028_1K-JPG_Color.webp",
+    "Roughness": "Wood028_1K-JPG_Roughness.jpg",
+    "NormalGL": "Wood028_1K-JPG_NormalGL.jpg"
+   }
+  },
+  "M_Enamel": {
+   "kind": "flat",
+   "color": [
+    0.01,
+    0.012,
+    0.03,
+    1.0
+   ],
+   "metallic": 0.0,
+   "rough": 0.2,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0,
+   "unreal": {
+    "color": [
+     0.01,
+     0.012,
+     0.03
+    ],
+    "metallic": 0,
+    "rough": 0.2,
+    "emit": 0
+   }
+  },
+  "M_EnamelRed": {
+   "kind": "flat",
+   "color": [
+    0.42,
+    0.02,
+    0.015,
+    1.0
+   ],
+   "metallic": 0.0,
+   "rough": 0.18,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0
+  },
+  "M_Flame": {
+   "kind": "flat",
+   "color": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "metallic": 0.0,
+   "rough": 0.5,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    0.45,
+    0.12,
+    1.0
+   ],
+   "emit": 60.0,
+   "unreal": {
+    "color": [
+     1.0,
+     0.45,
+     0.12
+    ],
+    "metallic": 0,
+    "rough": 0.5,
+    "emit": 60.0
+   }
+  },
+  "M_Floor": {
+   "src": "WoodFloor014",
+   "tint": [
+    0.55,
+    0.48,
+    0.42
+   ],
+   "rough_mul": 0.9,
+   "coat": 0.25,
+   "coat_rough": 0.2,
+   "normal_strength": 1.0,
+   "metal": false,
+   "desat": 0.0,
+   "kind": "tex",
+   "maps": {
+    "Color": "WoodFloor014_1K-JPG_Color.webp",
+    "AmbientOcclusion": "WoodFloor014_1K-JPG_AmbientOcclusion.jpg",
+    "Roughness": "WoodFloor014_1K-JPG_Roughness.jpg",
+    "NormalGL": "WoodFloor014_1K-JPG_NormalGL.jpg"
+   }
+  },
+  "M_Garnet": {
+   "kind": "flat",
+   "color": [
+    0.42,
+    0.012,
+    0.03,
+    1.0
+   ],
+   "metallic": 0.0,
+   "rough": 0.05,
+   "ior": 1.76,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 1.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    0.6,
+    0.01,
+    0.03,
+    1.0
+   ],
+   "emit": 0.25
+  },
+  "M_Glass": {
+   "kind": "flat",
+   "color": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "metallic": 0.0,
+   "rough": 0.02,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 1.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0
+  },
+  "M_GlobeEnamel": {
+   "kind": "flat",
+   "color": [
+    0.012,
+    0.03,
+    0.09,
+    1.0
+   ],
+   "metallic": 0.0,
+   "rough": 0.2,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0,
+   "unreal": {
+    "color": [
+     0.012,
+     0.03,
+     0.09
+    ],
+    "metallic": 0.0,
+    "rough": 0.2,
+    "emit": 0.0
+   }
+  },
+  "M_Ink": {
+   "kind": "flat",
+   "color": [
+    0.02,
+    0.015,
+    0.035,
+    1.0
+   ],
+   "metallic": 0.0,
+   "rough": 0.45,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0,
+   "unreal": {
+    "color": [
+     0.02,
+     0.015,
+     0.035
+    ],
+    "metallic": 0.0,
+    "rough": 0.45,
+    "emit": 0.0
+   }
+  },
+  "M_InkBlack": {
+   "kind": "flat",
+   "color": [
+    0.004,
+    0.004,
+    0.005,
+    1.0
+   ],
+   "metallic": 0.0,
+   "rough": 0.8,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0
+  },
+  "M_Iron": {
+   "kind": "flat",
+   "color": [
+    0.015,
+    0.015,
+    0.018,
+    1.0
+   ],
+   "metallic": 1.0,
+   "rough": 0.45,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0,
+   "unreal": {
+    "color": [
+     0.015,
+     0.015,
+     0.018
+    ],
+    "metallic": 1.0,
+    "rough": 0.45,
+    "emit": 0.0
+   }
+  },
+  "M_Leather": {
+   "src": "Leather037",
+   "tint": [
+    0.1,
+    0.3,
+    0.17
+   ],
+   "rough_mul": 1.0,
+   "coat": 0.0,
+   "coat_rough": 0.1,
+   "normal_strength": 1.2,
+   "metal": false,
+   "desat": 1.0,
+   "kind": "tex",
+   "maps": {
+    "Color": "Leather037_1K-JPG_Color.webp",
+    "Roughness": "Leather037_1K-JPG_Roughness.jpg",
+    "NormalGL": "Leather037_1K-JPG_NormalGL.jpg"
+   }
+  },
+  "M_LidSky": {
+   "kind": "flat",
+   "color": [
+    0.01,
+    0.02,
+    0.09,
+    1.0
+   ],
+   "metallic": 0.0,
+   "rough": 0.25,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0
+  },
+  "M_MakerPlate": {
+   "kind": "flat",
+   "color": [
+    0.9,
+    0.7,
+    0.42,
+    1.0
+   ],
+   "metallic": 1.0,
+   "rough": 0.3,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0
+  },
+  "M_Moonstone": {
+   "kind": "flat",
+   "color": [
+    0.78,
+    0.82,
+    0.86,
+    1.0
+   ],
+   "metallic": 0.0,
+   "rough": 0.22,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0
+  },
+  "M_NickelSilver": {
+   "src": "Metal009",
+   "tint": [
+    0.8,
+    0.77,
+    0.68
+   ],
+   "rough_mul": 2.2,
+   "coat": 0.0,
+   "coat_rough": 0.1,
+   "normal_strength": 0.7,
+   "metal": true,
+   "kind": "tex",
+   "maps": {
+    "Color": "Metal009_1K-JPG_Color.webp",
+    "Roughness": "Metal009_1K-JPG_Roughness.jpg",
+    "Metalness": "Metal009_1K-JPG_Metalness.jpg",
+    "NormalGL": "Metal009_1K-JPG_NormalGL.jpg"
+   }
+  },
+  "M_OrreryBase": {
+   "kind": "flat",
+   "color": [
+    0.9,
+    0.7,
+    0.42,
+    1.0
+   ],
+   "metallic": 1.0,
+   "rough": 0.3,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0
+  },
+  "M_PaleWood": {
+   "kind": "flat",
+   "color": [
+    0.42,
+    0.28,
+    0.15,
+    1.0
+   ],
+   "metallic": 0.0,
+   "rough": 0.5,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0
+  },
+  "M_Panel": {
+   "src": "Wood027",
+   "tint": [
+    0.26,
+    0.17,
+    0.12
+   ],
+   "rough_mul": 0.8,
+   "coat": 0.3,
+   "coat_rough": 0.15,
+   "normal_strength": 0.8,
+   "metal": false,
+   "desat": 0.0,
+   "kind": "tex",
+   "maps": {
+    "Color": "Wood027_1K-JPG_Color.webp",
+    "Roughness": "Wood027_1K-JPG_Roughness.jpg",
+    "NormalGL": "Wood027_1K-JPG_NormalGL.jpg"
+   }
+  },
+  "M_Paper": {
+   "src": "Paper006",
+   "tint": [
+    1.0,
+    0.93,
+    0.8
+   ],
+   "rough_mul": 1.0,
+   "coat": 0.0,
+   "coat_rough": 0.1,
+   "normal_strength": 0.6,
+   "metal": false,
+   "desat": 0.0,
+   "kind": "tex",
+   "maps": {
+    "Color": "Paper006_1K-JPG_Color.webp",
+    "Roughness": "Paper006_1K-JPG_Roughness.jpg",
+    "NormalGL": "Paper006_1K-JPG_NormalGL.jpg"
+   }
+  },
+  "M_Perlage": {
+   "kind": "flat",
+   "color": [
+    0.9,
+    0.7,
+    0.42,
+    1.0
+   ],
+   "metallic": 1.0,
+   "rough": 0.3,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0
+  },
+  "M_Plaster": {
+   "src": "Plaster001",
+   "tint": [
+    0.16,
+    0.25,
+    0.27
+   ],
+   "rough_mul": 1.0,
+   "coat": 0.0,
+   "coat_rough": 0.1,
+   "normal_strength": 1.0,
+   "metal": false,
+   "desat": 0.0,
+   "kind": "tex",
+   "maps": {
+    "Color": "Plaster001_1K-JPG_Color.webp",
+    "Roughness": "Plaster001_1K-JPG_Roughness.jpg",
+    "NormalGL": "Plaster001_1K-JPG_NormalGL.jpg"
+   }
+  },
+  "M_ReadingGlass": {
+   "kind": "flat",
+   "color": [
+    0.8,
+    0.93,
+    0.84,
+    1.0
+   ],
+   "metallic": 0.0,
+   "rough": 0.03,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 1.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0
+  },
+  "M_Recess": {
+   "kind": "flat",
+   "color": [
+    0.004,
+    0.003,
+    0.005,
+    1.0
+   ],
+   "metallic": 0.0,
+   "rough": 1.0,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0
+  },
+  "M_SignDial": {
+   "kind": "flat",
+   "color": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "metallic": 0.0,
+   "rough": 0.32,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0,
+   "mask": "T_SignDial.png"
+  },
+  "M_SignPlate": {
+   "kind": "flat",
+   "color": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "metallic": 0.0,
+   "rough": 0.3,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0,
+   "mask": "T_SignPlate.png"
+  },
+  "M_Silvered": {
+   "src": "Metal009",
+   "tint": [
+    0.95,
+    0.94,
+    0.9
+   ],
+   "rough_mul": 1.0,
+   "coat": 0.0,
+   "coat_rough": 0.1,
+   "normal_strength": 0.7,
+   "metal": true,
+   "kind": "tex",
+   "maps": {
+    "Color": "Metal009_1K-JPG_Color.webp",
+    "Roughness": "Metal009_1K-JPG_Roughness.jpg",
+    "Metalness": "Metal009_1K-JPG_Metalness.jpg",
+    "NormalGL": "Metal009_1K-JPG_NormalGL.jpg"
+   }
+  },
+  "M_SkyCard": {
+   "kind": "flat",
+   "color": [
+    0.05,
+    0.11,
+    0.3,
+    1.0
+   ],
+   "metallic": 0.0,
+   "rough": 1.0,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    0.05,
+    0.11,
+    0.3,
+    1.0
+   ],
+   "emit": 0.8,
+   "unreal": {
+    "color": [
+     0.05,
+     0.11,
+     0.3
+    ],
+    "metallic": 0.0,
+    "rough": 1.0,
+    "emit": 0.8
+   }
+  },
+  "M_Steel": {
+   "kind": "flat",
+   "color": [
+    0.75,
+    0.77,
+    0.8,
+    1.0
+   ],
+   "metallic": 1.0,
+   "rough": 0.12,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0,
+   "unreal": {
+    "color": [
+     0.75,
+     0.77,
+     0.8
+    ],
+    "metallic": 1,
+    "rough": 0.12,
+    "emit": 0
+   }
+  },
+  "M_SunCore": {
+   "kind": "flat",
+   "color": [
+    1.0,
+    0.9,
+    0.7,
+    1.0
+   ],
+   "metallic": 0.0,
+   "rough": 0.2,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0
+  },
+  "M_TableWood": {
+   "src": "Wood027",
+   "tint": [
+    0.55,
+    0.42,
+    0.34
+   ],
+   "rough_mul": 1.0,
+   "coat": 0.35,
+   "coat_rough": 0.15,
+   "normal_strength": 0.8,
+   "metal": false,
+   "kind": "tex",
+   "maps": {
+    "Color": "Wood027_1K-JPG_Color.webp",
+    "Roughness": "Wood027_1K-JPG_Roughness.jpg",
+    "NormalGL": "Wood027_1K-JPG_NormalGL.jpg"
+   }
+  },
+  "M_TellTale": {
+   "kind": "flat",
+   "color": [
+    0.86,
+    0.85,
+    0.82,
+    1.0
+   ],
+   "metallic": 1.0,
+   "rough": 0.32,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0
+  },
+  "M_Thread": {
+   "kind": "flat",
+   "color": [
+    0.62,
+    0.6,
+    0.56,
+    1.0
+   ],
+   "metallic": 1.0,
+   "rough": 0.32,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0
+  },
+  "M_Velvet": {
+   "kind": "flat",
+   "color": [
+    0.085,
+    0.008,
+    0.02,
+    1.0
+   ],
+   "metallic": 0.0,
+   "rough": 0.9,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0
+  },
+  "M_VelvetBlue": {
+   "kind": "flat",
+   "color": [
+    0.012,
+    0.022,
+    0.085,
+    1.0
+   ],
+   "metallic": 0.0,
+   "rough": 0.95,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0
+  },
+  "M_VelvetDeep": {
+   "kind": "flat",
+   "color": [
+    0.06,
+    0.0035,
+    0.0055,
+    1.0
+   ],
+   "metallic": 0.0,
+   "rough": 1.0,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0
+  },
+  "M_Walnut": {
+   "src": "Wood067",
+   "tint": [
+    0.62,
+    0.42,
+    0.3
+   ],
+   "rough_mul": 0.6,
+   "coat": 0.7,
+   "coat_rough": 0.06,
+   "normal_strength": 0.6,
+   "metal": false,
+   "kind": "tex",
+   "maps": {
+    "Color": "Wood067_1K-JPG_Color.webp",
+    "Roughness": "Wood067_1K-JPG_Roughness.jpg",
+    "NormalGL": "Wood067_1K-JPG_NormalGL.jpg"
+   }
+  },
+  "M_Wax": {
+   "kind": "flat",
+   "color": [
+    0.45,
+    0.02,
+    0.03,
+    1.0
+   ],
+   "metallic": 0.0,
+   "rough": 0.35,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "coat": 0.0,
+   "coat_rough": 0.03,
+   "emit_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 0.0,
+   "unreal": {
+    "color": [
+     0.45,
+     0.02,
+     0.03
+    ],
+    "metallic": 0,
+    "rough": 0.35,
+    "emit": 0
+   }
+  }
+ },
+ "lights": {
+  "Key_Lamp": {
+   "type": "SPOT",
+   "loc": [
+    -0.550000011920929,
+    -0.75,
+    1.149999976158142
+   ],
+   "dir": [
+    0.41080236434936523,
+    0.5228395462036133,
+    -0.7469139695167542
+   ],
+   "energy": 260.0,
+   "color": [
+    1.0,
+    0.7799999713897705,
+    0.550000011920929
+   ]
+  },
+  "Fill": {
+   "type": "AREA",
+   "loc": [
+    0.8999999761581421,
+    -1.399999976158142,
+    0.5
+   ],
+   "dir": [
+    -0.5321812629699707,
+    0.827837347984314,
+    -0.17739352583885193
+   ],
+   "energy": 6.0,
+   "color": [
+    1.0,
+    0.8500000238418579,
+    0.699999988079071
+   ]
+  },
+  "Candle_Light": {
+   "type": "POINT",
+   "loc": [
+    -0.4699999988079071,
+    -0.029999999329447746,
+    0.24500000476837158
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "energy": 5.0,
+   "color": [
+    1.0,
+    0.550000011920929,
+    0.20000000298023224
+   ]
+  },
+  "Moon_Sun": {
+   "type": "SUN",
+   "loc": [
+    1.0,
+    3.0,
+    1.2999999523162842
+   ],
+   "dir": [
+    -0.39283716678619385,
+    -0.8642416000366211,
+    -0.31426966190338135
+   ],
+   "energy": 32.0,
+   "color": [
+    0.6000000238418579,
+    0.7400000095367432,
+    1.0
+   ]
+  }
+ },
+ "light_shapes": {
+  "Key_Lamp": {
+   "spot_size": 0.8377580642700195,
+   "spot_blend": 0.6000000238418579,
+   "radius": 0.05999999865889549,
+   "area": null
+  },
+  "Fill": {
+   "spot_size": null,
+   "spot_blend": null,
+   "radius": 0.0,
+   "area": [
+    1.2000000476837158,
+    0.25
+   ]
+  },
+  "Candle_Light": {
+   "spot_size": null,
+   "spot_blend": null,
+   "radius": 0.00800000037997961,
+   "area": null
+  },
+  "Moon_Sun": {
+   "spot_size": null,
+   "spot_blend": null,
+   "radius": 0.0,
+   "area": null
+  }
+ },
+ "cameras": {
+  "Cam_Hero": {
+   "loc": [
+    0.7200000286102295,
+    -1.3799999952316284,
+    0.6600000262260437
+   ],
+   "target": [
+    0.03,
+    0.0,
+    0.16
+   ],
+   "lens": 50.0,
+   "focus": 1.4558160305023193,
+   "fstop": 5.599999904632568
+  },
+  "Cam_Dial": {
+   "loc": [
+    0.30000001192092896,
+    -0.800000011920929,
+    0.33500000834465027
+   ],
+   "target": [
+    0.004999999888241291,
+    -0.1899999976158142,
+    0.21799999475479126
+   ],
+   "lens": 85.0,
+   "focus": 0.6654577851295471,
+   "fstop": 2.799999952316284
+  },
+  "Cam_Top": {
+   "loc": [
+    0.36000001430511475,
+    -0.5199999809265137,
+    0.8799999952316284
+   ],
+   "target": [
+    0.0,
+    -0.02,
+    0.35
+   ],
+   "lens": 60.0,
+   "focus": 0.8213257193565369,
+   "fstop": 4.0
+  }
+ },
+ "pivots": {
+  "SM_Casket_Body": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "SM_Lid": [
+   0.0,
+   0.0,
+   0.33
+  ],
+  "SM_Maze_Ball": [
+   0.1055,
+   0.0,
+   0.3542
+  ],
+  "SM_Maze_Glass": [
+   0.0,
+   0.0,
+   0.33
+  ],
+  "SM_Dial_Fixed": [
+   0.0,
+   -0.1899999976158142,
+   0.23199999332427979
+  ],
+  "SM_Dial_HoursRing": [
+   0.0,
+   -0.1899999976158142,
+   0.23199999332427979
+  ],
+  "SM_Dial_Star": [
+   0.0,
+   -0.1899999976158142,
+   0.23199999332427979
+  ],
+  "SM_Table": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "SM_Room": [
+   0,
+   0,
+   0
+  ],
+  "SM_Letter": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "SM_Candlestick": [
+   0,
+   0,
+   0
+  ],
+  "SM_Candle_Flame": [
+   0,
+   0,
+   0
+  ],
+  "SM_SkyCard": [
+   0,
+   0,
+   0
+  ],
+  "SM_Books": [
+   0,
+   0,
+   0
+  ],
+  "SM_Gears": [
+   0,
+   0,
+   0
+  ],
+  "SM_Globe": [
+   0,
+   0,
+   0
+  ],
+  "SM_Lock_Fixed": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "SM_Lock_Door": [
+   0.1935,
+   -0.1,
+   0.23
+  ],
+  "SM_Lock_Cover": [
+   0.1929,
+   0.0,
+   0.2515
+  ],
+  "SM_Key": [
+   0.1922,
+   0.0,
+   0.2345
+  ],
+  "SM_Niche_Glass": [
+   0.156,
+   -0.042,
+   0.2275
+  ],
+  "SM_Niche_Glass_Lens": [
+   0.156,
+   -0.042,
+   0.2275
+  ],
+  "SM_Niche_Gear": [
+   0.1395,
+   0.048,
+   0.242
+  ],
+  "SM_ReadingGlass": [
+   0.3355,
+   -0.1555,
+   0.0096
+  ],
+  "SM_ReadingGlass_Lens": [
+   0.3355,
+   -0.1555,
+   0.0096
+  ],
+  "SM_Signs_Fixed": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "SM_SignDial": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "SM_DrawerL": [
+   -0.19,
+   0.0,
+   0.102
+  ],
+  "SM_Drawer_Gear": [
+   -0.128,
+   -0.04,
+   0.0933
+  ],
+  "SM_Drawer_Crank": [
+   -0.11,
+   0.045,
+   0.0897
+  ],
+  "SM_Maze_Tray": [
+   0.0,
+   0.0,
+   0.349
+  ],
+  "SM_Back_Fixed": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "SM_Back_DoorL": [
+   0.1585,
+   0.1985,
+   0.232
+  ],
+  "SM_Back_DoorR": [
+   -0.1585,
+   0.1985,
+   0.232
+  ],
+  "SM_Train_Pawl": [
+   0.112,
+   0.163,
+   0.243
+  ],
+  "SM_Train_Hand": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "SM_Train_D": [
+   0.1,
+   0.163,
+   0.202
+  ],
+  "SM_Train_M": [
+   0.0166,
+   0.163,
+   0.2014
+  ],
+  "SM_Train_E": [
+   -0.1114,
+   0.163,
+   0.2137
+  ],
+  "SM_Train_A": [
+   0.0625,
+   0.163,
+   0.2335
+  ],
+  "SM_Train_B": [
+   -0.048,
+   0.163,
+   0.2433
+  ],
+  "SM_Deck": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "SM_Lid_Under": [
+   0.0,
+   0.0,
+   0.33
+  ],
+  "SM_LeadScrew": [
+   0.162,
+   0.162,
+   0.337
+  ],
+  "SM_Train_Crank": [
+   0.1,
+   0.163,
+   0.202
+  ],
+  "SM_Orrery_Base": [
+   0.0,
+   0.0,
+   0.3305
+  ],
+  "SM_Orrery_Petal": [
+   0.0,
+   0.0,
+   0.378
+  ],
+  "SM_Orrery_Core": [
+   0.0,
+   0.0,
+   0.3985
+  ],
+  "SM_Orrery_Arm1": [
+   0.0,
+   0.0,
+   0.3505
+  ],
+  "SM_Orrery_Arm2": [
+   0.0,
+   0.0,
+   0.3605
+  ],
+  "SM_Orrery_Arm3": [
+   0.0,
+   0.0,
+   0.3705
+  ]
+ },
+ "letter": {
+  "origin": [
+   0.36,
+   -0.17,
+   0.001
+  ],
+  "rot_z": -0.29671,
+  "page_cm": [
+   21.0,
+   14.8
+  ],
+  "hidden": {
+   "centre": [
+    0.0,
+    -2.75
+   ],
+   "size": 7.2,
+   "lines": [
+    "The Observatory, Midwinter",
+    "My dear Vesper,",
+    "What you hold once kept the first star of every evening.",
+    "Set the hours as she rose, and it will remember.",
+    "\u2014 A.",
+    "P.S.  The rest I have written for the glass alone."
+   ],
+   "texture": "T_Letter_Hidden.png",
+   "signs": [
+    "comet",
+    "moon",
+    "saturn"
+   ]
+  }
+ },
+ "sign_dials": {
+  "frame": "left face: x to the viewer's right, y up, z out; scene = (-0.19 - z, -x, y)",
+  "dial_centres": [
+   [
+    -0.1926,
+    0.095,
+    0.23
+   ],
+   [
+    -0.1926,
+    -0.0,
+    0.23
+   ],
+   [
+    -0.1926,
+    -0.095,
+    0.23
+   ]
+  ],
+  "glyphs": [
+   "sun",
+   "moon",
+   "star",
+   "comet",
+   "saturn",
+   "spiral",
+   "hourglass",
+   "wave"
+  ],
+  "start": [
+   6,
+   2,
+   7
+  ],
+  "code": [
+   3,
+   1,
+   4
+  ],
+  "turn": "k steps of 45 degrees clockwise (as the viewer sees it) bring glyph k under the pointer",
+  "masks": {
+   "M_SignDial": "T_SignDial.png",
+   "M_SignPlate": "T_SignPlate.png"
+  },
+  "plate_uv_scale": [
+   0.3,
+   0.15
+  ],
+  "dial_uv_scale": [
+   0.069,
+   0.069
+  ],
+  "drawer_travel": 0.104,
+  "made_by": "blender/tools/sign_dials.py"
+ },
+ "maze": {
+  "frame": "the tray's plane: metres, x and y as in the Blender scene, origin at the pivot",
+  "pivot": [
+   0,
+   0,
+   0.349
+  ],
+  "max_tilt": 0.08,
+  "ball_r": 0.0052,
+  "ball_start": [
+   0.1055,
+   0.0
+  ],
+  "hole_r": 0.0095,
+  "outer_r": 0.112,
+  "wall_half": 0.001,
+  "post_r": 0.0016,
+  "arcs": [
+   [
+    0.098,
+    169.5,
+    85.0
+   ],
+   [
+    0.098,
+    349.5,
+    70.0
+   ],
+   [
+    0.08,
+    121.0,
+    79.0
+   ],
+   [
+    0.08,
+    306.0,
+    76.0
+   ],
+   [
+    0.062,
+    212.5,
+    87.5
+   ],
+   [
+    0.062,
+    32.5,
+    62.5
+   ],
+   [
+    0.044,
+    179.0,
+    73.0
+   ],
+   [
+    0.044,
+    359.0,
+    75.0
+   ],
+   [
+    0.026,
+    175.0,
+    150.0
+   ]
+  ],
+  "posts": [
+   [
+    0.00939,
+    0.09755
+   ],
+   [
+    -0.02619,
+    -0.09444
+   ],
+   [
+    0.01617,
+    -0.09666
+   ],
+   [
+    0.04974,
+    0.08444
+   ],
+   [
+    0.05945,
+    0.05353
+   ],
+   [
+    -0.07518,
+    -0.02736
+   ],
+   [
+    -0.05142,
+    -0.06128
+   ],
+   [
+    0.07417,
+    0.02997
+   ],
+   [
+    -0.03556,
+    0.05079
+   ],
+   [
+    0.031,
+    -0.05369
+   ],
+   [
+    0.05369,
+    -0.031
+   ],
+   [
+    -0.0054,
+    0.06176
+   ],
+   [
+    -0.01213,
+    0.0423
+   ],
+   [
+    -0.0136,
+    -0.04185
+   ],
+   [
+    0.01064,
+    -0.04269
+   ],
+   [
+    0.01213,
+    0.0423
+   ],
+   [
+    0.02356,
+    0.01099
+   ],
+   [
+    0.0213,
+    -0.01491
+   ]
+  ],
+  "spokes": [
+   [
+    0.01671,
+    -0.01992,
+    0.02828,
+    -0.03371
+   ],
+   [
+    0.022,
+    0.03811,
+    0.031,
+    0.05369
+   ],
+   [
+    -0.0136,
+    -0.04185,
+    -0.01916,
+    -0.05897
+   ],
+   [
+    -0.05826,
+    -0.02121,
+    -0.07518,
+    -0.02736
+   ],
+   [
+    -0.06128,
+    0.05142,
+    -0.07507,
+    0.06299
+   ],
+   [
+    0.09209,
+    0.03352,
+    0.10572,
+    0.03848
+   ]
+  ],
+  "glass": {
+   "r": 0.117,
+   "z": 0.3704
+  },
+  "made_by": "blender/tools/maze_and_back.py"
+ },
+ "back": {
+  "frame": "back face: x to the viewer's right, y up, z out; scene = (-x, 0.19 + z, y)",
+  "opening": [
+   0.312,
+   0.168
+  ],
+  "middle": [
+   0.0,
+   0.19,
+   0.232
+  ],
+  "depth": 0.0375,
+  "train_plane_depth": 0.027,
+  "hinges": {
+   "L": [
+    0.1585,
+    0.1985,
+    0.232
+   ],
+   "R": [
+    -0.1585,
+    0.1985,
+    0.232
+   ]
+  },
+  "astragal_on": "R",
+  "door_swing": [
+   0.0,
+   2.0,
+   1.9
+  ],
+  "train": {
+   "D": {
+    "teeth": 16,
+    "centre": [
+     0.1,
+     0.163,
+     0.202
+    ],
+    "phase_deg": 5.0639,
+    "fitted": true
+   },
+   "A": {
+    "teeth": 12,
+    "centre": [
+     0.06246,
+     0.163,
+     0.2335
+    ],
+    "phase_deg": 11.5815,
+    "fitted": false
+   },
+   "M": {
+    "teeth": 20,
+    "centre": [
+     0.01659,
+     0.163,
+     0.20138
+    ],
+    "phase_deg": 0.0511,
+    "fitted": true
+   },
+   "B": {
+    "teeth": 24,
+    "centre": [
+     -0.04799,
+     0.163,
+     0.24331
+    ],
+    "phase_deg": 7.9574,
+    "fitted": false
+   },
+   "E": {
+    "teeth": 16,
+    "centre": [
+     -0.11143,
+     0.163,
+     0.21373
+    ],
+    "phase_deg": 4.3139,
+    "fitted": true
+   }
+  },
+  "module": 0.0035,
+  "pawl": [
+   0.112,
+   0.163,
+   0.243
+  ],
+  "hand": {
+   "pivot": [
+    0.052,
+    0.1537,
+    0.2855
+   ],
+   "start_rad": 1.0,
+   "turn": "positive angles turn the hand anticlockwise as the viewer sees it; +1 is SHUT, -1 is OPEN"
+  },
+  "masks": {
+   "M_Perlage": "T_Perlage.png",
+   "M_TellTale": "T_BackPlates.png",
+   "M_MakerPlate": "T_BackPlates.png"
+  },
+  "made_by": "blender/tools/maze_and_back.py"
+ },
+ "lift": {
+  "frame": "Blender scene, metres",
+  "rise": 0.215,
+  "lid_parts": [
+   "SM_Lid",
+   "SM_Maze_Tray",
+   "SM_Maze_Ball",
+   "SM_Maze_Glass",
+   "SM_Lid_Under"
+  ],
+  "screws": {
+   "at": [
+    [
+     0.162,
+     0.162,
+     0.337
+    ],
+    [
+     0.162,
+     -0.162,
+     0.337
+    ],
+    [
+     -0.162,
+     0.162,
+     0.337
+    ],
+    [
+     -0.162,
+     -0.162,
+     0.337
+    ]
+   ],
+   "lead": 0.008,
+   "length": 0.245,
+   "turn": "seen from above, a screw turns clockwise by one turn for every lead it rises (Unreal yaw +360 degrees)"
+  },
+  "well": {
+   "r": 0.125,
+   "floor": 0.20400000000000001
+  },
+  "deck_top": 0.3297,
+  "crank": {
+   "pivot": [
+    0.1,
+    0.163,
+    0.202
+   ],
+   "seat": 0.0045,
+   "arm": 0.046,
+   "turns": 3.4,
+   "pose": "modelled with its arm straight up; it turns with the first wheel"
+  },
+  "masks": {
+   "M_DeckPerlage": "T_DeckPerlage.png",
+   "M_LidSky": "T_LidSky.png"
+  },
+  "made_by": "blender/tools/lift_and_orrery.py"
+ },
+ "orrery": {
+  "frame": "Blender scene, metres; heights are above the underside of the base",
+  "mount": [
+   0,
+   0,
+   0.3305
+  ],
+  "sunk": 0.1185,
+  "base_r": 0.118,
+  "orbits": [
+   0.046,
+   0.073,
+   0.1
+  ],
+  "arm_heights": [
+   0.02,
+   0.03,
+   0.04
+  ],
+  "plane": 0.068,
+  "stations": 12,
+  "start": [
+   1,
+   6,
+   10
+  ],
+  "target": [
+   4,
+   9,
+   7
+  ],
+  "ghosts": [
+   "star",
+   "saturn",
+   "moon"
+  ],
+  "station_rule": "station k of an orbit of radius R is at (R sin a, -R cos a), a = k/12 of a turn: 0 faces the front, then anticlockwise seen from above",
+  "sun": {
+   "r": 0.0205,
+   "petals": 6,
+   "first_petal_deg": 30.0,
+   "hinge": "each petal is pivoted at the foot of the bud; it opens by tipping outward"
+  },
+  "masks": {
+   "M_OrreryBase": "T_OrreryBase.png"
+  },
+  "made_by": "blender/tools/lift_and_orrery.py",
+  "glass_layer": {
+   "texture": "T_Orrery_Hidden.png",
+   "side": 0.236,
+   "frame": "the table from above, seen from the front: pixel (c + x s, c - y s) for a table point (x, y) in metres, s = pixels / side",
+   "made_by": "blender/tools/orrery_ghosts.py"
+  }
+ }
+}

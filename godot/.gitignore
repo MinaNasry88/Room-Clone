@@ -1,0 +1,5 @@
+# Godot's import cache and editor state (rebuilt on first open)
+.godot/
+
+# The editor automation plugin is a paid add-on and is not part of the game
+addons/godot_mcp/
