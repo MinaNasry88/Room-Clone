@@ -360,10 +360,12 @@ public partial class Main
             _frame.Add(() => part.Basis = new Basis(Vector3.Up, turn * (float)mech.X));
             _backDoors[i++] = mech;
         }
-        // the polished plate behind the doors throws the carried lamp straight back: turn it down there
+        // the polished plate behind the doors throws the carried lamp straight back, and so does the orrery's
+        // table: turn it down there
         _frame.Add(() =>
         {
-            float want = Rig.View is "back" or "train" && _backDoors[0].X > 0.3 ? 0.1f : 0.6f;
+            float want = Rig.View is "back" or "train" or "lift" && _backDoors[0].X > 0.3 ? 0.1f
+                : Rig.View == "orrery" ? 0.12f : 0.6f;
             _lamp.LightEnergy = Mathf.Lerp(_lamp.LightEnergy, want, 1f - Mathf.Exp(-4f * (float)GetProcessDeltaTime()));
         });
     }

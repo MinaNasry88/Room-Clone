@@ -28,7 +28,7 @@ public class Mech
     public double Ratchet;                  // pitch of a one-way pawl (x may only grow)
     public double HandK = 5200.0;           // hand spring stiffness, per unit mass
     public double HandC = 140.0;
-    public double MaxLead;                  // heavy parts: the hand may not get further ahead than this
+    public double MaxLead;                  // the hand may not get further from the part than this, either way
     public double BounceMin = 0.05;         // impacts slower than this are dead stops
     public Func<Mech, double> Force;        // extra force
     public bool Locked;
@@ -96,8 +96,10 @@ public class Mech
         double f = 0.0;
         if (Grabbed)
         {
-            if (MaxLead > 0.0 && Target > X + MaxLead)
-                Target = X + MaxLead;
+            // a heavy part comes on at its own pace, and a ratchet's wheel will not go back at all: either way
+            // the hand's travel beyond the lead is lost, so that it takes hold again the moment it turns round
+            if (MaxLead > 0.0)
+                Target = Math.Clamp(Target, X - MaxLead, X + MaxLead);
             // the hand may lean on a stop, but only gently: no chatter against the limits
             double pad = 0.3 * BounceMin * 240.0 / HandK;
             double tgt = Math.Clamp(Target, MinX - pad, MaxX + pad);

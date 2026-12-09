@@ -23,6 +23,18 @@ public partial class Stage : Node3D
     private static readonly string[] CasketCollections =
         { "Casket", "Lid", "Dial", "Drawer", "DrawerL", "Lock", "Signs", "Back", "Lift", "Orrery", "Items" };
 
+    /// <summary>Engraved plates: the metal, what fills the cutting, how dull each is, how deep the relief reads.</summary>
+    private static readonly Dictionary<string, (Color Metal, Color Fill, float Rough, float FillRough, float Groove)> Plates = new()
+    {
+        // the deck round the well: grained brass, nothing cut
+        ["M_DeckPerlage"] = (new Color(0.62f, 0.45f, 0.22f), new Color(0.02f, 0.018f, 0.03f), 0.5f, 0.45f, 0.7f),
+        // the lid's underside: a night sky, its ground cut away and filled with blue enamel, the stars left in gilt.
+        // (The enamel is kept dull: glossy, it mirrors the lamp-lit table at this angle and the sky goes white.)
+        ["M_LidSky"] = (new Color(1.0f, 0.80f, 0.50f), new Color(0.05f, 0.13f, 0.55f), 0.45f, 0.55f, 0.35f),
+        // the orrery's table: satin brass, with the orbits, their stations and a ring of signs cut in and inked
+        ["M_OrreryBase"] = (new Color(0.66f, 0.47f, 0.23f), new Color(0.004f, 0.003f, 0.006f), 0.5f, 0.6f, 0.15f),
+    };
+
     private static readonly string[] NoShadow =
         { "Room_SkyCard", "Candle_Flame", "Spec_Lenses", "Maze_Glass", "Eyepiece_Lens" };
 
@@ -217,6 +229,27 @@ public partial class Stage : Node3D
                 };
             }
             Materials[p.Name] = mat;
+        }
+
+        // The plates the raised lid uncovers. Their pictures are named in the lift's and the orrery's own
+        // blocks of vesper.json, not on the materials; the finishes are the ones the Unreal build settled on.
+        foreach (string block in new[] { "lift", "orrery" })
+        {
+            if (!Data.TryGetProperty(block, out var b) || !b.TryGetProperty("masks", out var masks))
+                continue;
+            foreach (var p in masks.EnumerateObject())
+            {
+                if (!Plates.TryGetValue(p.Name, out var look) || Texture(p.Value.GetString()) is not Texture2D picture)
+                    continue;
+                var s = new ShaderMaterial { Shader = _engraved };
+                s.SetShaderParameter("mask", picture);
+                s.SetShaderParameter("metal_color", look.Metal);
+                s.SetShaderParameter("fill_color", look.Fill);
+                s.SetShaderParameter("rough", look.Rough);
+                s.SetShaderParameter("fill_rough", look.FillRough);
+                s.SetShaderParameter("groove", look.Groove);
+                Materials[p.Name] = s;
+            }
         }
     }
 

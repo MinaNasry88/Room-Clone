@@ -14,7 +14,7 @@ using Godot;
 /// </summary>
 public partial class Main
 {
-    private static readonly string[] TrainViews = { "back", "train" };
+    private static readonly string[] TrainViews = { "back", "train", "lift" };
     private static readonly Vector3 BackOut = Vector3.Forward;      // out of the back face
     private const string TrainOrder = "DAMBE";
     private const float HoldOut = 0.055f;                           // a held wheel floats this far in front of the train
@@ -89,6 +89,7 @@ public partial class Main
         {
             DetentPitch = pitch, DetentStrength = 70.0, Damping = 5.0, Friction = 0.6,
             MinX = -RatchetBack * pitch, Restitution = 0.1, BounceMin = 0.5,
+            MaxLead = 0.5,          // a hand that turns it against its pawl is not held to account for it
         });
         _trainD.Notched += (i, sp) =>
         {
@@ -555,6 +556,8 @@ public partial class Main
                     _trainD.Damping = 60.0;
                     _trainD.MaxLead = 0.115;
                 }
+                if (!_liftStarted && x > _windFrom + 0.15)
+                    LiftStarted();
                 if (!_wound)
                 {
                     _progress = Math.Max(_progress, Math.Clamp((x - _windFrom) / (Math.Tau * WindTurns), 0.0, 1.0));
@@ -568,7 +571,7 @@ public partial class Main
                         _hintLevel = 0;
                         Play("solve_clunk", 0.9f);
                         Rig.Shake = 0.0015f;
-                        Hud.Caption("The hand stands at HIGH, and the crank will go no further.", 8.0);
+                        LidRaised();
                     }
                 }
             }

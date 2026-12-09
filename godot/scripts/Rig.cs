@@ -47,6 +47,14 @@ public partial class Rig : Camera3D
         Use(_cur);
     }
 
+    /// <summary>Changes where the whole-casket view stands, without moving the camera now.</summary>
+    public void MoveHero(Vector3 pos, Vector3 tgt, float lensMm)
+    {
+        _heroPos = pos;
+        _heroTgt = tgt;
+        _heroFov = FovOf(lensMm);
+    }
+
     private Pose PoseOf(string name)
     {
         if (name != Hero)

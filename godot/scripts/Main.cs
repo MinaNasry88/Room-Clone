@@ -16,10 +16,10 @@ public partial class Main : Node3D
     private const float LensR = 0.2f;       // the glass's radius, as a fraction of the screen's height
     private static readonly string[] Sounds =
         { "dial_click", "ring_click", "solve_clunk", "catch_latch", "drawer_thunk", "pickup", "whoosh", "leaf_tick",
-          "ball_hit", "ball_roll", "ratchet", "wheel_seat" };
+          "ball_hit", "ball_roll", "ratchet", "wheel_seat", "lift_rumble", "lift_whirr" };
     private static readonly Dictionary<string, string> Outer = new()
     {
-        ["close"] = "front", ["drawer"] = "front", ["lock"] = "right", ["leftdrawer"] = "left", ["maze"] = "top", ["train"] = "back",
+        ["close"] = "front", ["drawer"] = "front", ["lock"] = "right", ["leftdrawer"] = "left", ["maze"] = "top", ["train"] = "back", ["lift"] = "back",
     };
 
     /// <summary>A place a click does something: a thing to take, a keyhole.</summary>
@@ -46,7 +46,8 @@ public partial class Main : Node3D
 
     private Mech _star, _ring, _drawer;
     private OmniLight3D _lamp;
-    private Node3D _medallion;
+    private Node3D _medallion, _orrery;
+    private Vector3 _orreryUp;              // where the orrery stands once it has risen
 
     private double _acc;
     private IGrip _held;
@@ -107,6 +108,7 @@ public partial class Main : Node3D
         BuildLid();
         BuildTrain();
         BuildOrrery();
+        BuildLift();
 
         if (OS.GetCmdlineUserArgs().Contains("--glass"))
             GiveGlass();
@@ -196,8 +198,10 @@ public partial class Main : Node3D
 
     private IGrip GripUnder(Vector2 at)
     {
-        if (_inspectId == null && (Rig.Moving || SpotUnder(at, true) != null))
-            return null;                    // a thing to take comes before the drawer it lies in
+        // a thing to take comes before the drawer it lies in; and the crank stays in the hand while the
+        // view draws back from it
+        if (_inspectId == null && ((Rig.Moving && Rig.View != "lift") || SpotUnder(at, true) != null))
+            return null;
         var (o, d) = Ray(at);
         string mode = Mode;
         return _grips.FirstOrDefault(g => g.Views.Contains(mode) && g.Pick(o, d));
@@ -357,6 +361,10 @@ public partial class Main : Node3D
                     case Key.Key7: Go("letter"); break;
                     case Key.Key8: Go("left"); break;
                     case Key.Key0: Go("back"); break;
+                    case Key.O:
+                        if (_lidUp)
+                            Go("orrery");
+                        break;
                 }
                 break;
         }
@@ -502,8 +510,10 @@ public partial class Main : Node3D
         var names = Stage.Data.GetProperty("objects").EnumerateObject()
             .Where(p => Stage.Str(p.Value, "collection") == "Orrery").Select(p => p.Name).ToArray();
         var orrery = Stage.Data.GetProperty("orrery");
-        var part = Interact.MakePart(Stage, Stage.B2G(orrery.GetProperty("mount")), Stage.MeshList(names));
-        part.Position -= new Vector3(0f, (float)Stage.Num(orrery, "sunk", 0.0), 0f);
+        _orrery = Interact.MakePart(Stage, Stage.B2G(orrery.GetProperty("mount")), Stage.MeshList(names));
+        _orreryUp = _orrery.Position;
+        _sunk = (float)Stage.Num(orrery, "sunk", 0.0);
+        _orrery.Position = _orreryUp - new Vector3(0f, _sunk, 0f);
     }
 
     // ---------------------------------------------------------------------------------- Vesper Glass
@@ -669,9 +679,13 @@ public partial class Main : Node3D
             return ("wind", new[]
             {
                 "Wind the crank: drag it round and round, clockwise.",
-                "It is heavy. Keep circling, and watch the hand above the wheels climb from LOW to HIGH.",
+                "It is heavy. Keep circling: the lid climbs as the hand above the wheels goes from LOW to HIGH.",
             });
-        return ("end", new[] { "The train is wound to HIGH. That is as far as this build goes: the lid it raises is the rest of the eighth puzzle." });
+        return ("end", new[]
+        {
+            "The casket stands open, and an orrery has risen under its lid. Click the opening to lean in over it.",
+            "That is as far as this build goes: the three small worlds are the ninth puzzle.",
+        });
     }
 
     // ------------------------------------------------------------------------------------- for testing

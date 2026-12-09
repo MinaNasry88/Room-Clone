@@ -236,7 +236,7 @@ the repository; the editor recreates them.
 
 `godot/` is a rebuild of the Unreal version in Godot 4.7, written in C#,
 from the same Blender scene and the same game logic. So far it holds the room, the casket,
-the lighting, the mouse-only camera and the first seven puzzles.
+the lighting, the mouse-only camera and the first eight puzzles.
 
 ![The casket in the Godot build](godot/renders/hero.png)
 
@@ -255,6 +255,10 @@ the lighting, the mouse-only camera and the first seven puzzles.
 ![The train of wheels, whole](godot/renders/train.png)
 
 ![The crank on the first wheel, and the hand leaving LOW](godot/renders/crank.png)
+
+![The lid climbing on its four screws as the crank is wound](godot/renders/lift.png)
+
+![The casket open, and the orrery risen under its lid](godot/renders/open.png)
 
 It differs from the Unreal version in these ways, all deliberate:
 
@@ -278,6 +282,8 @@ It differs from the Unreal version in these ways, all deliberate:
   words. They are etched into the plate, which is the same brushed, silvered
   metal as the ring of the hours: each line is a hollow with a shadowed edge
   and a bright one, and nothing is filled with black.
+- When the lid is up the camera walks round the casket to its front, where the
+  Unreal version cuts straight across to it.
 - The window's bars no longer fall across the casket. The moon still lights
   the room through the window, and reaches the casket as an even cool wash.
 
@@ -301,7 +307,8 @@ and builds the C# project.
 | Fit a wheel | behind the casket, scroll in on the open doors; click a wheel's slot to take it in hand (again to put it away), then click a bare spindle |
 | Turn the train | drag the first wheel round, clockwise; a ratchet holds what it gains |
 | Fit the crank | take it in hand like a wheel, then click the square boss of the first wheel |
-| Wind the crank | drag it round and round, clockwise; the hand above the wheels climbs from LOW to HIGH |
+| Wind the crank | drag it round and round, clockwise; the lid climbs on its screws as the hand above the wheels goes from LOW to HIGH |
+| Look inside | once the lid is up, click the opening under it, or press `O`, to lean in over the orrery |
 | Use the key | with the brass tear swung aside, click the keyhole; then turn the key by hand |
 | Vesper Glass | click its slot, or press `L` |
 | Hint | the `?` button (top right), or `H` |
@@ -317,8 +324,8 @@ and builds the C# project.
 | 5. Three dials | Playable: set to the letter's three signs, they free a drawer holding a crank and a great wheel |
 | 6. The maze | Playable: the tray in the lid tips on two sprung axes and a steel ball rolls and knocks against the walls; through the hole in the middle, it springs two doors on the back |
 | 7. The train | Playable: the small and the great wheel are offered to the two bare spindles; the wrong one spins free or jams, the right one drops in and meshes; whole, the train is too stiff for a finger |
-| 8. The crank | Part built: the crank fits the first wheel and winds the whole train, heavily, and the tell-tale's hand swings from LOW to HIGH over three and a half turns. The lid does not rise yet |
-| 9 | Not yet built. Their parts are in the scene and their numbers are in `godot/assets/vesper.json` |
+| 8. The crank | Playable: three and a half heavy turns raise the lid on its four lead screws and bring the orrery up out of its well, its sun waking; the camera then walks round to the front of the open casket |
+| 9. The orrery | Not yet built. It can be looked at under the raised lid, but its worlds do not turn; its numbers are in `godot/assets/vesper.json` |
 
 Starting the game with `-- --glass` gives the Vesper Glass from the beginning.
 
@@ -336,6 +343,7 @@ Starting the game with `-- --glass` gives the Vesper Glass from the beginning.
 | `godot/scripts/Main.Sides.cs` | The cupboard on the right-hand side and the three dials on the left |
 | `godot/scripts/Main.Lid.cs` | The maze in the lid, its ball, and the doors on the back |
 | `godot/scripts/Main.Back.cs` | The train of wheels behind those doors |
+| `godot/scripts/Main.Lift.cs` | What the crank winds: the lid on its screws, the orrery rising, the walk round the open casket |
 | `godot/shaders/` | Tinted PBR, engraved metal, etched metal, glass, the lens and the hidden ink |
 | `godot/assets/` | `vesper.glb` and `vesper.json` from Blender, textures, sounds |
 | `blender/tools/letter_restyle.py` | Rewrites the letter |
