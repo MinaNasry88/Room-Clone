@@ -1,0 +1,353 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.Json;
+using Godot;
+
+/// <summary>
+/// The room, the table and the casket: loads the meshes exported from Blender, rebuilds their materials from
+/// the table in vesper.json, and lights the scene.
+///
+/// Blender's frame is metres with Z up; Godot's is Y up: (x, y, z) -> (x, z, -y).
+/// </summary>
+public partial class Stage : Node3D
+{
+    private const string Tex = "res://assets/textures/";
+
+    /// <summary>Sheets modelled without thickness, seen from both sides.</summary>
+    private static readonly string[] TwoSided = { "M_Paper" };
+
+    /// <summary>
+    /// Everything that belongs to the casket. These meshes sit on their own light layer, so the moon can reach
+    /// them as a soft wash without the window's bars falling across the faces the player has to read.
+    /// </summary>
+    private static readonly string[] CasketCollections =
+        { "Casket", "Lid", "Dial", "Drawer", "DrawerL", "Lock", "Signs", "Back", "Lift", "Orrery", "Items" };
+
+    private static readonly string[] NoShadow =
+        { "Room_SkyCard", "Candle_Flame", "Spec_Lenses", "Maze_Glass", "Glass_NicheLens" };
+
+    public const uint LayerRoom = 1;
+    public const uint LayerCasket = 2;
+
+    /// <summary>vesper.json: the numbers Blender wrote down beside the meshes.</summary>
+    public JsonElement Data { get; private set; }
+    public readonly Dictionary<string, MeshInstance3D> Meshes = new();     // by Blender object name
+    public readonly Dictionary<string, Material> Materials = new();
+
+    private Shader _pbr, _engraved, _glass;
+
+    // ------------------------------------------------------------------------------------------ helpers
+    public static Vector3 B2G(double x, double y, double z) => new((float)x, (float)z, (float)-y);
+
+    public static Vector3 B2G(JsonElement a) => B2G(a[0].GetDouble(), a[1].GetDouble(), a[2].GetDouble());
+
+    public static double Num(JsonElement e, string key, double fallback) =>
+        e.ValueKind == JsonValueKind.Object && e.TryGetProperty(key, out var v) && v.ValueKind == JsonValueKind.Number
+            ? v.GetDouble() : fallback;
+
+    public static string Str(JsonElement e, string key, string fallback = "") =>
+        e.ValueKind == JsonValueKind.Object && e.TryGetProperty(key, out var v) && v.ValueKind == JsonValueKind.String
+            ? v.GetString() : fallback;
+
+    private static bool Has(JsonElement e, string key) =>
+        e.ValueKind == JsonValueKind.Object && e.TryGetProperty(key, out _);
+
+    private static float[] Floats(JsonElement a) => a.EnumerateArray().Select(v => (float)v.GetDouble()).ToArray();
+
+    // -------------------------------------------------------------------------------------------- build
+    public void Build()
+    {
+        Data = JsonDocument.Parse(FileAccess.GetFileAsString("res://assets/vesper.json")).RootElement;
+        _pbr = GD.Load<Shader>("res://shaders/pbr_tint.gdshader");
+        _engraved = GD.Load<Shader>("res://shaders/engraved.gdshader");
+        _glass = GD.Load<Shader>("res://shaders/glass.gdshader");
+        BuildMaterials();
+
+        var scene = GD.Load<PackedScene>("res://assets/vesper.glb").Instantiate<Node3D>();
+        scene.Name = "Vesper";
+        AddChild(scene);
+        var objects = Data.GetProperty("objects");
+        foreach (var node in scene.FindChildren("*", "MeshInstance3D", true, false))
+        {
+            var m = (MeshInstance3D)node;
+            string name = m.Name;
+            Meshes[name] = m;
+            string collection = objects.TryGetProperty(name, out var info) ? Str(info, "collection") : "";
+            m.Layers = CasketCollections.Contains(collection) ? LayerCasket : LayerRoom;
+            for (int i = 0; i < m.Mesh.GetSurfaceCount(); i++)
+            {
+                var src = m.Mesh.SurfaceGetMaterial(i);
+                if (src != null && Materials.TryGetValue(src.ResourceName, out var mat))
+                    m.SetSurfaceOverrideMaterial(i, mat);
+            }
+            if (NoShadow.Contains(name))
+                m.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
+        }
+        BuildLights();
+        BuildEnvironment();
+    }
+
+    public List<MeshInstance3D> MeshList(params string[] names)
+    {
+        var list = new List<MeshInstance3D>();
+        foreach (string n in names)
+        {
+            if (Meshes.TryGetValue(n, out var m))
+                list.Add(m);
+            else
+                GD.PushWarning($"Vesper: no mesh named {n}");
+        }
+        return list;
+    }
+
+    // ---------------------------------------------------------------------------------------- materials
+    private static Texture2D Texture(string file) =>
+        file != "" && ResourceLoader.Exists(Tex + file) ? GD.Load<Texture2D>(Tex + file) : null;
+
+    private ShaderMaterial Pbr(Dictionary<string, string> maps, float[] tint, bool metal, double desat = 0.0,
+        double roughMul = 1.0, double normalStrength = 1.0, double coat = 0.0, double coatRough = 0.1)
+    {
+        var m = new ShaderMaterial { Shader = _pbr };
+        m.SetShaderParameter("albedo_tex", Texture(maps.GetValueOrDefault("Color", "")));
+        m.SetShaderParameter("rough_tex", Texture(maps.GetValueOrDefault("Roughness", "")));
+        m.SetShaderParameter("normal_tex", Texture(maps.GetValueOrDefault("NormalGL", "")));
+        if (maps.TryGetValue("Metalness", out string metalMap))
+            m.SetShaderParameter("metal_tex", Texture(metalMap));
+        m.SetShaderParameter("tint", new Vector3(tint[0], tint[1], tint[2]));
+        m.SetShaderParameter("desat", desat);
+        m.SetShaderParameter("rough_mul", roughMul);
+        m.SetShaderParameter("normal_strength", normalStrength);
+        m.SetShaderParameter("metal", metal ? 1.0 : 0.0);
+        m.SetShaderParameter("coat", coat);
+        m.SetShaderParameter("coat_rough", coatRough);
+        return m;
+    }
+
+    private ShaderMaterial Pbr(JsonElement e)
+    {
+        var maps = new Dictionary<string, string>();
+        if (e.TryGetProperty("maps", out var mp))
+            foreach (var p in mp.EnumerateObject())
+                maps[p.Name] = p.Value.GetString();
+        float[] tint = Has(e, "tint") ? Floats(e.GetProperty("tint")) : new[] { 1f, 1f, 1f };
+        bool metal = e.TryGetProperty("metal", out var mv) && mv.ValueKind == JsonValueKind.True;
+        return Pbr(maps, tint, metal, Num(e, "desat", 0.0), Num(e, "rough_mul", 1.0), Num(e, "normal_strength", 1.0),
+            Num(e, "coat", 0.0), Num(e, "coat_rough", 0.1));
+    }
+
+    private Material Flat(string name, JsonElement e)
+    {
+        string mask = Str(e, "mask");
+        if (mask.StartsWith("T_"))
+        {
+            var s = new ShaderMaterial { Shader = _engraved };
+            s.SetShaderParameter("mask", Texture(mask));
+            s.SetShaderParameter("rough", Num(e, "rough", 0.3));
+            return s;
+        }
+        if (mask != "")
+        {
+            // a plain metal that borrows a photographic set without a table entry of its own
+            string src = mask.Split('_')[0];
+            var maps = new Dictionary<string, string>();
+            foreach (string k in new[] { "Color", "Roughness", "NormalGL", "Metalness" })
+            {
+                string f = $"{src}_1K-JPG_{k}.{(k == "Color" ? "webp" : "jpg")}";
+                if (ResourceLoader.Exists(Tex + f))
+                    maps[k] = f;
+            }
+            return Pbr(maps, new[] { 1.0f, 0.86f, 0.62f }, true, roughMul: 1.4);
+        }
+
+        // "unreal" holds the values the Unreal build settled on, where they differ from Blender's
+        JsonElement u = e.TryGetProperty("unreal", out var uu) ? uu : default;
+        float[] c = Has(u, "color") ? Floats(u.GetProperty("color"))
+            : Has(e, "color") ? Floats(e.GetProperty("color")) : new[] { 0.8f, 0.8f, 0.8f, 1f };
+
+        if (Num(e, "transmission", 0.0) > 0.5)
+        {
+            // clear glass: Godot's lit transparency keeps reflections at full strength, which turns a flat
+            // pane milky, so glass has a small shader of its own
+            var g = new ShaderMaterial { Shader = _glass };
+            g.SetShaderParameter("tint", new Vector3(c[0], c[1], c[2]));
+            return g;
+        }
+
+        var m = new StandardMaterial3D
+        {
+            AlbedoColor = new Color(c[0], c[1], c[2]),
+            Metallic = (float)Num(u, "metallic", Num(e, "metallic", 0.0)),
+            Roughness = (float)Num(u, "rough", Num(e, "rough", 0.5)),
+            MetallicSpecular = 0.5f,
+        };
+        double emit = Num(u, "emit", Num(e, "emit", 0.0));
+        if (emit > 0.0)
+        {
+            float[] ec = !Has(u, "emit") && Has(e, "emit_color") ? Floats(e.GetProperty("emit_color")) : c;
+            m.EmissionEnabled = true;
+            m.Emission = new Color(ec[0], ec[1], ec[2]);
+            m.EmissionEnergyMultiplier = (float)emit;
+        }
+        if (Num(e, "coat", 0.0) > 0.0)
+        {
+            m.ClearcoatEnabled = true;
+            m.Clearcoat = (float)Num(e, "coat", 0.0);
+            m.ClearcoatRoughness = (float)Num(e, "coat_rough", 0.05);
+        }
+        if (name == "M_Flame" || name == "M_SkyCard")
+        {
+            m.ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded;
+            float k = name == "M_SkyCard" ? (float)emit : 6f;
+            m.AlbedoColor = new Color(c[0] * k, c[1] * k, c[2] * k);
+        }
+        return m;
+    }
+
+    private void BuildMaterials()
+    {
+        foreach (var p in Data.GetProperty("materials").EnumerateObject())
+        {
+            var e = p.Value;
+            Material mat = Str(e, "kind") == "tex" ? Pbr(e) : Flat(p.Name, e);
+            if (TwoSided.Contains(p.Name) && mat is ShaderMaterial sm)
+            {
+                sm.Shader = new Shader
+                {
+                    Code = _pbr.Code.Replace("shader_type spatial;", "shader_type spatial;\nrender_mode cull_disabled;"),
+                };
+            }
+            Materials[p.Name] = mat;
+        }
+    }
+
+    // ------------------------------------------------------------------------------------------- lights
+    private static void Aim(Node3D n, Vector3 pos, Vector3 dir)
+    {
+        var up = Mathf.Abs(dir.Normalized().Dot(Vector3.Up)) < 0.98f ? Vector3.Up : Vector3.Forward;
+        n.LookAtFromPosition(pos, pos + dir, up);
+    }
+
+    private void BuildLights()
+    {
+        var lights = Data.GetProperty("lights");
+        Vector3 Loc(string n) => B2G(lights.GetProperty(n).GetProperty("loc"));
+        Vector3 Dir(string n) => B2G(lights.GetProperty(n).GetProperty("dir"));
+
+        // the lamp over the table: the key light, warm, with a soft-edged shadow
+        var key = new SpotLight3D { Name = "Key_Lamp" };
+        AddChild(key);
+        Aim(key, Loc("Key_Lamp"), Dir("Key_Lamp"));
+        key.LightColor = new Color(1.0f, 0.78f, 0.55f);
+        key.LightEnergy = 15f;
+        key.SpotRange = 5f;
+        key.SpotAngle = 26f;
+        key.SpotAngleAttenuation = 0.6f;
+        key.SpotAttenuation = 1.6f;
+        key.LightSize = 0.05f;
+        key.LightSpecular = 0.5f;
+        key.ShadowEnabled = true;
+        key.ShadowBias = 0.02f;
+        key.ShadowNormalBias = 0.6f;
+        key.ShadowBlur = 1.2f;
+
+        // the candle
+        var candle = new OmniLight3D { Name = "Candle_Light" };
+        AddChild(candle);
+        candle.Position = Loc("Candle_Light");
+        candle.LightColor = new Color(1.0f, 0.55f, 0.2f);
+        candle.LightEnergy = 0.55f;
+        candle.OmniRange = 1.6f;
+        candle.OmniAttenuation = 1.8f;
+        candle.LightSize = 0.008f;
+        candle.ShadowEnabled = true;
+        candle.ShadowBias = 0.02f;
+
+        // a low warm fill from the player's side, so the front face never goes black
+        var fill = new SpotLight3D { Name = "Fill" };
+        AddChild(fill);
+        Aim(fill, Loc("Fill"), Dir("Fill"));
+        fill.LightColor = new Color(1.0f, 0.85f, 0.7f);
+        fill.LightEnergy = 3.2f;
+        fill.SpotRange = 4f;
+        fill.SpotAngle = 40f;
+        fill.SpotAttenuation = 1f;
+        fill.LightSpecular = 0.3f;
+        fill.ShadowEnabled = false;
+
+        // the moon through the window. It throws the window's bars across the room and the table, but not
+        // across the casket: the casket is lit instead by an unshadowed copy of it, as an even cool wash.
+        var moonDir = Dir("Moon_Sun");
+        var moon = new DirectionalLight3D { Name = "Moon" };
+        AddChild(moon);
+        Aim(moon, Vector3.Zero, moonDir);
+        moon.LightColor = new Color(0.6f, 0.74f, 1.0f);
+        moon.LightEnergy = 1.5f;
+        moon.LightAngularDistance = 1.2f;
+        moon.ShadowEnabled = true;
+        moon.DirectionalShadowMode = DirectionalLight3D.ShadowMode.Parallel4Splits;
+        moon.DirectionalShadowMaxDistance = 12f;
+        moon.ShadowBias = 0.03f;
+        moon.ShadowNormalBias = 1f;
+        moon.LightCullMask = LayerRoom;
+
+        var wash = new DirectionalLight3D { Name = "Moon_Wash" };
+        AddChild(wash);
+        Aim(wash, Vector3.Zero, moonDir);
+        wash.LightColor = new Color(0.6f, 0.74f, 1.0f);
+        wash.LightEnergy = 0.8f;
+        wash.LightSpecular = 0.6f;
+        wash.ShadowEnabled = false;
+        wash.LightCullMask = LayerCasket;
+    }
+
+    private void BuildEnvironment()
+    {
+        var env = new Godot.Environment
+        {
+            BackgroundMode = Godot.Environment.BGMode.Color,
+            BackgroundColor = new Color(0.002f, 0.003f, 0.006f),
+            AmbientLightSource = Godot.Environment.AmbientSource.Color,
+            AmbientLightColor = new Color(0.32f, 0.36f, 0.5f),
+            AmbientLightEnergy = 0.12f,
+            ReflectedLightSource = Godot.Environment.ReflectionSource.Bg,
+            TonemapMode = Godot.Environment.ToneMapper.Aces,
+            TonemapExposure = 1f,
+            TonemapWhite = 6f,
+            SsaoEnabled = true,
+            SsaoRadius = 0.06f,
+            SsaoIntensity = 1.6f,
+            SsilEnabled = true,
+            SsilRadius = 0.4f,
+            SdfgiEnabled = true,
+            SdfgiMinCellSize = 0.02f,
+            SdfgiCascades = 4,
+            SdfgiUseOcclusion = true,
+            SdfgiEnergy = 1f,
+            SsrEnabled = true,
+            SsrMaxSteps = 96,
+            GlowEnabled = true,
+            GlowIntensity = 0.28f,
+            GlowBloom = 0.03f,
+            GlowHdrThreshold = 1.8f,
+            GlowHdrLuminanceCap = 6f,
+            VolumetricFogEnabled = true,
+            VolumetricFogDensity = 0.02f,
+            VolumetricFogAlbedo = new Color(0.8f, 0.86f, 1.0f),
+            VolumetricFogLength = 12f,
+            VolumetricFogAmbientInject = 0f,
+        };
+        AddChild(new WorldEnvironment { Environment = env });
+
+        // what the brass reflects: the room, captured once
+        var probe = new ReflectionProbe { Name = "RoomProbe" };
+        AddChild(probe);
+        probe.Position = new Vector3(0f, 0.55f, 0.2f);
+        probe.Size = new Vector3(5.7f, 3.3f, 5.4f);
+        probe.OriginOffset = new Vector3(0f, -0.1f, 0.5f);
+        probe.BoxProjection = true;
+        probe.Interior = true;
+        probe.UpdateMode = ReflectionProbe.UpdateModeEnum.Once;
+        probe.AmbientMode = ReflectionProbe.AmbientModeEnum.Disabled;
+        probe.Intensity = 1f;
+    }
+}

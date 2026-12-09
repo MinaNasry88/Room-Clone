@@ -234,19 +234,20 @@ the repository; the editor recreates them.
 
 ## The Godot version
 
-`godot/` is a rebuild of the Unreal version in Godot 4.7, from the same
-Blender scene and the same game logic. So far it holds the room, the casket,
+`godot/` is a rebuild of the Unreal version in Godot 4.7, written in C#,
+from the same Blender scene and the same game logic. So far it holds the room, the casket,
 the lighting, the mouse-only camera and the first puzzle.
 
 ![The casket in the Godot build](godot/renders/hero.png)
 
 ![The letter under the Vesper Glass](godot/renders/letter_glass.png)
 
-It differs from the Unreal version in four ways, all deliberate:
+It differs from the Unreal version in these ways, all deliberate:
 
 - The letter is written as a letter, in a pen hand, with a place and date, a
   salutation, a signature and a postscript.
-- The reading glass lies beside the letter instead of on its writing.
+- The magnifying glass on the letter is gone. A pair of brass reading
+  spectacles lies beside the page instead.
 - The Vesper Glass is the browser game's again: a round glass that follows the
   pointer, magnifying and cooling what is under it and showing hidden writing.
 - The window's bars no longer fall across the casket. The moon still lights
@@ -254,8 +255,9 @@ It differs from the Unreal version in four ways, all deliberate:
 
 ### Open it
 
-Install Godot 4.7, open `godot/project.godot`, and press Play. The first
-launch imports the assets.
+Install the .NET build of Godot 4.7 and the .NET SDK 8 or later, open
+`godot/project.godot`, and press Play. The first launch imports the assets
+and builds the C# project.
 
 | Action | Input |
 | --- | --- |
@@ -282,13 +284,14 @@ The Vesper Glass belongs to puzzle 4. Until that is built, start the game with
 
 | Path | Contents |
 | --- | --- |
-| `godot/scripts/mech.gd` | The one-degree-of-freedom mechanism physics, ported from `src/mech.js` |
-| `godot/scripts/interact.gd` | How the pointer takes hold of rotary and sliding parts |
-| `godot/scripts/stage.gd` | Loads the meshes, rebuilds the materials, lights the room |
-| `godot/scripts/rig.gd` | The camera: named views and the walk round the casket |
-| `godot/scripts/hud.gd` | The arrow, the hint button, the inventory and the caption |
-| `godot/scripts/main.gd` | The game: pointer, puzzles, the Vesper Glass, hints |
+| `godot/scripts/Mech.cs` | The one-degree-of-freedom mechanism physics, ported from `src/mech.js` |
+| `godot/scripts/Interact.cs` | How the pointer takes hold of rotary and sliding parts |
+| `godot/scripts/Stage.cs` | Loads the meshes, rebuilds the materials, lights the room |
+| `godot/scripts/Rig.cs` | The camera: named views and the walk round the casket |
+| `godot/scripts/Hud.cs` | The arrow, the hint button, the inventory and the caption |
+| `godot/scripts/Main.cs` | The game: pointer, puzzles, the Vesper Glass, hints |
 | `godot/shaders/` | Tinted PBR, engraved metal, glass, the lens and the hidden ink |
 | `godot/assets/` | `vesper.glb` and `vesper.json` from Blender, textures, sounds |
-| `blender/tools/letter_restyle.py` | Rewrites the letter and moves the reading glass |
+| `blender/tools/letter_restyle.py` | Rewrites the letter |
+| `blender/tools/spectacles.py` | Models the reading spectacles beside the letter |
 | `blender/tools/export_godot.py` | Writes `godot/assets/` from `vesper.blend` |

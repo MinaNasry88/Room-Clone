@@ -1,6 +1,6 @@
 # Run inside Blender (vesper.blend), for the Godot build. Rewrites the letter as a proper letter in a pen
 # hand: a place-and-date line, a salutation, the body across the whole page, a signature and the postscript.
-# The signs only the Vesper Glass shows move to the blank band under the signature, and the reading glass
+# The signs only the Vesper Glass shows move to the blank band under the signature, and the reading glass (since replaced by spectacles.py)
 # moves off the writing to lie beside the page. The old objects are kept in the Archive collection.
 # Everything is in the letter's local frame, centimetres: x along the handwriting, y up the page, 21 x 14.8.
 import bpy, math, os, runpy
@@ -25,7 +25,6 @@ INK_WEIGHT = 0.014
 INK_LIFT = 0.00018                           # the ink stands this far proud of the sheet, metres
 HID_C, HID_SIZE = (0.0, -2.75), 7.2          # centre and side of the square the hidden mask covers
 SIGN_Y, SIGN_X, SIGN_R = -2.6, (-2.15, 0.0, 2.15), 0.95
-GLASS_LENS_AT = (0.530, -0.178)              # world x, y of the reading glass's lens, beside the page
 
 
 def paper_z(x, y):
@@ -116,12 +115,8 @@ def run():
     seal.rotation_euler = (L.matrix_world.to_3x3() @ Matrix.Rotation(-math.atan(slope), 3, 'Y')).to_euler()
     seal.location = (w.x, w.y, w.z - 0.0009)
 
-    lens = D.objects['Glass_Lens']
-    c = sum((lens.matrix_world @ Vector(b) for b in lens.bound_box), Vector()) / 8
-    d = Vector((GLASS_LENS_AT[0] - c.x, GLASS_LENS_AT[1] - c.y, 0))
-    if d.length > 1e-5:
-        for n in ('Glass_Lens', 'Glass_Rim', 'Glass_Handle'):
-            D.objects[n].location += d
+    # the reading glass that lay here is now a pair of spectacles: see spectacles.py
+    d = Vector((0, 0, 0))
 
     # the hidden signs: the old painter, pointed at the new place on the page
     old = runpy.run_path(os.path.join(HERE, 'letter_glass_layer.py'))

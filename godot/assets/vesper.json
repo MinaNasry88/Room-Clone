@@ -639,39 +639,6 @@
     "M_Brass"
    ]
   },
-  "Glass_Lens": {
-   "collection": "Props",
-   "origin": [
-    0.195,
-    -0.053,
-    0.0
-   ],
-   "materials": [
-    "M_ReadingGlass"
-   ]
-  },
-  "Glass_Rim": {
-   "collection": "Props",
-   "origin": [
-    0.195,
-    -0.053,
-    0.0
-   ],
-   "materials": [
-    "M_NickelSilver"
-   ]
-  },
-  "Glass_Handle": {
-   "collection": "Props",
-   "origin": [
-    0.195,
-    -0.053,
-    0.0
-   ],
-   "materials": [
-    "M_Bone"
-   ]
-  },
   "Gear_A": {
    "collection": "Props",
    "origin": [
@@ -747,6 +714,39 @@
    ],
    "materials": [
     "M_Ink"
+   ]
+  },
+  "Spec_Frame": {
+   "collection": "Props",
+   "origin": [
+    0.502,
+    -0.185,
+    0.0017
+   ],
+   "materials": [
+    "M_BrassAged"
+   ]
+  },
+  "Spec_Temples": {
+   "collection": "Props",
+   "origin": [
+    0.502,
+    -0.185,
+    0.0017
+   ],
+   "materials": [
+    "M_BrassAged"
+   ]
+  },
+  "Spec_Lenses": {
+   "collection": "Props",
+   "origin": [
+    0.502,
+    -0.185,
+    0.0017
+   ],
+   "materials": [
+    "M_ReadingGlass"
    ]
   },
   "Drawer_Front": {
@@ -2069,26 +2069,6 @@
    ],
    "emit": 0.0
   },
-  "M_Bone": {
-   "src": "Wood067",
-   "tint": [
-    1.9,
-    1.75,
-    1.4
-   ],
-   "rough_mul": 0.8,
-   "coat": 0.15,
-   "coat_rough": 0.2,
-   "normal_strength": 0.25,
-   "metal": false,
-   "desat": 0.8,
-   "kind": "tex",
-   "maps": {
-    "Color": "Wood067_1K-JPG_Color.webp",
-    "Roughness": "Wood067_1K-JPG_Roughness.jpg",
-    "NormalGL": "Wood067_1K-JPG_NormalGL.jpg"
-   }
-  },
   "M_BookNavy": {
    "src": "Leather037",
    "tint": [
@@ -2654,26 +2634,6 @@
     1.0
    ],
    "emit": 0.0
-  },
-  "M_NickelSilver": {
-   "src": "Metal009",
-   "tint": [
-    0.8,
-    0.77,
-    0.68
-   ],
-   "rough_mul": 2.2,
-   "coat": 0.0,
-   "coat_rough": 0.1,
-   "normal_strength": 0.7,
-   "metal": true,
-   "kind": "tex",
-   "maps": {
-    "Color": "Metal009_1K-JPG_Color.webp",
-    "Roughness": "Metal009_1K-JPG_Roughness.jpg",
-    "Metalness": "Metal009_1K-JPG_Metalness.jpg",
-    "NormalGL": "Metal009_1K-JPG_NormalGL.jpg"
-   }
   },
   "M_OrreryBase": {
    "kind": "flat",

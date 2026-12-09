@@ -86,7 +86,6 @@ def run():
             shutil.copy2(os.path.join(SRC, f), os.path.join(OUT, 'textures', f))
 
     L = D.objects['Letter']
-    lens = D.objects['Glass_Lens']
     restyle = {}
     try:
         import runpy
