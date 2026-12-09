@@ -15,10 +15,11 @@ public partial class Main : Node3D
     private const float ClickSlop = 6f;
     private const float LensR = 0.2f;       // the glass's radius, as a fraction of the screen's height
     private static readonly string[] Sounds =
-        { "dial_click", "ring_click", "solve_clunk", "catch_latch", "drawer_thunk", "pickup", "whoosh", "leaf_tick" };
+        { "dial_click", "ring_click", "solve_clunk", "catch_latch", "drawer_thunk", "pickup", "whoosh", "leaf_tick",
+          "ball_hit", "ball_roll" };
     private static readonly Dictionary<string, string> Outer = new()
     {
-        ["close"] = "front", ["drawer"] = "front", ["lock"] = "right", ["leftdrawer"] = "left",
+        ["close"] = "front", ["drawer"] = "front", ["lock"] = "right", ["leftdrawer"] = "left", ["maze"] = "top",
     };
 
     /// <summary>A place a click does something: a thing to take, a keyhole.</summary>
@@ -41,8 +42,10 @@ public partial class Main : Node3D
     private readonly List<IGrip> _grips = new();     // everything the pointer can take hold of
     private readonly List<Spot> _spots = new();
     private readonly List<System.Action> _frame = new();   // parts that follow a mechanism, each frame
+    private readonly List<System.Action> _steps = new();   // physics that is not a single mechanism, each step
 
     private Mech _star, _ring, _drawer;
+    private OmniLight3D _lamp;
     private Node3D _medallion;
 
     private double _acc;
@@ -74,7 +77,7 @@ public partial class Main : Node3D
         BuildViews();
         Rig.MakeCurrent();
         // a faint lamp carried with the eye, so whichever side the player leans in to can be read
-        Rig.AddChild(new OmniLight3D
+        Rig.AddChild(_lamp = new OmniLight3D
         {
             LightColor = new Color(1.0f, 0.9f, 0.78f),
             LightEnergy = 0.6f,
@@ -101,6 +104,7 @@ public partial class Main : Node3D
         BuildFront();
         BuildCupboard();
         BuildSigns();
+        BuildLid();
         BuildOrrery();
 
         if (OS.GetCmdlineUserArgs().Contains("--glass"))
@@ -174,6 +178,8 @@ public partial class Main : Node3D
             Go("lock", 1.2f);
         else if (Rig.View == "left" && _flags.Contains("dials"))
             Go("leftdrawer", 1.2f);
+        else if (Rig.View == "top" && !_maze.Dropped)
+            Go("maze", 1.2f);
     }
 
     // ------------------------------------------------------------------------------------------ pointer
@@ -360,6 +366,8 @@ public partial class Main : Node3D
         {
             foreach (var m in _mechs)
                 m.Advance(Mech.Step);
+            foreach (var st in _steps)
+                st();
             _acc -= Mech.Step;
         }
         foreach (var g in _grips)
@@ -632,7 +640,14 @@ public partial class Main : Node3D
             return ("drawerL", new[] { "A drawer on the left-hand side has come loose. Empty it." });
         if (!has("gear12"))
             return ("gear12", new[] { "There was a small wheel hanging in the cupboard on the right-hand side." });
-        return ("end", new[] { "That is as far as this build goes: the maze in the lid is the sixth puzzle." });
+        if (!has("maze"))
+            return ("maze", new[]
+            {
+                "There is a steel ball under the glass in the lid.",
+                "Lean over the lid and drag across the glass: the tray tips the way you pull, and the ball rolls downhill.",
+                "Work the ball inward, ring by ring, through the gaps, and let it fall through the hole in the middle.",
+            });
+        return ("end", new[] { "Two doors have sprung open on the back. That is as far as this build goes: the wheels behind them are the seventh puzzle." });
     }
 
     // ------------------------------------------------------------------------------------- for testing
