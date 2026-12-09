@@ -14,12 +14,6 @@ config/name="Vesper — The Astronomer's Casket"
 run/main_scene="res://main.tscn"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 
-[autoload]
-
-MCPScreenshot="*res://addons/godot_mcp/mcp_screenshot_service.gd"
-MCPInputService="*res://addons/godot_mcp/mcp_input_service.gd"
-MCPGameInspector="*res://addons/godot_mcp/mcp_game_inspector_service.gd"
-
 [display]
 
 window/size/viewport_width=1600
@@ -28,10 +22,6 @@ window/size/viewport_height=900
 [dotnet]
 
 project/assembly_name="Vesper"
-
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/godot_mcp/plugin.cfg")
 
 [rendering]
 
