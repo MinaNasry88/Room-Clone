@@ -275,8 +275,9 @@ It differs from the Unreal version in these ways, all deliberate:
 - The tell-tale above the train reads LOW and HIGH, for the lid, where the
   other versions engrave SHUT and OPEN. Its face is drawn by the game when it
   starts: a border, a scale of eleven marks along the hand's sweep and the two
-  words, engraved and filled with black. The plate is frosted silver, not
-  polished, so the room does not glare in it.
+  words. They are etched into the plate, which is the same brushed, silvered
+  metal as the ring of the hours: each line is a hollow with a shadowed edge
+  and a bright one, and nothing is filled with black.
 - The window's bars no longer fall across the casket. The moon still lights
   the room through the window, and reaches the casket as an even cool wash.
 
@@ -335,7 +336,7 @@ Starting the game with `-- --glass` gives the Vesper Glass from the beginning.
 | `godot/scripts/Main.Sides.cs` | The cupboard on the right-hand side and the three dials on the left |
 | `godot/scripts/Main.Lid.cs` | The maze in the lid, its ball, and the doors on the back |
 | `godot/scripts/Main.Back.cs` | The train of wheels behind those doors |
-| `godot/shaders/` | Tinted PBR, engraved metal, glass, the lens and the hidden ink |
+| `godot/shaders/` | Tinted PBR, engraved metal, etched metal, glass, the lens and the hidden ink |
 | `godot/assets/` | `vesper.glb` and `vesper.json` from Blender, textures, sounds |
 | `blender/tools/letter_restyle.py` | Rewrites the letter |
 | `blender/tools/spectacles.py` | Models the reading spectacles beside the letter |

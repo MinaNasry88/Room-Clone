@@ -156,10 +156,10 @@ public partial class Main
     }
 
     // ------------------------------------------------------------------------------------ the tell-tale
-    // The plate's face is engraved and filled with black wax, like the rest of the casket's plates: a
-    // double border, a scale of eleven marks along the hand's sweep, and LOW and HIGH at its two ends. It
+    // The plate is silvered metal, the same as the ring of the hours, and its face is cut into it: a double
+    // border, a scale of eleven marks along the hand's sweep, and LOW and HIGH at its two ends. The design
     // is drawn once, at the size and in the layout the plate's own UVs expect (the top 1024 x 327 of a
-    // 1024 x 512 picture, as in T_BackPlates), and the silvering is frosted so the room does not glare in it.
+    // 1024 x 512 picture, as in T_BackPlates), and the etched shader reads it as a hollow in the metal.
     private const float TellPx = 1024f / 0.094f;        // pixels a metre: the plate is 94 mm wide
 
     private static Vector2[] Sweep(float cx, float cy, float rx, float ry, float from, float to, int n) =>
@@ -205,7 +205,7 @@ public partial class Main
         {
             var (adv, lines) = Capitals[ch];
             foreach (var line in lines)
-                Stroke(c, line.Select(p => new Vector2(x + p.X * h, baseY - p.Y * h)).ToArray(), h * 0.15f);
+                Stroke(c, line.Select(p => new Vector2(x + p.X * h, baseY - p.Y * h)).ToArray(), h * 0.17f);
             x += (adv + spacing) * h;
         }
     }
@@ -217,22 +217,22 @@ public partial class Main
         float r = 0.0200f * TellPx, band = 0.0020f * TellPx;
         Vector2 at(float a, float rad) => new(cx + rad * Mathf.Sin(a), cy - rad * Mathf.Cos(a));    // a: clockwise from up
 
-        c.DrawRect(new Rect2(8f, 8f, w - 16f, h - 16f), Colors.White, false, 4.5f);
-        c.DrawRect(new Rect2(18f, 18f, w - 36f, h - 36f), Colors.White, false, 2.6f);
+        c.DrawRect(new Rect2(9f, 9f, w - 18f, h - 18f), Colors.White, false, 6f);
+        c.DrawRect(new Rect2(21f, 21f, w - 42f, h - 42f), Colors.White, false, 3.6f);
 
         // the scale: two arcs a little apart, a mark every fifth of a radian between them, the ends and the
         // middle standing proud
         const int steps = 60;
-        Stroke(c, Enumerable.Range(0, steps + 1).Select(i => at(-1f + 2f * i / steps, r)).ToArray(), 4.4f);
-        Stroke(c, Enumerable.Range(0, steps + 1).Select(i => at(-1f + 2f * i / steps, r + band)).ToArray(), 3.2f);
+        Stroke(c, Enumerable.Range(0, steps + 1).Select(i => at(-1f + 2f * i / steps, r)).ToArray(), 6.5f);
+        Stroke(c, Enumerable.Range(0, steps + 1).Select(i => at(-1f + 2f * i / steps, r + band)).ToArray(), 4.6f);
         for (int i = 0; i <= 10; i++)
         {
             bool major = i % 5 == 0;
             float a = -1f + i * 0.2f;
-            Stroke(c, new[] { at(a, r), at(a, r + band + (major ? 0.0017f * TellPx : 0f)) }, major ? 6.2f : 3.6f);
+            Stroke(c, new[] { at(a, r), at(a, r + band + (major ? 0.0017f * TellPx : 0f)) }, major ? 8.5f : 5.4f);
         }
-        Engrave(c, "LOW", cx - 0.0335f * TellPx, cy - 0.0030f * TellPx, 0.0047f * TellPx);
-        Engrave(c, "HIGH", cx + 0.0335f * TellPx, cy - 0.0030f * TellPx, 0.0047f * TellPx);
+        Engrave(c, "LOW", cx - 0.0335f * TellPx, cy - 0.0030f * TellPx, 0.0050f * TellPx);
+        Engrave(c, "HIGH", cx + 0.0335f * TellPx, cy - 0.0030f * TellPx, 0.0050f * TellPx);
     }
 
     private async void BuildTellTale()
@@ -257,15 +257,14 @@ public partial class Main
         img.GenerateMipmaps();
         vp.QueueFree();
 
-        var face = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/engraved.gdshader") };
+        var face = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/etched.gdshader") };
+        if (Stage.Materials.GetValueOrDefault("M_Silvered") is ShaderMaterial silver)
+            foreach (string p in new[] { "albedo_tex", "rough_tex", "normal_tex", "metal_tex", "tint", "rough_mul", "normal_strength" })
+                face.SetShaderParameter(p, silver.GetShaderParameter(p));
         face.SetShaderParameter("mask", ImageTexture.CreateFromImage(img));
-        face.SetShaderParameter("metal_color", new Color(0.88f, 0.80f, 0.64f));     // warm, to stand against the moonlight
-        face.SetShaderParameter("fill_color", new Color(0.02f, 0.02f, 0.035f));
-        face.SetShaderParameter("metallic", 0.3);
-        face.SetShaderParameter("rough", 0.62);
-        face.SetShaderParameter("tarnish", 0.45);
-        face.SetShaderParameter("face", new Vector4(0f, 0f, 1f, 0.030f * TellPx / size.Y));
-        face.SetShaderParameter("face_aspect", 0.094 / 0.030);
+        face.SetShaderParameter("mask_px", new Vector2(size.X, size.Y));
+        face.SetShaderParameter("grain", new Vector2(0.6f, 0.6f));
+        face.SetShaderParameter("tint", new Vector3(1.0f, 0.94f, 0.84f));     // a little warm, against the moonlight
         plate.MaterialOverride = face;
     }
 
