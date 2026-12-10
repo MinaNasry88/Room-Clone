@@ -196,7 +196,9 @@ public partial class Stage : Node3D
         {
             // clear glass: Godot's lit transparency keeps reflections at full strength, which turns a flat
             // pane milky, so glass has a small shader of its own
-            var g = new ShaderMaterial { Shader = _glass };
+            // (The spectacles' lenses are the exception: glass to be looked at, not through. With the clear
+            // shader they all but vanish from their wire rims.)
+            var g = new ShaderMaterial { Shader = name == "M_ReadingGlass" ? GD.Load<Shader>("res://shaders/glass_seen.gdshader") : _glass };
             g.SetShaderParameter("tint", new Vector3(c[0], c[1], c[2]));
             return g;
         }
