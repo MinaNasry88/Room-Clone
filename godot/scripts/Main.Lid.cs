@@ -360,7 +360,7 @@ public partial class Main
             _frame.Add(() => part.Basis = new Basis(Vector3.Up, turn * (float)mech.X));
             _backDoors[i++] = mech;
         }
-        // the polished plate behind the doors throws the carried lamp straight back, and so does the orrery's
+        // the brass plate behind the doors throws the carried lamp straight back, and so does the orrery's
         // table: turn it down there
         _frame.Add(() =>
         {

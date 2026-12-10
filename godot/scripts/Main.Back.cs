@@ -529,6 +529,13 @@ public partial class Main
     /// <summary>The middle of a wheel's spindle, on screen.</summary>
     public Vector2 DebugSpindle(string at) => Rig.UnprojectPosition(_train[at[0]].Centre);
 
+    /// <summary>Fits both wheels, without the crank.</summary>
+    public void DebugFitWheels()
+    {
+        foreach (char id in "AB")
+            _train[id].Placed = _train[id].Part.Visible = true;
+    }
+
     /// <summary>Fits both wheels and the crank, and winds the train to this share of the way.</summary>
     public void DebugWind(double share)
     {

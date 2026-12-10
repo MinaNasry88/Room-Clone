@@ -35,11 +35,20 @@ public partial class Stage : Node3D
         ["M_OrreryBase"] = (new Color(0.66f, 0.47f, 0.23f), new Color(0.004f, 0.003f, 0.006f), 0.5f, 0.6f, 0.15f),
     };
 
-    /// <summary>Engraved plates of photographic metal: the metal, its tint, how often its texture repeats, the relief.</summary>
-    private static readonly Dictionary<string, (string Metal, Vector3 Tint, Vector2 Grain, float Groove)> MetalPlates = new()
+    /// <summary>
+    /// Engraved plates of photographic metal, as the Unreal build's instances of M_VesperEngraved: the metal,
+    /// its tint, how often its texture repeats, the relief, how dull the metal is, how much of a metal it is
+    /// (below 1 it keeps some colour where it mirrors only the dark room, as lacquered brass does), and how
+    /// much the enamel shines.
+    /// </summary>
+    private static readonly Dictionary<string, (string Metal, Vector3 Tint, Vector2 Grain, float Groove, float RoughMul, float MetalAmount, float InkSpecular)> MetalPlates = new()
     {
+        // the plate behind the wheels: brass with circular graining, nothing cut
+        ["M_Perlage"] = ("M_Brass", new Vector3(0.95f, 0.76f, 0.46f), new Vector2(1.56f, 0.84f), 1.0f, 1.5f, 0.9f, 0.08f),
         // the tell-tale above the train: silvered, with its scale and SHUT and OPEN cut in and inked
-        ["M_TellTale"] = ("M_Silvered", new Vector3(0.95f, 0.94f, 0.9f), new Vector2(0.47f, 0.235f), 0.35f),
+        ["M_TellTale"] = ("M_Silvered", new Vector3(0.95f, 0.94f, 0.9f), new Vector2(0.47f, 0.235f), 0.35f, 1.0f, 1.0f, 0.08f),
+        // the maker's plate: satin brass, "O . M . FECIT" inked on it
+        ["M_MakerPlate"] = ("M_Brass", new Vector3(0.95f, 0.76f, 0.46f), new Vector2(0.47f, 0.235f), 0.0f, 2.2f, 0.78f, 0.05f),
     };
 
     private static readonly string[] NoShadow =
@@ -253,8 +262,11 @@ public partial class Stage : Node3D
                 {
                     // a photographic metal, engraved: it borrows the metal's own textures
                     var e = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/engraved_metal.gdshader") };
-                    foreach (string name in new[] { "albedo_tex", "rough_tex", "normal_tex", "metal_tex", "rough_mul", "normal_strength" })
+                    foreach (string name in new[] { "albedo_tex", "rough_tex", "normal_tex", "metal_tex", "normal_strength" })
                         e.SetShaderParameter(name, metal.GetShaderParameter(name));
+                    e.SetShaderParameter("rough_mul", cut.RoughMul);
+                    e.SetShaderParameter("metal", cut.MetalAmount);
+                    e.SetShaderParameter("ink_specular", cut.InkSpecular);
                     e.SetShaderParameter("mask", picture);
                     e.SetShaderParameter("tint", cut.Tint);
                     e.SetShaderParameter("grain", cut.Grain);
