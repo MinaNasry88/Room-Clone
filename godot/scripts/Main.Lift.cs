@@ -90,8 +90,6 @@ public partial class Main
         // the back view draws off to here as the winding starts: the crank is still under the hand, and there
         // is room above the casket for the lid to climb into
         Rig.AddView("lift", Stage.B2G(-0.24, 1.22, 0.54), Stage.B2G(0.0, 0.19, 0.37), 35f);
-        // under the raised lid, leaning over the orrery's table
-        Rig.AddView("orrery", Stage.B2G(0.05, -0.46, 0.62), Stage.B2G(0.0, 0.01, 0.38), 45f);
         var top = Stage.Data.GetProperty("cameras").GetProperty("Cam_Top");
         _topPos = Stage.B2G(top.GetProperty("loc"));
         _topTgt = Stage.B2G(top.GetProperty("target"));
@@ -103,7 +101,7 @@ public partial class Main
         _spots.Add(new Spot
         {
             Views = new[] { Rig.Hero, "front", "right", "left", "back" },
-            On = () => _lidUp, Box = () => opening, Do = () => Go("orrery", 1.6f),
+            On = () => _lidUp, Box = () => opening, Do = OrreryView,
         });
         _frame.Add(PoseLift);
     }
@@ -133,9 +131,9 @@ public partial class Main
 
         float glow = EaseInOut((s - 0.1f) / 0.9f);
         _sun.Visible = glow > 0.001f;
-        _sun.LightEnergy = SunEnergy * glow;
+        _sun.LightEnergy = SunEnergy * glow * _glowScale;        // (the orrery's finale turns both of these up)
         if (_sunCore != null)
-            _sunCore.EmissionEnergyMultiplier = CoreGlow * glow;
+            _sunCore.EmissionEnergyMultiplier = CoreGlow * glow * _coreScale;
 
         // the view down on the lid climbs with it
         if (!Mathf.IsEqualApprox(h, _topAt))

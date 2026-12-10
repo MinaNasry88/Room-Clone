@@ -16,7 +16,7 @@ public partial class Main : Node3D
     private const float LensR = 0.2f;       // the glass's radius, as a fraction of the screen's height
     private static readonly string[] Sounds =
         { "dial_click", "ring_click", "solve_clunk", "catch_latch", "drawer_thunk", "pickup", "whoosh", "leaf_tick",
-          "ball_hit", "ball_roll", "ratchet", "wheel_seat", "lift_rumble", "lift_whirr" };
+          "ball_hit", "ball_roll", "ratchet", "wheel_seat", "lift_rumble", "lift_whirr", "finale_swell", "star_chime" };
     private static readonly Dictionary<string, string> Outer = new()
     {
         ["close"] = "front", ["drawer"] = "front", ["lock"] = "right", ["leftdrawer"] = "left", ["maze"] = "top", ["train"] = "back", ["lift"] = "back",
@@ -142,8 +142,8 @@ public partial class Main : Node3D
 
     public void Go(string view, float dur = 1.4f)
     {
-        if (Rig.View == view || _inspectId != null)
-            return;
+        if (Rig.View == view || _inspectId != null || _clock < _viewLock)
+            return;                 // (the finale holds the view on the sun while it opens)
         Rig.Go(view, dur);
         Hud.SetBack(view != Rig.Hero);
         Play("whoosh", 0.25f);
@@ -152,6 +152,8 @@ public partial class Main : Node3D
     /// <summary>Scroll out, the arrow, or Esc.</summary>
     public void StepBack()
     {
+        if (_starTaken)
+            return;
         if (_inspectId != null)
         {
             CloseInspect();
@@ -361,10 +363,7 @@ public partial class Main : Node3D
                     case Key.Key7: Go("letter"); break;
                     case Key.Key8: Go("left"); break;
                     case Key.Key0: Go("back"); break;
-                    case Key.O:
-                        if (_lidUp)
-                            Go("orrery");
-                        break;
+                    case Key.O: OrreryView(); break;
                 }
                 break;
         }
@@ -503,19 +502,6 @@ public partial class Main : Node3D
         Take("medallion", _medallion);
     }
 
-    // ---------------------------------------------------------------------------------- 9. the orrery
-    // Modelled risen. Until the crank lifts the lid it waits sunk in its well, under the maze.
-    private void BuildOrrery()
-    {
-        var names = Stage.Data.GetProperty("objects").EnumerateObject()
-            .Where(p => Stage.Str(p.Value, "collection") == "Orrery").Select(p => p.Name).ToArray();
-        var orrery = Stage.Data.GetProperty("orrery");
-        _orrery = Interact.MakePart(Stage, Stage.B2G(orrery.GetProperty("mount")), Stage.MeshList(names));
-        _orreryUp = _orrery.Position;
-        _sunk = (float)Stage.Num(orrery, "sunk", 0.0);
-        _orrery.Position = _orreryUp - new Vector3(0f, _sunk, 0f);
-    }
-
     // ---------------------------------------------------------------------------------- Vesper Glass
     // The glass is a round lens that follows the pointer, as in the browser game. Inside it the scene is
     // magnified and cooled, and writing that is not otherwise there shows through.
@@ -564,8 +550,8 @@ public partial class Main : Node3D
 
     public void ToggleLens()
     {
-        if (!_flags.Contains("glass") || _inspectId != null)
-            return;
+        if (!_flags.Contains("glass") || _inspectId != null || _orreryDone)
+            return;                 // once the worlds are home there is nothing left for the glass to show
         _lensOn = !_lensOn;
         Hud.SetActive("glass", _lensOn);
         if (_lensOn)
@@ -596,6 +582,8 @@ public partial class Main : Node3D
 
     private void OnSlot(string item)
     {
+        if (_starTaken)
+            return;
         if (_inspectId != null)
             CloseInspect();
         else if (item == "glass")
@@ -610,6 +598,8 @@ public partial class Main : Node3D
     /// <summary>Tiered: each press on the same puzzle says a little more.</summary>
     public void Hint()
     {
+        if (_starTaken)
+            return;
         var (key, lines) = HintLines();
         if (key != _hintKey)
         {
@@ -681,10 +671,28 @@ public partial class Main : Node3D
                 "Wind the crank: drag it round and round, clockwise.",
                 "It is heavy. Keep circling: the lid climbs as the hand above the wheels goes from SHUT to OPEN.",
             });
-        return ("end", new[]
+        if (_starUp)
+            return ("star", new[]
+            {
+                Rig.View == "orrery" ? "The star stands free of the sun. Take it."
+                    : "The star has risen out of the sun. Lean in to it: click the open casket, or press O.",
+            });
+        if (_orreryDone)
+            return ("finale", new[] { "Watch the sun." });
+        if (Rig.View != "orrery")
+            return ("lean", new[] { "Three small worlds have risen under the lid. Lean in to them: click the open casket, or press O." });
+        if (_lensOn)
+            return ("ghosts", new[]
+            {
+                "Push each world round until it stands inside its own ghost: the red world over the star, " +
+                "the ringed world over the ringed sign, the pale world over the crescent.",
+            });
+        if (_ghostSaid)
+            return ("glassAgain", new[] { "The glass shows where each world stood that winter. Raise it again (press L), and push each world into its ghost." });
+        return ("orrery", new[]
         {
-            "The casket stands open, and an orrery has risen under its lid. Click the opening to lean in over it.",
-            "That is as far as this build goes: the three small worlds are the ninth puzzle.",
+            "Each world can be pushed around the sun. The glass shows where each stood that winter: " +
+            "raise it (click it, or press L) and look at the orrery through it.",
         });
     }
 

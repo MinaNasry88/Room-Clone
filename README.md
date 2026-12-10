@@ -236,7 +236,7 @@ the repository; the editor recreates them.
 
 `godot/` is a rebuild of the Unreal version in Godot 4.7, written in C#,
 from the same Blender scene and the same game logic. So far it holds the room, the casket,
-the lighting, the mouse-only camera and the first eight puzzles.
+the lighting, the mouse-only camera and all nine puzzles, through to the ending.
 
 ![The casket in the Godot build](godot/renders/hero.png)
 
@@ -260,6 +260,12 @@ the lighting, the mouse-only camera and the first eight puzzles.
 
 ![The casket open, and the orrery risen under its lid](godot/renders/open.png)
 
+![Through the Vesper Glass: the ghosts of two worlds, and a sign on the orrery's table](godot/renders/orrery.png)
+
+![The sun open, and the star risen out of it](godot/renders/star.png)
+
+![The closing card](godot/renders/end.png)
+
 It differs from the Unreal version in these ways, all deliberate:
 
 - The letter is written as a letter, in a pen hand, with a place and date, a
@@ -278,6 +284,9 @@ It differs from the Unreal version in these ways, all deliberate:
   the candle's highlight on the silvered dials is turned down so they can be read.
 - When the lid is up the camera walks round the casket to its front, where the
   Unreal version cuts straight across to it.
+- The orrery's ghosts show inside the circle of the glass on the screen, as
+  shells of cold light with the signs on the table beneath them. The Unreal
+  version draws them into the lens of a glass held in the hand.
 - The window's bars no longer fall across the casket. The moon still lights
   the room through the window, and reaches the casket as an even cool wash.
 
@@ -303,6 +312,8 @@ and builds the C# project.
 | Fit the crank | take it in hand like a wheel, then click the square boss of the first wheel |
 | Wind the crank | drag it round and round, clockwise; the lid climbs on its screws as the hand above the wheels goes from SHUT to OPEN |
 | Look inside | once the lid is up, click the opening under it, or press `O`, to lean in over the orrery |
+| Move a world | drag it round the sun; it clicks through twelve stations. The Vesper Glass shows where each one belongs |
+| Take the star | click it, once it has risen out of the sun |
 | Use the key | with the brass tear swung aside, click the keyhole; then turn the key by hand |
 | Vesper Glass | click its slot, or press `L` |
 | Hint | the `?` button (top right), or `H` |
@@ -319,7 +330,7 @@ and builds the C# project.
 | 6. The maze | Playable: the tray in the lid tips on two sprung axes and a steel ball rolls and knocks against the walls; through the hole in the middle, it springs two doors on the back |
 | 7. The train | Playable: the small and the great wheel are offered to the two bare spindles; the wrong one spins free or jams, the right one drops in and meshes; whole, the train is too stiff for a finger |
 | 8. The crank | Playable: three and a half heavy turns raise the lid on its four lead screws and bring the orrery up out of its well, its sun waking; the camera then walks round to the front of the open casket |
-| 9. The orrery | Not yet built. It can be looked at under the raised lid, but its worlds do not turn; its numbers are in `godot/assets/vesper.json` |
+| 9. The orrery | Playable: the glass shows a ghost of each world and its sign on the table; with all three pushed home the sun's six petals open, the star rises, and taking it brings up the closing card. A click on the card winds the game back to the start |
 
 Starting the game with `-- --glass` gives the Vesper Glass from the beginning.
 
@@ -338,7 +349,8 @@ Starting the game with `-- --glass` gives the Vesper Glass from the beginning.
 | `godot/scripts/Main.Lid.cs` | The maze in the lid, its ball, and the doors on the back |
 | `godot/scripts/Main.Back.cs` | The train of wheels behind those doors |
 | `godot/scripts/Main.Lift.cs` | What the crank winds: the lid on its screws, the orrery rising, the walk round the open casket |
-| `godot/shaders/` | Tinted PBR, engraved metal (plain, and on a photographic metal), glass, the lens and the hidden ink |
+| `godot/scripts/Main.Orrery.cs` | The orrery: the three worlds, their ghosts, the sun opening, the star and the closing card |
+| `godot/shaders/` | Tinted PBR, engraved metal (plain, and on a photographic metal), glass, the lens, the hidden ink and the ghosts |
 | `godot/assets/` | `vesper.glb` and `vesper.json` from Blender, textures, sounds |
 | `blender/tools/letter_restyle.py` | Rewrites the letter |
 | `blender/tools/spectacles.py` | Models the reading spectacles beside the letter |
