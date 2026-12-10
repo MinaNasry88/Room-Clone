@@ -339,7 +339,11 @@ public partial class Stage : Node3D
         key.ShadowBias = 0.02f;
         key.ShadowNormalBias = 0.6f;
         key.ShadowBlur = 1.2f;
-        key.LightCullMask = LayerRoom | LayerCasket;
+        // The lamp in full is for the casket's metal and wood. The room takes it from a twin with a faint
+        // reflection (and a shadow of its own): seen against the lamp, the table, the leather and the letter
+        // went pale under its sheen, and the sheen swept across them as the view turned.
+        key.LightCullMask = LayerCasket;
+        AddChild(Twin(key, "Key_Lamp_Room", 0.07f, LayerRoom, true));
         AddChild(Twin(key, "Key_Lamp_Gloss", 0.03f));
 
         // the candle
@@ -397,17 +401,18 @@ public partial class Stage : Node3D
     }
 
     /// <summary>
-    /// A lamp again, for the polished black wood alone, with its reflection turned far down. The wood is
-    /// all but black, so the twin needs no shadow: there is next to no light for a shadow to take away.
+    /// A lamp again, for some of the scene alone, with its reflection turned down. By default it is for the
+    /// polished black wood, which is all but black and so needs no shadow: there is next to no light for a
+    /// shadow to take away.
     /// </summary>
-    private static Light3D Twin(Light3D lamp, string name, float specular)
+    private static Light3D Twin(Light3D lamp, string name, float specular, uint layers = LayerGloss, bool shadow = false)
     {
         var twin = (Light3D)lamp.Duplicate();
         twin.Name = name;
         twin.LightSpecular = specular;
-        twin.ShadowEnabled = false;
+        twin.ShadowEnabled = shadow;
         twin.LightVolumetricFogEnergy = 0f;
-        twin.LightCullMask = LayerGloss;
+        twin.LightCullMask = layers;
         return twin;
     }
 
@@ -448,6 +453,13 @@ public partial class Stage : Node3D
             VolumetricFogAmbientInject = 0f,
         };
         AddChild(new WorldEnvironment { Environment = env });
+
+        // Fine bright detail (the graining, the knurling, the leather's grain under the lamp) sparkled and
+        // crawled as the view turned. Blending each frame with the last halves that; the edge-smoothing
+        // filter is dropped in its place, since the two together only soften the picture.
+        var view = GetViewport();
+        view.UseTaa = true;
+        view.ScreenSpaceAA = Viewport.ScreenSpaceAAEnum.Disabled;
 
         // what the brass reflects: the room, captured once
         var probe = new ReflectionProbe { Name = "RoomProbe" };
