@@ -334,6 +334,10 @@ and builds the C# project.
 
 Starting the game with `-- --glass` gives the Vesper Glass from the beginning.
 
+Starting it with `-- --play` has the game play itself, from the letter to the
+star, with the same pointer and key events a person makes, and print what each
+step came to (51 checks, about two minutes). It is the build's own test.
+
 ### What is where
 
 | Path | Contents |
@@ -350,6 +354,7 @@ Starting the game with `-- --glass` gives the Vesper Glass from the beginning.
 | `godot/scripts/Main.Back.cs` | The train of wheels behind those doors |
 | `godot/scripts/Main.Lift.cs` | What the crank winds: the lid on its screws, the orrery rising, the walk round the open casket |
 | `godot/scripts/Main.Orrery.cs` | The orrery: the three worlds, their ghosts, the sun opening, the star and the closing card |
+| `godot/scripts/Main.Play.cs` | The scripted player: a start-to-finish test that works the game through real input |
 | `godot/shaders/` | Tinted PBR, engraved metal (plain, and on a photographic metal), glass, the lens, the hidden ink and the ghosts |
 | `godot/assets/` | `vesper.glb` and `vesper.json` from Blender, textures, sounds |
 | `blender/tools/letter_restyle.py` | Rewrites the letter |

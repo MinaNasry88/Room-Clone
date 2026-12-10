@@ -112,6 +112,8 @@ public partial class Main : Node3D
 
         if (OS.GetCmdlineUserArgs().Contains("--glass"))
             GiveGlass();
+        if (OS.GetCmdlineUserArgs().Contains("--play"))
+            DebugPlay();
         await ToSignal(GetTree().CreateTimer(1.2), SceneTreeTimer.SignalName.Timeout);
         Hud.Caption("A casket on a table, and a letter beside it.");
     }
@@ -283,12 +285,16 @@ public partial class Main : Node3D
 
     public override void _Input(InputEvent e)
     {
+        if (_playing && e.Device != PlayDevice)
+            return;
         if (e is InputEventMouse m)
             _pointer = m.Position;
     }
 
     public override void _UnhandledInput(InputEvent e)
     {
+        if (_playing && e.Device != PlayDevice)
+            return;                 // the scripted player is at work: a real pointer is left out of it
         switch (e)
         {
             case InputEventMouseButton { ButtonIndex: MouseButton.Left } b:

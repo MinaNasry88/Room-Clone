@@ -138,6 +138,10 @@ public partial class Hud : CanvasLayer
 
     public bool HasItem(string item) => _items.ContainsKey(item);
 
+    /// <summary>The middle of an item's slot on the screen: for the scripted player.</summary>
+    public Vector2 SlotCentre(string item) =>
+        _items.TryGetValue(item, out var b) ? b.GetGlobalRect().GetCenter() : new Vector2(-100f, -100f);
+
     public void SetActive(string item, bool on)
     {
         if (_items.TryGetValue(item, out var b))
