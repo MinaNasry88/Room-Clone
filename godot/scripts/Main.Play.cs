@@ -32,7 +32,10 @@ public partial class Main
         return $"takes hold of {held}; a click does \"{ClickTarget(at)}\"";
     }
 
-    public async void DebugPlay()
+    public void DebugPlay() => DebugPlayTo(100);
+
+    /// <summary>Plays only the first stages: 1 the letter, 2 the hours, 3 the medallion, 4 the cupboard, 5 the glass, ...</summary>
+    public async void DebugPlayTo(int count)
     {
         if (_playing)
             return;
@@ -48,7 +51,7 @@ public partial class Main
                 ("3. the cupboard", PlayCupboard), ("4. the Vesper Glass", PlayGlass), ("5. three dials", PlayDials),
                 ("6. the maze", PlayMaze), ("7. the train", PlayTrain), ("8. the crank", PlayWind), ("9. the orrery", PlayOrrery),
             };
-            foreach (var (name, run) in stages)
+            foreach (var (name, run) in stages.Take(count))
             {
                 Note($"--- {name}");
                 if (!await run())

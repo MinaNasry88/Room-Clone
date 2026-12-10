@@ -43,6 +43,12 @@ public partial class Stage : Node3D
     /// </summary>
     private static readonly Dictionary<string, (string Metal, Vector3 Tint, Vector2 Grain, float Groove, float RoughMul, float MetalAmount, float InkSpecular)> MetalPlates = new()
     {
+        // The three dials and the plate they are set in stand a hand from the candle, whose light turns every
+        // bright metal the same gold. So they are told apart by how light they are: the dials are frosted
+        // silver, pale and dull as a clock's chapter ring, with their signs inked black; the plate is a
+        // deeper, satin brass.
+        ["M_SignDial"] = ("M_Silvered", new Vector3(1.0f, 0.98f, 0.94f), new Vector2(0.345f, 0.345f), 0.35f, 1.9f, 0.45f, 0.04f),
+        ["M_SignPlate"] = ("M_Brass", new Vector3(0.42f, 0.30f, 0.16f), new Vector2(1.5f, 0.75f), 0.0f, 2.2f, 0.78f, 0.05f),
         // the plate behind the wheels: brass with circular graining, nothing cut
         ["M_Perlage"] = ("M_Brass", new Vector3(0.95f, 0.76f, 0.46f), new Vector2(1.56f, 0.84f), 1.0f, 1.5f, 0.9f, 0.08f),
         // the tell-tale above the train: silvered, with its scale and SHUT and OPEN cut in and inked
@@ -56,6 +62,9 @@ public partial class Stage : Node3D
 
     public const uint LayerRoom = 1;
     public const uint LayerCasket = 2;
+    // The casket's polished black wood. It mirrors a lamp as a white-hot patch that blooms like a light of
+    // its own (and sparkles in the leather under it), so it takes the lamps' reflections from fainter twins.
+    public const uint LayerGloss = 4;
 
     /// <summary>vesper.json: the numbers Blender wrote down beside the meshes.</summary>
     public JsonElement Data { get; private set; }
@@ -102,6 +111,9 @@ public partial class Stage : Node3D
             Meshes[name] = m;
             string collection = objects.TryGetProperty(name, out var info) ? Str(info, "collection") : "";
             m.Layers = CasketCollections.Contains(collection) ? LayerCasket : LayerRoom;
+            if (m.Layers == LayerCasket && info.ValueKind == JsonValueKind.Object && info.TryGetProperty("materials", out var mats)
+                && mats.EnumerateArray().Any(v => v.GetString() == "M_Ebony"))
+                m.Layers = LayerGloss;
             for (int i = 0; i < m.Mesh.GetSurfaceCount(); i++)
             {
                 var src = m.Mesh.SurfaceGetMaterial(i);
@@ -249,10 +261,18 @@ public partial class Stage : Node3D
             Materials[p.Name] = mat;
         }
 
-        // Engraved plates whose pictures are named in a puzzle's own block of vesper.json, not on the
-        // materials: the tell-tale on the back, and the plates the raised lid uncovers. The finishes are the
-        // ones the Unreal build settled on.
-        foreach (string block in new[] { "back", "lift", "orrery" })
+        // polished black wood: a soft, deep polish and not a mirror, which no lamp looks well in
+        if (Materials.GetValueOrDefault("M_Ebony") is ShaderMaterial ebony)
+        {
+            ebony.SetShaderParameter("coat", 0.5);
+            ebony.SetShaderParameter("coat_rough", 0.22);
+            ebony.SetShaderParameter("rough_mul", 0.45);
+        }
+
+        // Engraved plates whose pictures are named in a puzzle's own block of vesper.json: the three dials
+        // and their plate, the tell-tale on the back, and the plates the raised lid uncovers. The finishes
+        // start from the ones the Unreal build settled on.
+        foreach (string block in new[] { "sign_dials", "back", "lift", "orrery" })
         {
             if (!Data.TryGetProperty(block, out var b) || !b.TryGetProperty("masks", out var masks))
                 continue;
@@ -319,6 +339,8 @@ public partial class Stage : Node3D
         key.ShadowBias = 0.02f;
         key.ShadowNormalBias = 0.6f;
         key.ShadowBlur = 1.2f;
+        key.LightCullMask = LayerRoom | LayerCasket;
+        AddChild(Twin(key, "Key_Lamp_Gloss", 0.03f));
 
         // the candle
         var candle = new OmniLight3D { Name = "Candle_Light" };
@@ -332,6 +354,8 @@ public partial class Stage : Node3D
         candle.LightSize = 0.008f;
         candle.ShadowEnabled = true;
         candle.ShadowBias = 0.02f;
+        candle.LightCullMask = LayerRoom | LayerCasket;
+        AddChild(Twin(candle, "Candle_Light_Gloss", 0.012f));
 
         // a low warm fill from the player's side, so the front face never goes black
         var fill = new SpotLight3D { Name = "Fill" };
@@ -369,6 +393,22 @@ public partial class Stage : Node3D
         wash.LightSpecular = 0.6f;
         wash.ShadowEnabled = false;
         wash.LightCullMask = LayerCasket;
+        AddChild(Twin(wash, "Moon_Wash_Gloss", 0.15f));
+    }
+
+    /// <summary>
+    /// A lamp again, for the polished black wood alone, with its reflection turned far down. The wood is
+    /// all but black, so the twin needs no shadow: there is next to no light for a shadow to take away.
+    /// </summary>
+    private static Light3D Twin(Light3D lamp, string name, float specular)
+    {
+        var twin = (Light3D)lamp.Duplicate();
+        twin.Name = name;
+        twin.LightSpecular = specular;
+        twin.ShadowEnabled = false;
+        twin.LightVolumetricFogEnergy = 0f;
+        twin.LightCullMask = LayerGloss;
+        return twin;
     }
 
     private void BuildEnvironment()

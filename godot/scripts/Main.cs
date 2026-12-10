@@ -86,7 +86,7 @@ public partial class Main : Node3D
             OmniAttenuation = 1f,
             LightSpecular = 0.3f,
             ShadowEnabled = false,
-            LightCullMask = Stage.LayerCasket,
+            LightCullMask = Stage.LayerCasket | Stage.LayerGloss,
         });
 
         Hud = new Hud();

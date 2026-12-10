@@ -246,7 +246,7 @@ the lighting, the mouse-only camera and all nine puzzles, through to the ending.
 
 ![The Vesper Glass held up to be examined](godot/renders/eyepiece.png)
 
-![The three dials set, and the drawer beneath them loose](godot/renders/dials.png)
+![The three dials: frosted silver with their signs inked black, on a brass plate](godot/renders/dials.png)
 
 ![The ball in the lid's maze](godot/renders/maze.png)
 
