@@ -79,6 +79,14 @@ public partial class Main
 
         _keyhole = new Aabb(keyAt - new Vector3(0.004f, 0.017f, 0.014f), new Vector3(0.012f, 0.034f, 0.028f));
         _spots.Add(new Spot { Views = views, On = () => !_flags.Contains("keyIn"), Box = () => _keyhole, Do = TryKeyhole });
+        // Caught aside, the tear's own hold still reaches over the middle of the keyhole, and a press there
+        // would take the tear again. Once it is aside the heart of the keyhole comes before it.
+        var heart = new Aabb(keyAt - new Vector3(0.004f, 0.01f, 0.008f), new Vector3(0.012f, 0.02f, 0.016f));
+        _spots.Add(new Spot
+        {
+            Views = views, First = true, On = () => !_flags.Contains("keyIn") && Math.Abs(_cover.X) > 1.5,
+            Box = () => heart, Do = TryKeyhole,
+        });
 
         var glassBox = Interact.Bounds(_nicheGlass).Grow(0.004f);
         var gearBox = Interact.Bounds(_nicheGear).Grow(0.004f);
